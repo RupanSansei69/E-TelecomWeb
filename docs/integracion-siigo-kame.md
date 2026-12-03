@@ -53,3 +53,39 @@ retornar solo los datos comerciales públicos necesarios.
 - Ejecutar node --test tests/kame-auth.test.mjs tests/kame-cart.test.mjs.
 - El proveedor comercial real sigue pendiente: requiere documentación y ejemplos de respuesta Kame, lista de precios, moneda/IVA, stock vendible y SKU verificados. La interfaz normalizada es interna, no una suposición sobre el JSON del ERP.
 - El cálculo de IVA es por línea en la simulación y requiere conciliación con las reglas reales de Kame antes de facturar.
+
+## Fase 2B: consultas reales documentadas (solo lectura)
+Se añadieron las rutas confirmadas por el usuario en Postman:
+- GET Maestro/getListArticulo?Sku={SKU}
+- GET Inventario/getStockArticuloByBodega/{Nombre_Articulo}/{Nombre_Bodega}
+- GET Inventario/getStock
+- GET Inventario/getStockBodega/{Nombre_Bodega}
+- GET Maestro/getListFicha?rut={Rut}
+
+Con credenciales API válidas en .env, ejecutar:
+`node --env-file=.env scripts/kame-probe.mjs "SKU_REAL" "NOMBRE_EXACTO_BODEGA"`
+
+La prueba consulta un artículo y una bodega; muestra tipos y nombres de campos, no valores.
+Revisar la salida antes de compartirla y ocultar cualquier identificador sensible.
+Una respuesta HTTP exitosa no garantiza que el ERP devuelva registros válidos.
+Las respuestas de ejemplo no están disponibles en la documentación recibida: falta
+confirmar el esquema, la semántica de stock vendible y la lista de precios autorizada.
+No se conecta aún el proveedor GET al carrito público. No se expone el maestro de clientes.
+No se implementa caché de datos comerciales ni límites globales para tráfico público hasta
+confirmar el contrato de respuesta y el presupuesto de peticiones.
+
+## Pedidos y KamePay
+POST Documento/addPedido: el ejemplo recibido incluye Usuario, Documento, Sucursal,
+Rut, TipoDocumento=PEDIDO, Folio, RznSocial, Giro, Direccion, Ciudad, Comuna, Telefono,
+Email, Fecha, Comentario, FormaPago, Afecto, Exento, Descuento, TipoImpto1,
+ValorImpto1, total, FechaVencimiento, Bodega, EsInventariable, Vendedor, Recargo,
+PorcDescuento, PorcRecargo, Contacto, Observacion, Comision, FichaDireccion, Detalle,
+Cuotas y Referencias. No todos están confirmados como obligatorios.
+FormaPago 1 contado; 2 crédito requiere cuotas. El ejemplo incluye un folio explícito:
+confirmar asignación de folios, tratamiento de duplicados, reserva de stock, creación
+de fichas y respuesta de éxito antes de enviar pedidos. No reutilizar valores del ejemplo.
+GET Documento/getLinkKamePay/{documento}/{folio}: la documentación limita el tipo
+a Factura Electrónica, Nota de Débito Electrónica y Boleta Electrónica. No incluye
+PEDIDO. Se requiere servicio KPAY y verificar cómo se confirma el pago, y qué ocurre
+si el cliente abandona o falla el pago. No emitir DTE antes de definir el flujo con finanzas.
+No se añaden operaciones de escritura ni de cobro en esta fase.
