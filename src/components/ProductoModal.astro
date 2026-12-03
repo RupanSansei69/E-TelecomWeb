@@ -1,0 +1,180 @@
+---
+import productos from "../data/productos.json";
+---
+<div id="producto-modal" class="pm-overlay" aria-hidden="true">
+  <div class="pm-dialog" role="dialog" aria-modal="true" aria-labelledby="pm-title" tabindex="-1">
+    <button type="button" class="pm-close" id="pm-close" aria-label="Cerrar detalles del producto">×</button>
+    <div class="pm-layout">
+      <div class="pm-visual">
+        <span class="pm-visual-label">EQUIPAMIENTO PROFESIONAL</span>
+        <div class="pm-image-frame"><img id="pm-image" src="" alt="" /></div>
+        <span class="pm-image-caption" id="pm-brand">E-TELECOM</span>
+      </div>
+      <div class="pm-content">
+        <div class="pm-eyebrow"><span class="pm-line"></span><span id="pm-type"></span></div>
+        <h2 id="pm-title"></h2>
+        <span class="pm-system" id="pm-system"></span>
+        <div class="pm-section" id="pm-features-section">
+          <h3>Características principales</h3>
+          <ul id="pm-features"></ul>
+        </div>
+        <div class="pm-section">
+          <h3>Información del producto</h3>
+          <div id="pm-specs"></div>
+        </div>
+        <div class="pm-section" id="pm-compat-section" hidden>
+          <h3 id="pm-compat-title">Faenas con sistema compatible</h3>
+          <p class="pm-small">Faenas informadas por E-Telecom para este equipo. La operación efectiva requiere validar frecuencia, programación, licencias y autorización de cada faena.</p>
+          <div class="pm-compat-list" id="pm-compat-list"></div>
+          <button type="button" class="pm-expand" id="pm-expand" aria-expanded="false">Ver todas las faenas</button>
+        </div>
+        <div class="pm-footer"><button type="button" id="pm-back" class="pm-action">Volver al catálogo <span aria-hidden="true">→</span></button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="pm-product-data" set:html={JSON.stringify(productos).replace(/</g, "\u003c")} />
+<style is:global>
+
+  .pm-overlay{position:fixed;inset:0;z-index:99999;display:flex;justify-content:center;align-items:center;padding:28px;background:rgba(0,10,20,.82);backdrop-filter:blur(9px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility .3s ease}
+
+  .pm-overlay.is-open{opacity:1;visibility:visible;pointer-events:auto}
+
+  .pm-dialog{position:relative;width:min(1050px,100%);height:min(88vh,780px);max-height:780px;overflow:hidden;background:#061f33;border:1px solid rgba(21,158,255,.35);border-radius:20px;box-shadow:0 30px 100px rgba(0,0,0,.55);transform:translateY(30px) scale(.96);opacity:0;transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
+
+  .pm-overlay.is-open .pm-dialog{transform:translateY(0) scale(1);opacity:1}
+
+  .pm-layout{display:grid;grid-template-columns:43% 57%;height:100%;min-height:0}
+
+  .pm-visual{min-width:0;min-height:0;padding:38px 30px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:radial-gradient(ellipse at center,#10466b 0%,#06263e 55%,#041a2d 100%);border-right:1px solid rgba(21,158,255,.15)}
+
+  .pm-visual-label,.pm-image-caption{font-size:10px;letter-spacing:2px;color:#7abbe5}
+
+  .pm-image-frame{width:100%;min-height:0;flex:1;display:flex;justify-content:center;align-items:center}
+
+  .pm-image-frame img{display:block;width:100%;max-width:330px;max-height:min(48vh,380px);object-fit:contain;filter:drop-shadow(0 25px 30px rgba(0,0,0,.4))}
+
+  .pm-content{min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:50px 46px 38px;scrollbar-width:thin;scrollbar-color:#28618a #061f33}
+
+  .pm-eyebrow{display:flex;align-items:center;gap:12px;color:#ff7a00;font-size:11px;font-weight:700;letter-spacing:2px}
+
+  .pm-line{width:25px;height:1px;background:#ff7a00}
+
+  .pm-content h2{margin:18px 0 12px;color:#fff;font-size:clamp(30px,4vw,43px);line-height:1.12;letter-spacing:-1px}
+
+  .pm-system{display:inline-block;padding:8px 12px;color:#62c3ff;background:rgba(21,158,255,.09);border:1px solid rgba(21,158,255,.3);border-radius:5px;font-size:10px;font-weight:700;letter-spacing:1.5px}
+
+  .pm-description{margin:24px 0;color:#a6c3d9;font-size:14px;line-height:1.9}
+
+  .pm-section{margin-top:25px;padding-top:22px;border-top:1px solid rgba(120,180,220,.14)}
+
+  .pm-section h3{margin:0 0 16px;color:#fff;font-size:16px}
+
+  .pm-section ul{margin:0;padding-left:20px;color:#a6c3d9;font-size:13px;line-height:2}
+
+  .pm-section li{margin-bottom:7px}
+
+  .pm-section li strong{color:#eaf6ff}
+
+  .pm-section li::marker{color:#159eff}
+
+  .pm-spec{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid rgba(120,180,220,.09);font-size:13px}
+
+  .pm-spec span{color:#87a9c2}
+
+  .pm-spec strong{color:#eaf6ff;font-weight:600;text-align:right}
+
+  .pm-small{color:#87a9c2;font-size:12px;line-height:1.8;margin:0 0 16px}
+
+  .pm-compat-list{display:flex;flex-wrap:wrap;gap:7px}
+
+  .pm-compat-extra{display:contents}.pm-compat-extra[hidden]{display:none}.pm-expand{margin-top:14px;padding:10px 13px;border:1px solid rgba(21,158,255,.3);border-radius:6px;background:rgba(21,158,255,.08);color:#83ccff;font-size:12px;font-weight:600;cursor:pointer}.pm-expand:hover{background:rgba(21,158,255,.18)}.pm-compat-item{padding:7px 9px;border:1px solid rgba(21,158,255,.2);background:rgba(21,158,255,.055);color:#9bc6e4;border-radius:5px;font-size:11px}
+
+  .pm-footer{margin-top:26px}
+
+  .pm-footer p{color:#88a9c1;font-size:12px;line-height:1.7}
+
+  .pm-action{margin-top:12px;width:100%;display:flex;justify-content:center;align-items:center;gap:15px;padding:15px 20px;background:#159eff;color:white;border:none;border-radius:7px;font-weight:700;font-size:13px;cursor:pointer;transition:background .25s,transform .25s}
+
+  .pm-action:hover{background:#087bd2;transform:translateY(-2px)}
+
+  .pm-close{position:absolute;top:18px;right:18px;z-index:2;display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(150,200,230,.3);border-radius:8px;background:rgba(5,25,42,.9);color:#c2e2f5;font-size:25px;cursor:pointer;transition:background .2s,color .2s}
+
+  .pm-close:hover{background:#159eff;color:white}
+
+  body.pm-no-scroll{overflow:hidden}
+
+  @media(max-width:760px){.pm-overlay{padding:12px}.pm-dialog{height:auto;max-height:92vh;overflow-y:auto}.pm-layout{height:auto;grid-template-columns:1fr}.pm-visual{padding:25px;gap:18px;border-right:none;border-bottom:1px solid rgba(21,158,255,.15)}.pm-image-frame{min-height:220px}.pm-image-frame img{max-height:220px}.pm-content{padding:30px 25px;overflow:visible}}
+
+  @media(prefers-reduced-motion:reduce){.pm-overlay,.pm-dialog{transition:none}}
+
+</style>
+<script>
+  type Producto = {banda:string;gama:string;id:string;nombre:string;categoria:string;tipo:string;tecnologia:string;imagen:string;descripcion:string;caracteristicas:string[];frecuencia:string;fabricante:string;modelo:string;version:string;faenas:string[];grupo_compatibilidad?:string};
+  const modal = document.getElementById('producto-modal');
+  const dialog = modal?.querySelector<HTMLElement>('.pm-dialog');
+  const catalog = JSON.parse(document.getElementById('pm-product-data')?.textContent || '[]') as Producto[];
+  let previousFocus: HTMLElement | null = null;
+  let currentFaenas: string[] = [];
+  let expanded = false;
+  const byId = (id:string) => document.getElementById(id);
+  const setText = (id:string,value:string) => {const el=byId(id);if(el) el.textContent=value;};
+  function row(label:string,value:string) {
+    const div=document.createElement('div');div.className='pm-spec';
+    const span=document.createElement('span');span.textContent=label;
+    const strong=document.createElement('strong');strong.textContent=value;
+    div.append(span,strong);return div;
+  }
+  function renderFaenas() {
+    const list=byId('pm-compat-list');if(!list)return;
+    list.replaceChildren();
+    (expanded?currentFaenas:currentFaenas.slice(0,6)).forEach(f=>{
+      const tag=document.createElement('span');tag.className='pm-compat-item';tag.textContent=f;list.append(tag);
+    });
+    const btn=byId('pm-expand') as HTMLButtonElement | null;
+    if(btn){btn.hidden=currentFaenas.length<=6;btn.setAttribute('aria-expanded',String(expanded));btn.textContent=expanded?'Mostrar menos faenas':`Ver todas las faenas (${currentFaenas.length})`;}
+  }
+  function openProductModal(id:string) {
+    const product=catalog.find(p=>p.id===id);if(!modal||!product)return;
+    previousFocus=document.activeElement as HTMLElement;
+    const img=byId('pm-image') as HTMLImageElement|null;
+    if(img){img.src=product.imagen||'';img.alt=product.nombre;img.style.display=product.imagen?'block':'none';}
+    setText('pm-brand',product.fabricante||'E-TELECOM');
+    setText('pm-type',product.tipo.toUpperCase());
+    setText('pm-title',product.nombre);
+    setText('pm-system',product.tecnologia+(product.version?' · '+product.version:''));
+    const features=byId('pm-features');const section=byId('pm-features-section');
+    features?.replaceChildren();
+    (product.caracteristicas||[]).forEach(f=>{const li=document.createElement('li');li.textContent=f;features?.append(li);});
+    if(section)section.hidden=!(product.caracteristicas||[]).length;
+    const specs=byId('pm-specs');specs?.replaceChildren();
+    const info:[string,string][]=[['Fabricante',product.fabricante],['Modelo',product.modelo||product.nombre],['Banda de frecuencia',product.banda],['Rango de frecuencia',product.frecuencia],['Tipo de equipo',product.tipo],['Sistema',product.tecnologia],['Gama',product.gama]];
+    info.filter(([,v])=>Boolean(v)).forEach(([k,v])=>specs?.append(row(k,v)));
+    const groupLabels:Record<string,string>={VHF_ANALOGO:'Faenas que operan con VHF análogo',MOTOTRBO_VHF:'Faenas que operan con MOTOTRBO VHF',TETRA_400:'Faenas que operan con TETRA 400 MHz',TETRA_800:'Faenas que operan con TETRA 800 MHz',P25_UHF:'Faenas que operan con P25 UHF',P25_VHF:'Faenas que operan con P25 VHF'};
+    setText('pm-compat-title',`Faenas de compatibilidad · ${product.tecnologia}${product.banda ? ' · '+product.banda : ''}`);
+    currentFaenas=product.faenas||[];expanded=false;
+    const compat=byId('pm-compat-section');if(compat)compat.hidden=!currentFaenas.length;
+    renderFaenas();
+    modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.classList.add('pm-no-scroll');
+    const content=modal.querySelector<HTMLElement>('.pm-content');if(content)content.scrollTop=0;
+    dialog?.focus();
+  }
+  function closeProductModal(){if(!modal)return;modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('pm-no-scroll');previousFocus?.focus();}
+  byId('pm-expand')?.addEventListener('click',()=>{expanded=!expanded;renderFaenas();});
+  document.addEventListener('click',event=>{
+    const target=event.target;if(!(target instanceof Element))return;
+    const trigger=target.closest<HTMLElement>('[data-product-details]');
+    if(trigger){openProductModal(trigger.dataset.productDetails||'');return;}
+    if(target.closest('#pm-close')||target.closest('#pm-back')||target===modal)closeProductModal();
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&modal?.classList.contains('is-open'))closeProductModal();
+    if(event.key!=='Tab'||!modal?.classList.contains('is-open')||!dialog)return;
+    const focusable=Array.from(dialog.querySelectorAll<HTMLElement>('button:not([disabled]):not([hidden]),a[href],input:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(el=>!el.closest('[hidden]'));
+    if(!focusable.length){event.preventDefault();dialog.focus();return;}
+    const first=focusable[0],last=focusable[focusable.length-1];
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+    else if(!dialog.contains(document.activeElement)){event.preventDefault();first.focus();}
+  });
+</script>

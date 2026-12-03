@@ -1,0 +1,1684 @@
+---
+export const prerender = false;
+
+import { createSupabaseServerClient } from "../../../lib/supabase-server";
+
+import AdminSidebar from "../../../components/admin/AdminSidebar.astro";
+
+const supabase = createSupabaseServerClient(Astro);
+
+const {
+  data: { user },
+  error: authError,
+} = await supabase.auth.getUser();
+
+if (authError || !user) {
+  return Astro.redirect("/admin/login");
+}
+
+const { data: perfil, error: perfilError } = await supabase
+  .from("perfiles")
+  .select("nombre,rol,activo")
+  .eq("usuario_id", user.id)
+  .single();
+
+if (
+  perfilError ||
+  !perfil ||
+  perfil.rol !== "administrador" ||
+  perfil.activo !== true
+) {
+  return Astro.redirect("/admin/login?error=acceso");
+}
+
+type Empresa = {
+  id: number;
+  codigo: string;
+  nombre: string;
+};
+
+type Bodega = {
+  id: number;
+  empresa_id: number;
+  codigo: string;
+  nombre: string;
+  ciudad: string;
+  activa: boolean;
+};
+
+type Producto = {
+  id: string;
+  nombre: string;
+};
+
+type Equipo = {
+  id: number;
+  producto_id: string;
+  numero_serie: string;
+  bodega_id: number | null;
+  empresa_propietaria_id: number;
+  estado: string;
+};
+
+type Traslado = {
+  id: number;
+  bodega_origen_id: number;
+  bodega_destino_id: number;
+  estado: string;
+  referencia: string | null;
+  observaciones: string | null;
+  created_at: string;
+  despachado_at: string | null;
+  recibido_at: string | null;
+};
+
+type TrasladoEquipo = {
+  id: number;
+  traslado_id: number;
+  equipo_id: number;
+};
+
+const mensajeError = (error: unknown) =>
+  error instanceof Error ? error.message : "Error desconocido";
+
+// Las operaciones de escritura se ejecutan exclusivamente
+// desde el servidor, con sesión de administrador validada.
+if (Astro.request.method === "POST") {
+  const origenPeticion = Astro.request.headers.get("origin");
+  const origenEsperado = new URL(Astro.url).origin;
+
+  if (origenPeticion !== origenEsperado) {
+    return new Response("Origen de solicitud no autorizado", {
+      status: 403,
+    });
+  }
+
+  let operacion = "";
+
+  try {
+    const formulario = await Astro.request.formData();
+    operacion = String(formulario.get("operacion") ?? "");
+
+    if (operacion === "despachar") {
+      const origen = Number(formulario.get("origen"));
+      const destino = Number(formulario.get("destino"));
+
+      const equiposIds = formulario
+        .getAll("equipos")
+        .map((valor) => Number(valor));
+
+      const referencia = String(
+        formulario.get("referencia") ?? ""
+      ).trim();
+
+      const observaciones = String(
+        formulario.get("observaciones") ?? ""
+      ).trim();
+
+      if (
+        !Number.isSafeInteger(origen) ||
+        !Number.isSafeInteger(destino) ||
+        origen <= 0 ||
+        destino <= 0 ||
+        origen === destino
+      ) {
+        throw new Error("Selecciona bodegas de origen y destino diferentes.");
+      }
+
+      if (
+        equiposIds.length < 1 ||
+        equiposIds.length > 500 ||
+        equiposIds.some(
+          (id) => !Number.isSafeInteger(id) || id <= 0
+        ) ||
+        new Set(equiposIds).size !== equiposIds.length
+      ) {
+        throw new Error("Selecciona entre 1 y 500 equipos válidos.");
+      }
+
+      if (referencia.length > 200 || observaciones.length > 2000) {
+        throw new Error("La referencia o las observaciones son demasiado largas.");
+      }
+
+      const { data, error } = await supabase.rpc(
+        "despachar_traslado",
+        {
+          p_bodega_origen_id: origen,
+          p_bodega_destino_id: destino,
+          p_equipos_ids: equiposIds,
+          p_referencia: referencia || null,
+          p_observaciones: observaciones || null,
+        }
+      );
+
+      if (error) throw new Error(error.message);
+
+      return Astro.redirect(
+        `/admin/traslados?exito=${encodeURIComponent(
+          `Traslado #${data} despachado correctamente.`
+        )}`,
+        303
+      );
+    }
+
+    if (operacion === "recibir") {
+      const trasladoId = Number(formulario.get("traslado_id"));
+
+      if (!Number.isSafeInteger(trasladoId) || trasladoId <= 0) {
+        throw new Error("Identificador de traslado inválido.");
+      }
+
+      const observaciones = String(
+        formulario.get("observaciones_recepcion") ?? ""
+      ).trim();
+
+      if (observaciones.length > 2000) {
+        throw new Error("Las observaciones son demasiado largas.");
+      }
+
+      const { data, error } = await supabase.rpc(
+        "confirmar_recepcion_traslado",
+        {
+          p_traslado_id: trasladoId,
+          p_observaciones: observaciones || null,
+        }
+      );
+
+      if (error) throw new Error(error.message);
+
+      return Astro.redirect(
+        `/admin/traslados?exito=${encodeURIComponent(
+          `Traslado #${trasladoId} recibido correctamente: ${data} equipos.`
+        )}`,
+        303
+      );
+    }
+
+    throw new Error("Operación no reconocida.");
+  } catch (error) {
+    return Astro.redirect(
+      `/admin/traslados?error=${encodeURIComponent(
+        mensajeError(error)
+      )}`,
+      303
+    );
+  }
+}
+
+// Consultas paginadas para no perder registros
+// cuando Supabase supera el límite de 1000 filas.
+async function obtenerTodos<T>(
+  tabla: string,
+  columnas: string
+): Promise<{ datos: T[]; error: string | null }> {
+  const datos: T[] = [];
+
+  for (let desde = 0; ; desde += 1000) {
+    const { data, error } = await supabase
+      .from(tabla)
+      .select(columnas)
+      .order("id")
+      .range(desde, desde + 999);
+
+    if (error) {
+      return { datos: [], error: error.message };
+    }
+
+    const pagina = (data ?? []) as T[];
+    datos.push(...pagina);
+
+    if (pagina.length < 1000) break;
+  }
+
+  return { datos, error: null };
+}
+
+const [
+  empresasResult,
+  bodegasResult,
+  productosResult,
+  equiposResult,
+  trasladosResult,
+  relacionesResult,
+] = await Promise.all([
+  obtenerTodos<Empresa>("empresas", "id,codigo,nombre"),
+  obtenerTodos<Bodega>(
+    "bodegas",
+    "id,empresa_id,codigo,nombre,ciudad,activa"
+  ),
+  obtenerTodos<Producto>("productos", "id,nombre"),
+  obtenerTodos<Equipo>(
+    "equipos_serializados",
+    "id,producto_id,numero_serie,bodega_id,empresa_propietaria_id,estado"
+  ),
+  obtenerTodos<Traslado>(
+    "traslados",
+    "id,bodega_origen_id,bodega_destino_id,estado,referencia,observaciones,created_at,despachado_at,recibido_at"
+  ),
+  obtenerTodos<TrasladoEquipo>(
+    "traslado_equipos",
+    "id,traslado_id,equipo_id"
+  ),
+]);
+
+const errores = [
+  empresasResult.error && `Empresas: ${empresasResult.error}`,
+  bodegasResult.error && `Bodegas: ${bodegasResult.error}`,
+  productosResult.error && `Productos: ${productosResult.error}`,
+  equiposResult.error && `Equipos: ${equiposResult.error}`,
+  trasladosResult.error && `Traslados: ${trasladosResult.error}`,
+  relacionesResult.error && `Detalle: ${relacionesResult.error}`,
+].filter(Boolean);
+
+const datosCompletos = errores.length === 0;
+
+const empresas = empresasResult.datos;
+const bodegas = bodegasResult.datos;
+const productos = productosResult.datos;
+const equipos = equiposResult.datos;
+const traslados = trasladosResult.datos;
+const relaciones = relacionesResult.datos;
+
+const mapaEmpresas = new Map(empresas.map((e) => [e.id, e]));
+const mapaBodegas = new Map(bodegas.map((b) => [b.id, b]));
+const mapaProductos = new Map(productos.map((p) => [p.id, p]));
+const mapaEquipos = new Map(equipos.map((e) => [e.id, e]));
+
+const nombreBodega = (id: number) => {
+  const bodega = mapaBodegas.get(id);
+  if (!bodega) return `Bodega #${id}`;
+
+  const empresa = mapaEmpresas.get(bodega.empresa_id);
+  return `${empresa?.nombre ?? "Empresa"} · ${bodega.ciudad}`;
+};
+
+const nombrePropietaria = (id: number) =>
+  mapaEmpresas.get(id)?.nombre ?? "Empresa desconocida";
+
+const equiposDisponibles = equipos.filter(
+  (equipo) =>
+    equipo.estado === "DISPONIBLE" &&
+    equipo.bodega_id !== null &&
+    mapaBodegas.get(equipo.bodega_id)?.activa === true
+);
+
+const pendientes = traslados
+  .filter((t) => t.estado === "EN_TRANSITO")
+  .sort((a, b) => b.id - a.id);
+
+const finalizados = traslados
+  .filter((t) => t.estado !== "EN_TRANSITO")
+  .sort((a, b) => b.id - a.id);
+
+const cantidadTraslado = (id: number) =>
+  relaciones.filter((r) => r.traslado_id === id).length;
+
+const seriesTraslado = (id: number) =>
+  relaciones
+    .filter((r) => r.traslado_id === id)
+    .map((r) => mapaEquipos.get(r.equipo_id)?.numero_serie ?? `ID ${r.equipo_id}`)
+    .join(", ");
+
+const fecha = (valor: string | null) =>
+  valor
+    ? new Date(valor).toLocaleString("es-CL", {
+        dateStyle: "short",
+        timeStyle: "short",
+        timeZone: "America/Santiago",
+      })
+    : "—";
+
+const exito = Astro.url.searchParams.get("exito");
+const errorOperacion = Astro.url.searchParams.get("error");
+const nombreAdministrador = perfil.nombre ?? "Administrador";
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Traslados | Administración E-TELECOM</title>
+  </head>
+
+  <body>
+    <div class="admin-layout">
+        <AdminSidebar activePage="traslados" /> 
+
+      <div class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              class="menu-toggle"
+              id="menu-toggle"
+              type="button"
+              aria-label="Abrir menú"
+              aria-controls="sidebar"
+              aria-expanded="false"
+            >
+              ☰
+            </button>
+
+            <div class="breadcrumb">
+              Administración <span>/</span> Traslados
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="user-info">
+              <strong>{nombreAdministrador}</strong>
+              <small>Administrador</small>
+            </div>
+            <div class="avatar">AD</div>
+          </div>
+        </header>
+
+        <main class="page">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                CONTROL DE INVENTARIO
+              </div>
+              <h1>Gestión de Traslados</h1>
+              <p>
+                Despachos y recepciones entre las bodegas de
+                E-TELECOM y E-RENTALS.
+              </p>
+            </div>
+            <div class="heading-badge">
+              Inventario corporativo
+            </div>
+          </div>
+
+          {exito && (
+            <div class="alert success" role="status">
+              ✓ {exito}
+            </div>
+          )}
+
+          {errorOperacion && (
+            <div class="alert error" role="alert">
+              {errorOperacion}
+            </div>
+          )}
+
+          {errores.length > 0 && (
+            <div class="alert error" role="alert">
+              <strong>No se pudieron cargar todos los datos.</strong>
+              <p>{errores.join(" · ")}</p>
+              <p>Se han deshabilitado las operaciones.</p>
+            </div>
+          )}
+
+          <section class="stats-grid">
+            <article class="stat-card">
+              <span>Traslados en tránsito</span>
+              <strong>{datosCompletos ? pendientes.length : "—"}</strong>
+              <small>Pendientes de recepción</small>
+            </article>
+
+            <article class="stat-card">
+              <span>Equipos en tránsito</span>
+              <strong>
+                {datosCompletos
+                  ? equipos.filter((e) => e.estado === "EN_TRANSITO").length
+                  : "—"}
+              </strong>
+              <small>Sin disponibilidad física</small>
+            </article>
+
+            <article class="stat-card">
+              <span>Traslados recibidos</span>
+              <strong>
+                {datosCompletos
+                  ? traslados.filter((t) => t.estado === "RECIBIDO").length
+                  : "—"}
+              </strong>
+              <small>Recepciones completadas</small>
+            </article>
+
+            <article class="stat-card">
+              <span>Radios disponibles</span>
+              <strong>
+                {datosCompletos ? equiposDisponibles.length : "—"}
+              </strong>
+              <small>En las cuatro bodegas</small>
+            </article>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Nuevo traslado</h2>
+                <p>
+                  Selecciona la bodega de origen, destino y radios
+                  que deseas despachar.
+                </p>
+              </div>
+              <span class="tag">DESPACHO</span>
+            </div>
+
+            {datosCompletos ? (
+              <form
+                method="POST"
+                action="/admin/traslados"
+                id="form-despacho"
+              >
+                <input
+                  type="hidden"
+                  name="operacion"
+                  value="despachar"
+                />
+
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="origen">Bodega de origen</label>
+                    <select id="origen" name="origen" required>
+                      <option value="">Seleccionar origen</option>
+                      {bodegas.filter((b) => b.activa).map((b) => (
+                        <option value={b.id}>
+                          {nombreBodega(b.id)}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="destino">Bodega de destino</label>
+                    <select id="destino" name="destino" required>
+                      <option value="">Seleccionar destino</option>
+                      {bodegas.filter((b) => b.activa).map((b) => (
+                        <option value={b.id}>
+                          {nombreBodega(b.id)}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="referencia">Referencia</label>
+                    <input
+                      id="referencia"
+                      name="referencia"
+                      maxlength="200"
+                      placeholder="Ej.: GD-001-2026"
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="observaciones">Observaciones</label>
+                    <input
+                      id="observaciones"
+                      name="observaciones"
+                      maxlength="2000"
+                      placeholder="Motivo o detalle del traslado"
+                    />
+                  </div>
+                </div>
+
+                <div class="selection-heading">
+                  <div>
+                    <h3>Seleccionar radios</h3>
+                    <p>
+                      Solo se muestran equipos disponibles
+                      en la bodega de origen.
+                    </p>
+                  </div>
+                  <strong id="contador">0 seleccionados</strong>
+                </div>
+
+                <div class="search-row">
+                  <input
+                    id="buscar-equipo"
+                    type="search"
+                    placeholder="Buscar modelo o número de serie..."
+                  />
+                </div>
+
+                <div class="equipment-list" id="lista-equipos">
+                  {equiposDisponibles.map((equipo) => (
+                    <label
+                      class="equipment-item"
+                      data-bodega={equipo.bodega_id}
+                      data-busqueda={`${mapaProductos.get(equipo.producto_id)?.nombre ?? equipo.producto_id} ${equipo.numero_serie}`.toLowerCase()}
+                      hidden
+                    >
+                      <input
+                        type="checkbox"
+                        name="equipos"
+                        value={equipo.id}
+                        class="equipo-checkbox"
+                        disabled
+                      />
+
+                      <div class="equipment-description">
+                        <strong>
+                          {mapaProductos.get(equipo.producto_id)?.nombre ??
+                            equipo.producto_id}
+                        </strong>
+                        <small>
+                          Serie: {equipo.numero_serie}
+                        </small>
+                        <small>
+                          Propietaria: {nombrePropietaria(
+                            equipo.empresa_propietaria_id
+                          )}
+                        </small>
+                      </div>
+
+                      <span class="available-tag">DISPONIBLE</span>
+                    </label>
+                  ))}
+                </div>
+
+                <p class="selection-empty" id="sin-equipos">
+                  Selecciona una bodega de origen para consultar
+                  los equipos disponibles.
+                </p>
+
+                <div class="form-footer">
+                  <p>
+                    El despacho dejará los equipos EN_TRANSITO
+                    hasta que se confirme su recepción.
+                    No cambiará su empresa propietaria.
+                  </p>
+
+                  <button
+                    type="submit"
+                    class="primary-btn"
+                    id="btn-despachar"
+                    disabled
+                  >
+                    Confirmar despacho
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <p class="empty">
+                No es posible preparar despachos hasta completar las consultas.
+              </p>
+            )}
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Traslados pendientes de recepción</h2>
+                <p>
+                  Equipos despachados que aún no han ingresado
+                  físicamente a la bodega de destino.
+                </p>
+              </div>
+              <span class="tag orange">
+                {datosCompletos ? pendientes.length : "—"} pendientes
+              </span>
+            </div>
+
+            {datosCompletos && pendientes.length === 0 && (
+              <p class="empty">
+                No existen traslados pendientes de recepción.
+              </p>
+            )}
+
+            {datosCompletos && pendientes.map((traslado) => (
+              <article class="transfer-card">
+                <div class="transfer-header">
+                  <div>
+                    <h3>Traslado #{traslado.id}</h3>
+                    <small>
+                      Despachado: {fecha(traslado.despachado_at)}
+                    </small>
+                  </div>
+                  <span class="status in-transit">EN TRÁNSITO</span>
+                </div>
+
+                <div class="transfer-route">
+                  <div>
+                    <small>ORIGEN</small>
+                    <strong>
+                      {nombreBodega(traslado.bodega_origen_id)}
+                    </strong>
+                  </div>
+
+                  <span class="route-arrow">→</span>
+
+                  <div>
+                    <small>DESTINO</small>
+                    <strong>
+                      {nombreBodega(traslado.bodega_destino_id)}
+                    </strong>
+                  </div>
+                </div>
+
+                <div class="transfer-detail">
+                  <p>
+                    <strong>Equipos:</strong>
+                    {cantidadTraslado(traslado.id)}
+                  </p>
+                  <p>
+                    <strong>Series:</strong>
+                    {seriesTraslado(traslado.id)}
+                  </p>
+                  <p>
+                    <strong>Referencia:</strong>
+                    {traslado.referencia ?? "Sin referencia"}
+                  </p>
+                </div>
+
+                <form
+                  method="POST"
+                  action="/admin/traslados"
+                  class="receive-form"
+                  data-traslado={traslado.id}
+                >
+                  <input
+                    type="hidden"
+                    name="operacion"
+                    value="recibir"
+                  />
+                  <input
+                    type="hidden"
+                    name="traslado_id"
+                    value={traslado.id}
+                  />
+
+                  <input
+                    name="observaciones_recepcion"
+                    maxlength="2000"
+                    placeholder="Observaciones de recepción (opcional)"
+                  />
+
+                  <button type="submit" class="receive-btn">
+                    Confirmar recepción
+                  </button>
+                </form>
+              </article>
+            ))}
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Historial de traslados</h2>
+                <p>
+                  Operaciones recibidas, canceladas o en borrador.
+                </p>
+              </div>
+            </div>
+
+            {datosCompletos && finalizados.length === 0 && (
+              <p class="empty">
+                Todavía no existen traslados finalizados.
+              </p>
+            )}
+
+            {datosCompletos && finalizados.length > 0 && (
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Origen</th>
+                      <th>Destino</th>
+                      <th>Equipos</th>
+                      <th>Estado</th>
+                      <th>Fecha</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {finalizados.map((traslado) => (
+                      <tr>
+                        <td>#{traslado.id}</td>
+                        <td>{nombreBodega(traslado.bodega_origen_id)}</td>
+                        <td>{nombreBodega(traslado.bodega_destino_id)}</td>
+                        <td>{cantidadTraslado(traslado.id)}</td>
+                        <td>
+                          <span class:list={[
+                            "status",
+                            traslado.estado === "RECIBIDO"
+                              ? "received"
+                              : "neutral",
+                          ]}>
+                            {traslado.estado}
+                          </span>
+                        </td>
+                        <td>
+                          {fecha(
+                            traslado.recibido_at ?? traslado.created_at
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      const toggle = document.getElementById("menu-toggle");
+      const sidebar = document.getElementById("sidebar");
+
+      toggle?.addEventListener("click", () => {
+        const abierto = sidebar?.classList.toggle("open") ?? false;
+        toggle.setAttribute("aria-expanded", String(abierto));
+      });
+
+      const origen = document.getElementById(
+        "origen"
+      ) as HTMLSelectElement | null;
+
+      const destino = document.getElementById(
+        "destino"
+      ) as HTMLSelectElement | null;
+
+      const buscar = document.getElementById(
+        "buscar-equipo"
+      ) as HTMLInputElement | null;
+
+      const contador = document.getElementById("contador");
+      const sinEquipos = document.getElementById("sin-equipos");
+      const btnDespachar = document.getElementById(
+        "btn-despachar"
+      ) as HTMLButtonElement | null;
+
+      const filas = Array.from(
+        document.querySelectorAll<HTMLElement>(".equipment-item")
+      );
+
+      const checkboxes = Array.from(
+        document.querySelectorAll<HTMLInputElement>(
+          ".equipo-checkbox"
+        )
+      );
+
+      function actualizarSeleccion() {
+        const seleccionados = checkboxes.filter(
+          (c) => c.checked
+        ).length;
+
+        if (contador) {
+          contador.textContent = `${seleccionados} seleccionados`;
+        }
+
+        if (btnDespachar) {
+          btnDespachar.disabled =
+            seleccionados === 0 ||
+            !origen?.value ||
+            !destino?.value ||
+            origen.value === destino.value;
+        }
+      }
+
+      function actualizarLista() {
+        const bodega = origen?.value ?? "";
+        const texto = (buscar?.value ?? "").toLowerCase().trim();
+
+        let visibles = 0;
+
+        filas.forEach((fila) => {
+          const checkbox = fila.querySelector<HTMLInputElement>(
+            ".equipo-checkbox"
+          );
+
+          const coincideBodega =
+            bodega !== "" && fila.dataset.bodega === bodega;
+
+          const coincideBusqueda =
+            (fila.dataset.busqueda ?? "").includes(texto);
+
+          fila.hidden = !(coincideBodega && coincideBusqueda);
+
+          if (checkbox) {
+            checkbox.disabled = !coincideBodega;
+
+            if (!coincideBodega) {
+              checkbox.checked = false;
+            }
+          }
+
+          if (!fila.hidden) visibles++;
+        });
+
+        if (sinEquipos) {
+          sinEquipos.hidden = visibles > 0;
+
+          sinEquipos.textContent = !bodega
+            ? "Selecciona una bodega de origen para consultar los equipos."
+            : "No hay equipos que coincidan con la búsqueda en esta bodega.";
+        }
+
+        actualizarSeleccion();
+      }
+
+      origen?.addEventListener("change", actualizarLista);
+      destino?.addEventListener("change", actualizarSeleccion);
+      buscar?.addEventListener("input", actualizarLista);
+
+      checkboxes.forEach((checkbox) => {
+        checkbox.addEventListener("change", actualizarSeleccion);
+      });
+
+      document
+        .getElementById("form-despacho")
+        ?.addEventListener("submit", (evento) => {
+          const cantidad = checkboxes.filter((c) => c.checked).length;
+
+          if (
+            cantidad === 0 ||
+            cantidad > 500 ||
+            !origen?.value ||
+            !destino?.value ||
+            origen.value === destino.value
+          ) {
+            evento.preventDefault();
+            return;
+          }
+
+          const confirmado = window.confirm(
+            `¿Confirmar el despacho de ${cantidad} equipo(s)?\n\n` +
+            "Los equipos quedarán EN_TRANSITO hasta confirmar su recepción."
+          );
+
+          if (!confirmado) {
+            evento.preventDefault();
+          } else if (btnDespachar) {
+            btnDespachar.disabled = true;
+          }
+        });
+
+      document.querySelectorAll<HTMLFormElement>(
+        ".receive-form"
+      ).forEach((formulario) => {
+        formulario.addEventListener("submit", (evento) => {
+          const id = formulario.dataset.traslado;
+
+          const confirmado = window.confirm(
+            `¿Confirmas que recibiste físicamente todos los equipos del traslado #${id}?`
+          );
+
+          if (!confirmado) {
+            evento.preventDefault();
+          } else {
+            const boton = formulario.querySelector<HTMLButtonElement>(
+              "button[type='submit']"
+            );
+
+            if (boton) boton.disabled = true;
+          }
+        });
+      });
+
+      actualizarLista();
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(body) {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f6fa;
+    color: #17324d;
+  }
+
+  .admin-layout {
+    min-height: 100vh;
+    display: flex;
+  }
+
+  .sidebar {
+    width: 258px;
+    flex-shrink: 0;
+    background: #031d35;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 20;
+    border-right: 1px solid #17405f;
+  }
+
+  .brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 20px;
+    border-bottom: 1px solid #163b58;
+  }
+
+  .brand-logo {
+    width: 100%;
+    max-width: 185px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .menu-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #7897b0;
+    margin: 30px 24px 14px;
+  }
+
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0 13px;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 9px;
+    color: #aec5d9;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .nav-link span {
+    font-size: 19px;
+    width: 22px;
+    text-align: center;
+  }
+
+  .nav-link.active {
+    background: #123e60;
+    color: white;
+    border-left: 3px solid #ff6900;
+  }
+
+  .nav-link:not(.active):not(.disabled):hover {
+    background: #123e60;
+    color: white;
+  }
+
+  .nav-link.disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .sidebar-bottom {
+    margin-top: auto;
+    padding: 22px 18px;
+    border-top: 1px solid #163b58;
+  }
+
+  .system-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #9dbbd0;
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+
+  .status-dot,
+  .eyebrow-dot {
+    width: 8px;
+    height: 8px;
+    background: #ff6900;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .logout-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid #35556e;
+    color: #d7e7f3;
+    padding: 12px;
+    border-radius: 9px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .logout-btn:hover {
+    background: #123e60;
+  }
+
+  .main-area {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .topbar {
+    height: 78px;
+    background: white;
+    border-bottom: 1px solid #e3e9f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+  }
+
+  .topbar-left,
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+  }
+
+  .breadcrumb {
+    font-size: 13px;
+    color: #7d8da0;
+  }
+
+  .breadcrumb span {
+    margin: 0 9px;
+    color: #b6c2ce;
+  }
+
+  .user-info {
+    text-align: right;
+  }
+
+  .user-info strong {
+    display: block;
+    font-size: 12px;
+  }
+
+  .user-info small {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    color: #8194a6;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #e4f3ff;
+    color: #087fc9;
+    font-weight: 800;
+    font-size: 13px;
+  }
+
+  .menu-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  .page {
+    padding: 35px;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  .page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #168ad5;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  h1 {
+    font-size: 32px;
+    margin: 13px 0 10px;
+    color: #092c4b;
+  }
+
+  .page-heading p {
+    margin: 0;
+    color: #8090a1;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .heading-badge {
+    padding: 11px 16px;
+    border: 1px solid #dce7f0;
+    border-radius: 8px;
+    background: white;
+    color: #53728a;
+    font-size: 12px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 23px;
+  }
+
+  .stat-card,
+  .panel {
+    background: white;
+    border: 1px solid #e2eaf1;
+    border-radius: 13px;
+    box-shadow: 0 5px 25px rgba(14, 47, 78, 0.035);
+  }
+
+  .stat-card {
+    padding: 22px;
+  }
+
+  .stat-card > span {
+    display: block;
+    font-size: 12px;
+    color: #778b9f;
+    font-weight: 600;
+  }
+
+  .stat-card > strong {
+    display: block;
+    margin: 18px 0 9px;
+    font-size: 32px;
+    color: #092c4b;
+  }
+
+  .stat-card > small {
+    color: #97a5b3;
+    font-size: 11px;
+  }
+
+  .panel {
+    padding: 25px;
+    margin-bottom: 23px;
+  }
+
+  .panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #edf1f5;
+    margin-bottom: 23px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 17px;
+    color: #153b59;
+  }
+
+  .panel-heading p {
+    margin: 8px 0 0;
+    color: #91a0ae;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .tag {
+    background: #e9f5ff;
+    color: #087fc9;
+    border-radius: 7px;
+    padding: 9px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .tag.orange {
+    background: #fff1e5;
+    color: #a85313;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .field label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #52708a;
+  }
+
+  .field input,
+  .field select,
+  .search-row input,
+  .receive-form input {
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 13px;
+    border: 1px solid #dce7f0;
+    border-radius: 8px;
+    background: white;
+    color: #17324d;
+    font-size: 12px;
+    font-family: inherit;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .search-row input:focus,
+  .receive-form input:focus {
+    outline: 2px solid #b8e2ff;
+    border-color: #159eff;
+  }
+
+  .selection-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+  }
+
+  .selection-heading h3 {
+    margin: 0;
+    font-size: 15px;
+    color: #092c4b;
+  }
+
+  .selection-heading p {
+    font-size: 12px;
+    color: #91a0ae;
+    margin: 7px 0 0;
+  }
+
+  .selection-heading > strong {
+    font-size: 12px;
+    color: #087fc9;
+    white-space: nowrap;
+  }
+
+  .search-row {
+    margin-top: 17px;
+  }
+
+  .equipment-list {
+    max-height: 370px;
+    overflow-y: auto;
+    margin-top: 15px;
+    border: 1px solid #e3ebf2;
+    border-radius: 9px;
+  }
+
+  .equipment-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px;
+    border-bottom: 1px solid #edf1f5;
+    cursor: pointer;
+  }
+
+  .equipment-item:last-child {
+    border-bottom: 0;
+  }
+
+  .equipment-item:hover {
+    background: #f5faff;
+  }
+
+  .equipment-item[hidden] {
+    display: none;
+  }
+
+  .equipment-item input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #159eff;
+    flex-shrink: 0;
+  }
+
+  .equipment-description {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .equipment-description strong {
+    display: block;
+    font-size: 12px;
+    color: #092c4b;
+  }
+
+  .equipment-description small {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+    color: #8194a6;
+  }
+
+  .available-tag {
+    background: #e8f7ee;
+    color: #168052;
+    font-size: 10px;
+    font-weight: 800;
+    border-radius: 6px;
+    padding: 8px;
+  }
+
+  .selection-empty,
+  .empty {
+    padding: 25px;
+    text-align: center;
+    color: #8194a6;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .selection-empty[hidden] {
+    display: none;
+  }
+
+  .form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid #edf1f5;
+  }
+
+  .form-footer p {
+    max-width: 600px;
+    font-size: 11px;
+    color: #8194a6;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .primary-btn,
+  .receive-btn {
+    border: 0;
+    border-radius: 8px;
+    padding: 13px 18px;
+    background: #087fc9;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .primary-btn:hover,
+  .receive-btn:hover {
+    background: #0567a5;
+  }
+
+  .primary-btn:disabled,
+  .receive-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .transfer-card {
+    border: 1px solid #e2eaf1;
+    border-radius: 11px;
+    padding: 20px;
+    margin-top: 16px;
+  }
+
+  .transfer-header,
+  .transfer-route {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .transfer-header h3 {
+    margin: 0 0 8px;
+    color: #092c4b;
+    font-size: 15px;
+  }
+
+  .transfer-header small {
+    color: #91a0ae;
+    font-size: 11px;
+  }
+
+  .status {
+    display: inline-block;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .status.in-transit {
+    background: #fff1e5;
+    color: #b75a14;
+  }
+
+  .status.received {
+    background: #e8f7ee;
+    color: #168052;
+  }
+
+  .status.neutral {
+    background: #eef2f6;
+    color: #62778b;
+  }
+
+  .transfer-route {
+    background: #f5f8fc;
+    border-radius: 9px;
+    padding: 19px;
+    margin-top: 18px;
+  }
+
+  .transfer-route > div {
+    flex: 1;
+  }
+
+  .transfer-route small {
+    display: block;
+    color: #91a0ae;
+    font-size: 10px;
+    margin-bottom: 9px;
+  }
+
+  .transfer-route strong {
+    display: block;
+    color: #092c4b;
+    font-size: 13px;
+  }
+
+  .route-arrow {
+    color: #159eff;
+    font-size: 25px;
+  }
+
+  .transfer-detail {
+    padding: 12px 0;
+    overflow-wrap: anywhere;
+  }
+
+  .transfer-detail p {
+    margin: 10px 0;
+    font-size: 12px;
+    color: #778b9f;
+    line-height: 1.6;
+  }
+
+  .transfer-detail strong {
+    color: #17324d;
+    margin-right: 5px;
+  }
+
+  .receive-form {
+    display: flex;
+    gap: 12px;
+    padding-top: 15px;
+    border-top: 1px solid #edf1f5;
+  }
+
+  .receive-form input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  th {
+    background: #f5f8fc;
+    text-align: left;
+    padding: 15px;
+    color: #778b9f;
+    font-weight: 700;
+  }
+
+  td {
+    padding: 16px 15px;
+    border-bottom: 1px solid #edf1f5;
+    color: #17324d;
+  }
+
+  .alert {
+    padding: 17px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+
+  .alert.success {
+    background: #e8f7ee;
+    color: #17683e;
+    border: 1px solid #b7e3c8;
+  }
+
+  .alert.error {
+    background: #fff4e9;
+    color: #8a4108;
+    border: 1px solid #f4cba7;
+  }
+
+  @media (max-width: 1150px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 950px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      box-shadow: 10px 0 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .sidebar.open {
+      transform: translateX(0);
+    }
+
+    .menu-toggle {
+      display: block;
+    }
+
+    .topbar {
+      padding: 0 18px;
+      height: 67px;
+    }
+
+    .user-info {
+      display: none;
+    }
+
+    .page {
+      padding: 23px 17px;
+    }
+
+    .page-heading {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .heading-badge {
+      display: none;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .panel {
+      padding: 18px;
+    }
+
+    .panel-heading,
+    .form-footer,
+    .receive-form {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .transfer-route {
+      gap: 10px;
+    }
+
+    .available-tag {
+      display: none;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .transfer-route {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .route-arrow {
+      transform: rotate(90deg);
+    }
+  }
+</style>

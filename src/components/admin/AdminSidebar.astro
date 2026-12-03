@@ -1,0 +1,230 @@
+---
+import {
+  LayoutDashboard,
+  Package,
+  Warehouse,
+  Truck,
+  History,
+  Users
+} from "@lucide/astro";
+
+interface Props {
+  activePage?: string;
+}
+
+const { activePage = "" } = Astro.props;
+
+const menu = [
+  {
+    nombre: "Dashboard",
+    href: "/admin",
+    id: "dashboard",
+    icono: LayoutDashboard
+  },
+  {
+    nombre: "Productos",
+    href: "/admin/productos",
+    id: "productos",
+    icono: Package
+  },
+  {
+    nombre: "Bodegas",
+    href: "/admin/bodegas",
+    id: "bodegas",
+    icono: Warehouse
+  },
+  {
+    nombre: "Traslados",
+    href: "/admin/traslados",
+    id: "traslados",
+    icono: Truck
+  },
+  {
+    nombre: "Movimientos",
+    href: "/admin/movimientos",
+    id: "movimientos",
+    icono: History
+  }
+];
+---
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <img
+      src="/images/headertelecom.png"
+      alt="E-TELECOM"
+      class="brand-logo"
+    />
+  </div>
+
+  <div class="menu-label">MENÚ PRINCIPAL</div>
+
+  <nav aria-label="Navegación administrativa">
+    {menu.map((item) => {
+      const Icono = item.icono;
+      const activo = activePage === item.id;
+
+      return (
+        <a
+          href={item.href}
+          class:list={["nav-link", { active: activo }]}
+          aria-current={activo ? "page" : undefined}
+        >
+          <Icono size={19} stroke-width={1.8} />
+          {item.nombre}
+        </a>
+      );
+    })}
+
+    <span class="nav-link disabled">
+      <Users size={19} stroke-width={1.8} />
+      Usuarios
+    </span>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="system-status">
+      <span class="status-dot"></span>
+      Sistema administrativo
+    </div>
+
+    <form method="POST" action="/admin/logout">
+      <button class="logout-btn" type="submit">
+        Cerrar sesión
+      </button>
+    </form>
+  </div>
+</aside>
+
+<style>
+  .sidebar {
+    width: 258px;
+    flex-shrink: 0;
+    background: #031d35;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 20;
+    border-right: 1px solid #17405f;
+  }
+
+  .brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 20px;
+    border-bottom: 1px solid #163b58;
+  }
+
+  .brand-logo {
+    width: 100%;
+    max-width: 185px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .menu-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #7897b0;
+    margin: 30px 24px 14px;
+  }
+
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0 13px;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 9px;
+    color: #aec5d9;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .nav-link :global(svg) {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+  }
+
+  .nav-link.active {
+    background: #123e60;
+    color: white;
+    border-left: 3px solid #ff6900;
+  }
+
+  .nav-link:not(.active):not(.disabled):hover {
+    background: #123e60;
+    color: white;
+  }
+
+  .nav-link.disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .sidebar-bottom {
+    margin-top: auto;
+    padding: 22px 18px;
+    border-top: 1px solid #163b58;
+  }
+
+  .system-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #9dbbd0;
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    background: #ff6900;
+    border-radius: 50%;
+  }
+
+  .logout-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid #35556e;
+    color: #d7e7f3;
+    padding: 12px;
+    border-radius: 9px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .logout-btn:hover {
+    background: #123e60;
+  }
+
+  @media (max-width: 760px) {
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      box-shadow: 10px 0 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .sidebar.open {
+      transform: translateX(0);
+    }
+  }
+</style>

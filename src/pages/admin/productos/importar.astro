@@ -1,0 +1,1415 @@
+
+---
+export const prerender = false;
+
+import { createSupabaseServerClient } from "../../../lib/supabase-server";
+import AdminSidebar from "../../../components/admin/AdminSidebar.astro";
+
+const supabase = createSupabaseServerClient(Astro);
+
+const {
+  data: { user },
+  error: authError,
+} = await supabase.auth.getUser();
+
+if (authError || !user) {
+  return Astro.redirect("/admin/login");
+}
+
+const { data: perfil, error: perfilError } = await supabase
+  .from("perfiles")
+  .select("nombre,rol,activo")
+  .eq("usuario_id", user.id)
+  .single();
+
+if (
+  perfilError ||
+  !perfil ||
+  perfil.rol !== "administrador" ||
+  perfil.activo !== true
+) {
+  return Astro.redirect("/admin/login?error=acceso");
+}
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Importación masiva | Administración</title>
+  </head>
+
+  <body>
+    <div class="layout">
+      <AdminSidebar activePage="productos" />
+
+      <div class="main">
+        <header class="topbar">
+          <div class="breadcrumb">
+            Administración <span>/</span>
+            <a href="/admin/productos">Productos</a>
+            <span>/</span> Importación masiva
+          </div>
+
+          <div class="user">
+            <strong>{perfil.nombre}</strong>
+            <small>Administrador</small>
+          </div>
+        </header>
+
+        <main class="content">
+          <a href="/admin/productos" class="back">
+            ← Volver a productos
+          </a>
+
+          <div class="heading">
+            <div class="eyebrow">● INVENTARIO CORPORATIVO</div>
+            <h1>Importación masiva</h1>
+            <p>
+              Registra múltiples equipos serializados para E-TELECOM
+              y E-RENTALS, manteniendo el control de propiedad,
+              bodega e historial de cada unidad.
+            </p>
+          </div>
+
+          <!-- PASO 01: PLANTILLA -->
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Preparar archivo Excel</h2>
+                <p>
+                  Descarga la plantilla y completa los datos de
+                  los equipos que deseas ingresar al inventario.
+                </p>
+              </div>
+              <span class="step">PASO 01</span>
+            </div>
+
+            <div class="template-content">
+              <div class="template-icon">XLSX</div>
+
+              <div class="template-info">
+                <strong>Plantilla de importación</strong>
+                <p>
+                  Incluye las seis columnas requeridas,
+                  listas desplegables y una hoja de instrucciones.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                id="descargar-plantilla"
+                class="download-btn"
+              >
+                Descargar plantilla
+              </button>
+            </div>
+
+            <div class="columns-info">
+              <h3>Columnas del archivo</h3>
+
+              <div class="columns-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Columna</th>
+                      <th>Descripción</th>
+                      <th>Obligatorio</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>producto_id</td>
+                      <td>Identificador exacto del producto</td>
+                      <td>Sí</td>
+                    </tr>
+                    <tr>
+                      <td>numero_serie</td>
+                      <td>Número de serie único del equipo</td>
+                      <td>Sí</td>
+                    </tr>
+                    <tr>
+                      <td>bodega</td>
+                      <td>Código único de la bodega</td>
+                      <td>Sí</td>
+                    </tr>
+                    <tr>
+                      <td>condicion</td>
+                      <td>NUEVO o USADO</td>
+                      <td>Sí</td>
+                    </tr>
+                    <tr>
+                      <td>codigo_interno</td>
+                      <td>Código interno del equipo</td>
+                      <td>No</td>
+                    </tr>
+                    <tr>
+                      <td>observaciones</td>
+                      <td>Comentarios adicionales</td>
+                      <td>No</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="warehouse-info">
+              <h3>Códigos de bodegas disponibles</h3>
+
+              <div class="warehouse-grid">
+                <div class="warehouse-card">
+                  <span class="warehouse-code">CAL</span>
+                  <strong>E-TELECOM</strong>
+                  <small>Calama</small>
+                </div>
+
+                <div class="warehouse-card">
+                  <span class="warehouse-code">STG</span>
+                  <strong>E-TELECOM</strong>
+                  <small>Santiago</small>
+                </div>
+
+                <div class="warehouse-card">
+                  <span class="warehouse-code">ER-CAL</span>
+                  <strong>E-RENTALS</strong>
+                  <small>Calama</small>
+                </div>
+
+                <div class="warehouse-card">
+                  <span class="warehouse-code">ER-STG</span>
+                  <strong>E-RENTALS</strong>
+                  <small>Santiago</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="notice">
+              <strong>Importante</strong>
+              <p>
+                Utiliza los códigos de bodega indicados.
+                No escribas solamente Calama o Santiago.
+                Se permiten hasta 500 equipos por archivo,
+                con un tamaño máximo de 2 MB.
+              </p>
+            </div>
+          </section>
+
+          <!-- PASO 02: ARCHIVO -->
+
+          <section class="panel panel-spacing">
+            <div class="panel-heading">
+              <div>
+                <h2>Seleccionar y validar archivo</h2>
+                <p>
+                  Comprobaremos los productos, bodegas,
+                  números de serie y posibles duplicados.
+                </p>
+              </div>
+              <span class="step">PASO 02</span>
+            </div>
+
+            <div class="upload-area">
+              <div class="upload-icon">↑</div>
+
+              <h3>Seleccionar archivo Excel</h3>
+
+              <p>Formato permitido: .xlsx · Máximo 2 MB</p>
+
+              <label for="archivo" class="select-file">
+                Examinar archivos
+              </label>
+
+              <input
+                id="archivo"
+                type="file"
+                accept=".xlsx"
+              />
+
+              <div
+                id="archivo-seleccionado"
+                class="filename"
+              >
+                Ningún archivo seleccionado
+              </div>
+            </div>
+
+            <div class="actions">
+              <a href="/admin/productos" class="cancel">
+                Cancelar
+              </a>
+
+              <button
+                type="button"
+                id="validar-archivo"
+                class="primary-btn"
+              >
+                Validar archivo →
+              </button>
+            </div>
+          </section>
+
+          <!-- PASO 03: VISTA PREVIA -->
+
+          <section
+            id="resultado-importacion"
+            class="panel panel-spacing resultado"
+            hidden
+          >
+            <div class="panel-heading">
+              <div>
+                <h2>Vista previa de equipos</h2>
+                <p id="resumen-importacion"></p>
+              </div>
+              <span class="step">PASO 03</span>
+            </div>
+
+            <div
+              id="errores-importacion"
+              class="errores"
+              hidden
+            ></div>
+
+            <div class="tabla-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Fila</th>
+                    <th>Modelo</th>
+                    <th>Número de serie</th>
+                    <th>Empresa</th>
+                    <th>Bodega</th>
+                    <th>Condición</th>
+                    <th>Código interno</th>
+                  </tr>
+                </thead>
+
+                <tbody id="filas-importacion"></tbody>
+              </table>
+            </div>
+
+            <p class="aviso-previo">
+              Esta es una vista previa. Ningún equipo ha sido
+              registrado todavía en Supabase.
+            </p>
+
+            <div class="acciones-importacion">
+              <button
+                type="button"
+                id="confirmar-importacion"
+                class="primary-btn"
+                disabled
+                hidden
+              >
+                Confirmar importación
+              </button>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      import ExcelJS from "exceljs";
+
+      type EquipoVista = {
+        fila: number;
+        producto_nombre: string;
+        numero_serie: string;
+        bodega: string;
+        bodega_id: number | null;
+        condicion: string;
+        codigo_interno: string;
+      };
+
+      type RespuestaValidacion = {
+        equipos: EquipoVista[];
+        errores: string[];
+        total: number;
+        valido: boolean;
+        error?: string;
+      };
+
+      type RespuestaConfirmacion = {
+        exito?: boolean;
+        total?: number;
+        error?: string;
+        errores?: string[];
+      };
+
+      const archivo = document.querySelector<HTMLInputElement>(
+        "#archivo"
+      );
+
+      const nombre = document.querySelector<HTMLElement>(
+        "#archivo-seleccionado"
+      );
+
+      const validar = document.querySelector<HTMLButtonElement>(
+        "#validar-archivo"
+      );
+
+      const descargar = document.querySelector<HTMLButtonElement>(
+        "#descargar-plantilla"
+      );
+
+      const resultado = document.querySelector<HTMLElement>(
+        "#resultado-importacion"
+      );
+
+      const resumen = document.querySelector<HTMLElement>(
+        "#resumen-importacion"
+      );
+
+      const erroresBox = document.querySelector<HTMLElement>(
+        "#errores-importacion"
+      );
+
+      const filasBox = document.querySelector<HTMLElement>(
+        "#filas-importacion"
+      );
+
+      const confirmar = document.querySelector<HTMLButtonElement>(
+        "#confirmar-importacion"
+      );
+
+      let archivoValidado: File | null = null;
+      let totalValidado = 0;
+      let procesando = false;
+
+      const BODEGAS: Record<
+        string,
+        { empresa: string; ciudad: string }
+      > = {
+        CAL: {
+          empresa: "E-TELECOM",
+          ciudad: "Calama",
+        },
+        STG: {
+          empresa: "E-TELECOM",
+          ciudad: "Santiago",
+        },
+        "ER-CAL": {
+          empresa: "E-RENTALS",
+          ciudad: "Calama",
+        },
+        "ER-STG": {
+          empresa: "E-RENTALS",
+          ciudad: "Santiago",
+        },
+      };
+
+      function agregarCelda(
+        fila: HTMLTableRowElement,
+        valor: string
+      ) {
+        const celda = document.createElement("td");
+        celda.textContent = valor;
+        fila.appendChild(celda);
+      }
+
+      function limpiarValidacion() {
+        archivoValidado = null;
+        totalValidado = 0;
+
+        if (resultado) {
+          resultado.hidden = true;
+        }
+
+        if (confirmar) {
+          confirmar.hidden = true;
+          confirmar.disabled = true;
+          confirmar.textContent = "Confirmar importación";
+        }
+      }
+
+      // ===================================================
+      // DESCARGAR PLANTILLA EXCEL
+      // ===================================================
+
+      descargar?.addEventListener("click", async () => {
+        if (procesando) return;
+
+        descargar.disabled = true;
+        descargar.textContent = "Generando plantilla...";
+
+        try {
+          const workbook = new ExcelJS.Workbook();
+
+          workbook.creator = "E-TELECOM / E-RENTALS";
+
+          const hoja = workbook.addWorksheet("Equipos");
+
+          hoja.columns = [
+            {
+              header: "producto_id",
+              key: "producto_id",
+              width: 35,
+            },
+            {
+              header: "numero_serie",
+              key: "numero_serie",
+              width: 30,
+            },
+            {
+              header: "bodega",
+              key: "bodega",
+              width: 15,
+            },
+            {
+              header: "condicion",
+              key: "condicion",
+              width: 15,
+            },
+            {
+              header: "codigo_interno",
+              key: "codigo_interno",
+              width: 25,
+            },
+            {
+              header: "observaciones",
+              key: "observaciones",
+              width: 50,
+            },
+          ];
+
+          const encabezado = hoja.getRow(1);
+
+          encabezado.font = {
+            bold: true,
+            color: { argb: "FFFFFFFF" },
+          };
+
+          encabezado.fill = {
+            type: "pattern",
+            pattern: "solid",
+            fgColor: { argb: "FF031D35" },
+          };
+
+          encabezado.height = 26;
+
+          encabezado.alignment = {
+            vertical: "middle",
+          };
+
+          hoja.views = [
+            {
+              state: "frozen",
+              ySplit: 1,
+            },
+          ];
+
+          hoja.autoFilter = {
+            from: "A1",
+            to: "F1",
+          };
+
+          // Mantener series y códigos internos como texto.
+          hoja.getColumn(2).numFmt = "@";
+          hoja.getColumn(5).numFmt = "@";
+
+          // =================================================
+          // VALIDACIONES EXCELJS CORREGIDAS
+          // =================================================
+          //
+          // Se aplica dataValidation a cada celda.
+          // No utilizamos hoja.dataValidations.add(),
+          // que provocaba los errores de TypeScript.
+          //
+          // Filas 2 a 501 = máximo 500 equipos.
+
+          for (let fila = 2; fila <= 501; fila++) {
+            // Columna C: Bodega
+            hoja.getCell(`C${fila}`).dataValidation = {
+              type: "list",
+              allowBlank: false,
+              formulae: ['"CAL,STG,ER-CAL,ER-STG"'],
+              showErrorMessage: true,
+              errorTitle: "Bodega inválida",
+              error:
+                "Selecciona un código de bodega válido.",
+            };
+
+            // Columna D: Condición
+            hoja.getCell(`D${fila}`).dataValidation = {
+              type: "list",
+              allowBlank: false,
+              formulae: ['"NUEVO,USADO"'],
+              showErrorMessage: true,
+              errorTitle: "Condición inválida",
+              error:
+                "Selecciona NUEVO o USADO.",
+            };
+          }
+
+          // =================================================
+          // HOJA DE INSTRUCCIONES
+          // =================================================
+
+          const instrucciones = workbook.addWorksheet(
+            "Instrucciones"
+          );
+
+          instrucciones.columns = [
+            { width: 28 },
+            { width: 52 },
+            { width: 25 },
+          ];
+
+          instrucciones.addRow([
+            "IMPORTACIÓN MASIVA DE EQUIPOS",
+          ]);
+
+          instrucciones.addRow([
+            "Completa la hoja Equipos desde la fila 2.",
+          ]);
+
+          instrucciones.addRow([
+            "Máximo 500 equipos por importación.",
+          ]);
+
+          instrucciones.addRow([]);
+
+          instrucciones.addRow([
+            "CÓDIGO",
+            "EMPRESA",
+            "CIUDAD",
+          ]);
+
+          instrucciones.addRow([
+            "CAL",
+            "E-TELECOM",
+            "Calama",
+          ]);
+
+          instrucciones.addRow([
+            "STG",
+            "E-TELECOM",
+            "Santiago",
+          ]);
+
+          instrucciones.addRow([
+            "ER-CAL",
+            "E-RENTALS",
+            "Calama",
+          ]);
+
+          instrucciones.addRow([
+            "ER-STG",
+            "E-RENTALS",
+            "Santiago",
+          ]);
+
+          instrucciones.addRow([]);
+
+          instrucciones.addRow([
+            "CONDICIONES",
+          ]);
+
+          instrucciones.addRow([
+            "NUEVO",
+            "Equipo nuevo",
+          ]);
+
+          instrucciones.addRow([
+            "USADO",
+            "Equipo usado",
+          ]);
+
+          instrucciones.addRow([]);
+
+          instrucciones.addRow([
+            "IMPORTANTE",
+          ]);
+
+          instrucciones.addRow([
+            "El producto_id debe existir en el catálogo.",
+          ]);
+
+          instrucciones.addRow([
+            "Los números de serie deben ser únicos.",
+          ]);
+
+          instrucciones.addRow([
+            "No modificar los encabezados de Equipos.",
+          ]);
+
+          instrucciones.addRow([
+            "No agregar columnas adicionales.",
+          ]);
+
+          // =================================================
+          // GENERAR DESCARGA
+          // =================================================
+
+          const buffer = await workbook.xlsx.writeBuffer();
+
+          const blob = new Blob([buffer as BlobPart], {
+            type:
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          });
+
+          const url = URL.createObjectURL(blob);
+
+          const enlace = document.createElement("a");
+
+          enlace.href = url;
+          enlace.download =
+            "Plantilla_Importacion_Equipos.xlsx";
+
+          document.body.appendChild(enlace);
+          enlace.click();
+          enlace.remove();
+
+          setTimeout(() => {
+            URL.revokeObjectURL(url);
+          }, 1000);
+        } catch (error) {
+          console.error(
+            "Error generando plantilla:",
+            error
+          );
+
+          alert(
+            "No fue posible generar la plantilla Excel."
+          );
+        } finally {
+          descargar.disabled = false;
+          descargar.textContent = "Descargar plantilla";
+        }
+      });
+
+      // ===================================================
+      // CAMBIO DE ARCHIVO
+      // ===================================================
+
+      archivo?.addEventListener("change", () => {
+        if (nombre) {
+          nombre.textContent =
+            archivo.files?.[0]?.name ??
+            "Ningún archivo seleccionado";
+        }
+
+        limpiarValidacion();
+      });
+
+      // ===================================================
+      // VALIDAR ARCHIVO
+      // ===================================================
+
+      validar?.addEventListener("click", async () => {
+        if (procesando) return;
+
+        limpiarValidacion();
+
+        if (!archivo?.files?.length) {
+          alert("Primero selecciona un archivo Excel.");
+          return;
+        }
+
+        const seleccionado = archivo.files[0];
+
+        if (
+          !seleccionado.name.toLowerCase().endsWith(".xlsx") ||
+          seleccionado.size === 0 ||
+          seleccionado.size > 2 * 1024 * 1024
+        ) {
+          alert(
+            "El archivo debe ser .xlsx y no superar 2 MB."
+          );
+          return;
+        }
+
+        procesando = true;
+        validar.disabled = true;
+        validar.textContent = "Validando archivo...";
+
+        try {
+          const formulario = new FormData();
+
+          formulario.append("archivo", seleccionado);
+
+          const respuesta = await fetch(
+            "/api/admin/validar-importacion",
+            {
+              method: "POST",
+              body: formulario,
+            }
+          );
+
+          const datos =
+            (await respuesta.json()) as RespuestaValidacion;
+
+          if (!respuesta.ok) {
+            throw new Error(
+              datos.error ??
+              "No fue posible validar el archivo."
+            );
+          }
+
+          if (
+            !resultado ||
+            !resumen ||
+            !erroresBox ||
+            !filasBox
+          ) {
+            return;
+          }
+
+          resultado.hidden = false;
+          filasBox.replaceChildren();
+          erroresBox.replaceChildren();
+
+          const equipos = datos.equipos ?? [];
+          const errores = datos.errores ?? [];
+
+          resumen.textContent =
+            `${datos.total} equipos detectados · ` +
+            `${errores.length} errores encontrados`;
+
+          // =================================================
+          // MOSTRAR VISTA PREVIA
+          // =================================================
+
+          for (const equipo of equipos) {
+            const tr = document.createElement("tr");
+
+            const codigo = equipo.bodega
+              .trim()
+              .toUpperCase();
+
+            const bodegaInfo = BODEGAS[codigo];
+
+            agregarCelda(
+              tr,
+              String(equipo.fila)
+            );
+
+            agregarCelda(
+              tr,
+              equipo.producto_nombre
+            );
+
+            agregarCelda(
+              tr,
+              equipo.numero_serie
+            );
+
+            agregarCelda(
+              tr,
+              bodegaInfo?.empresa ?? "No identificada"
+            );
+
+            agregarCelda(
+              tr,
+              bodegaInfo
+                ? `${bodegaInfo.ciudad} (${codigo})`
+                : codigo
+            );
+
+            agregarCelda(
+              tr,
+              equipo.condicion
+            );
+
+            agregarCelda(
+              tr,
+              equipo.codigo_interno || "—"
+            );
+
+            filasBox.appendChild(tr);
+          }
+
+          // =================================================
+          // MOSTRAR ERRORES
+          // =================================================
+
+          erroresBox.hidden = errores.length === 0;
+
+          if (errores.length > 0) {
+            const titulo = document.createElement(
+              "strong"
+            );
+
+            titulo.textContent =
+              "Se encontraron errores:";
+
+            const lista = document.createElement("ul");
+
+            for (const mensaje of errores) {
+              const li = document.createElement("li");
+
+              li.textContent = mensaje;
+              lista.appendChild(li);
+            }
+
+            erroresBox.append(titulo, lista);
+          }
+
+          // =================================================
+          // HABILITAR CONFIRMACIÓN
+          // =================================================
+
+          if (
+            datos.valido === true &&
+            errores.length === 0 &&
+            equipos.length > 0
+          ) {
+            archivoValidado = seleccionado;
+            totalValidado = equipos.length;
+
+            if (confirmar) {
+              confirmar.hidden = false;
+              confirmar.disabled = false;
+
+              confirmar.textContent =
+                `Confirmar importación de ${equipos.length} equipos`;
+            }
+          }
+
+          resultado.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        } catch (error) {
+          alert(
+            error instanceof Error
+              ? error.message
+              : "Ocurrió un error inesperado."
+          );
+        } finally {
+          procesando = false;
+          validar.disabled = false;
+          validar.textContent = "Validar archivo →";
+        }
+      });
+
+      // ===================================================
+      // CONFIRMAR IMPORTACIÓN
+      // ===================================================
+
+      confirmar?.addEventListener("click", async () => {
+        if (
+          procesando ||
+          !archivoValidado ||
+          totalValidado === 0
+        ) {
+          return;
+        }
+
+        const aceptado = window.confirm(
+          `¿Confirmas el ingreso de ${totalValidado} equipos?\n\n` +
+          "Esta operación registrará los números de serie " +
+          "y sus movimientos de ingreso."
+        );
+
+        if (!aceptado) return;
+
+        procesando = true;
+        confirmar.disabled = true;
+
+        if (validar) {
+          validar.disabled = true;
+        }
+
+        confirmar.textContent =
+          "Registrando equipos...";
+
+        try {
+          const formulario = new FormData();
+
+          formulario.append(
+            "archivo",
+            archivoValidado
+          );
+
+          const respuesta = await fetch(
+            "/api/admin/confirmar-importacion",
+            {
+              method: "POST",
+              body: formulario,
+            }
+          );
+
+          const datos =
+            (await respuesta.json()) as RespuestaConfirmacion;
+
+          if (
+            !respuesta.ok ||
+            datos.exito !== true
+          ) {
+            const detalle = Array.isArray(datos.errores)
+              ? "\n\n" + datos.errores.join("\n")
+              : "";
+
+            throw new Error(
+              (datos.error ??
+                "No fue posible importar los equipos.") +
+              detalle
+            );
+          }
+
+          archivoValidado = null;
+          totalValidado = 0;
+
+          confirmar.hidden = true;
+
+          alert(
+            "Importación completada correctamente.\n\n" +
+            `Equipos registrados: ${datos.total}`
+          );
+
+          window.location.href =
+            "/admin/productos";
+        } catch (error) {
+          alert(
+            error instanceof Error
+              ? error.message
+              : "Ocurrió un error inesperado."
+          );
+
+          // Ante un error se exige una nueva validación.
+          limpiarValidacion();
+        } finally {
+          procesando = false;
+
+          if (validar) {
+            validar.disabled = false;
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f6fa;
+    color: #17324d;
+  }
+
+  .layout {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  .main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .topbar {
+    min-height: 78px;
+    background: white;
+    border-bottom: 1px solid #e3e9f0;
+    padding: 20px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 13px;
+    color: #7d8da0;
+  }
+
+  .breadcrumb a {
+    color: #53728a;
+    text-decoration: none;
+  }
+
+  .breadcrumb span {
+    margin: 0 9px;
+    color: #b6c2ce;
+  }
+
+  .user {
+    text-align: right;
+  }
+
+  .user strong {
+    display: block;
+    color: #17324d;
+    font-size: 12px;
+  }
+
+  .user small {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+  }
+
+  .content {
+    padding: 35px;
+    max-width: 1250px;
+    margin: auto;
+  }
+
+  .back {
+    display: inline-block;
+    margin-bottom: 26px;
+    color: #087fc9;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .heading {
+    margin-bottom: 28px;
+  }
+
+  .eyebrow {
+    color: #168ad5;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  h1 {
+    font-size: 32px;
+    margin: 13px 0 10px;
+    color: #092c4b;
+  }
+
+  .heading p,
+  .panel-heading p {
+    color: #8090a1;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .panel {
+    background: white;
+    border: 1px solid #e2eaf1;
+    border-radius: 13px;
+    padding: 28px;
+    box-shadow: 0 5px 25px rgba(14, 47, 78, 0.035);
+  }
+
+  .panel-spacing {
+    margin-top: 24px;
+  }
+
+  .panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    border-bottom: 1px solid #edf1f5;
+    padding-bottom: 20px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 17px;
+    color: #153b59;
+  }
+
+  .panel-heading p {
+    margin: 8px 0 0;
+  }
+
+  .step {
+    background: #edf6ff;
+    color: #188bdb;
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .template-content {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 24px;
+    padding: 20px;
+    background: #f8fbfe;
+    border: 1px solid #e1ebf3;
+    border-radius: 12px;
+  }
+
+  .template-icon {
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: #e7f5ed;
+    color: #16864c;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .template-info {
+    flex: 1;
+  }
+
+  .template-info strong {
+    font-size: 14px;
+    color: #153b59;
+  }
+
+  .template-info p {
+    font-size: 12px;
+    color: #8090a1;
+    line-height: 1.6;
+    margin: 6px 0 0;
+  }
+
+  .download-btn,
+  .primary-btn {
+    background: #159eff;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 19px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .download-btn:hover:not(:disabled),
+  .primary-btn:hover:not(:disabled) {
+    background: #087fc9;
+  }
+
+  .download-btn:disabled,
+  .primary-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .columns-info,
+  .warehouse-info {
+    margin-top: 28px;
+  }
+
+  h3 {
+    color: #153b59;
+    font-size: 14px;
+    margin: 0 0 16px;
+  }
+
+  .columns-scroll,
+  .tabla-scroll {
+    overflow-x: auto;
+    margin-top: 18px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  th,
+  td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #e9eef4;
+  }
+
+  th {
+    background: #f3f8fc;
+    color: #627f95;
+    white-space: nowrap;
+  }
+
+  td {
+    color: #173b57;
+  }
+
+  .warehouse-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .warehouse-card {
+    padding: 17px;
+    background: #f8fbfe;
+    border: 1px solid #e1ebf3;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .warehouse-code {
+    color: #159eff;
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .warehouse-card strong {
+    color: #173b57;
+    font-size: 12px;
+  }
+
+  .warehouse-card small {
+    color: #8090a1;
+    font-size: 12px;
+  }
+
+  .notice {
+    background: #f4f8fc;
+    border-radius: 9px;
+    padding: 16px;
+    margin-top: 22px;
+    font-size: 12px;
+    color: #53728a;
+  }
+
+  .notice p {
+    margin: 7px 0 0;
+    line-height: 1.7;
+  }
+
+  .upload-area {
+    margin-top: 25px;
+    padding: 50px 20px;
+    border: 2px dashed #cfe1ef;
+    border-radius: 12px;
+    background: #f8fbfe;
+    text-align: center;
+  }
+
+  .upload-icon {
+    margin: 0 auto 18px;
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+    background: #e9f5ff;
+    color: #159eff;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    font-weight: 700;
+  }
+
+  .upload-area h3 {
+    margin: 0 0 10px;
+  }
+
+  .upload-area p {
+    color: #91a0ae;
+    font-size: 12px;
+  }
+
+  .select-file {
+    display: inline-block;
+    margin-top: 12px;
+    background: #159eff;
+    color: white;
+    border-radius: 9px;
+    padding: 13px 20px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  #archivo {
+    display: none;
+  }
+
+  .filename {
+    margin-top: 16px;
+    color: #53728a;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .actions,
+  .acciones-importacion {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    margin-top: 25px;
+  }
+
+  .cancel {
+    color: #6c8295;
+    font-size: 12px;
+    text-decoration: none;
+  }
+
+  .errores {
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid #f4cba7;
+    background: #fff4e9;
+    border-radius: 9px;
+    color: #8a4108;
+    font-size: 12px;
+  }
+
+  .errores li {
+    margin-top: 8px;
+  }
+
+  .aviso-previo {
+    margin-top: 20px;
+    color: #53728a;
+    font-size: 12px;
+  }
+
+  .resultado[hidden],
+  .errores[hidden],
+  #confirmar-importacion[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 1100px) {
+    .warehouse-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .layout {
+      display: block;
+    }
+
+    .topbar {
+      padding: 18px;
+    }
+
+    .user {
+      display: none;
+    }
+
+    .content {
+      padding: 23px 17px;
+    }
+
+    .panel {
+      padding: 18px;
+    }
+
+    .panel-heading {
+      flex-wrap: wrap;
+    }
+
+    .template-content {
+      flex-wrap: wrap;
+    }
+
+    .warehouse-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .actions,
+    .acciones-importacion {
+      flex-wrap: wrap;
+    }
+  }
+</style>

@@ -1,0 +1,885 @@
+<section class="sectores" id="sectores">
+
+    <div class="sectores-container">
+
+        <!-- ======================================
+             ENCABEZADO
+        ======================================= -->
+
+        <div class="sectores-header">
+
+            <span class="sectores-eyebrow">
+                <span class="sectores-dot"></span>
+                SECTORES DONDE OPERAMOS
+            </span>
+
+            <div class="sectores-heading">
+
+                <h2>
+                    Comunicación confiable para
+                    <span>operaciones exigentes.</span>
+                </h2>
+
+                <p>
+                    Soluciones de radiocomunicación diseñadas para mantener
+                    conectados equipos de trabajo en entornos industriales,
+                    operacionales y de alta exigencia.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ======================================
+             GRID DE SECTORES
+        ======================================= -->
+
+        <div class="sectores-grid">
+
+
+            <!-- MINERÍA -->
+
+            <article class="sector-card sector-card-main">
+
+                <div class="sector-image sector-image-mineria">
+                    <!-- Imagen la agregaremos en el siguiente paso -->
+                </div>
+
+                <div class="sector-overlay"></div>
+
+                <div class="sector-content">
+
+                    <span class="sector-number">
+                        01
+                    </span>
+
+                    <div class="sector-text">
+
+                        <span class="sector-category">
+                            OPERACIONES CRÍTICAS
+                        </span>
+
+                        <h3>
+                            Minería
+                        </h3>
+
+                        <p>
+                            Sistemas de radiocomunicación para faenas mineras,
+                            operaciones en terreno y entornos donde la
+                            continuidad de las comunicaciones es fundamental.
+                        </p>
+
+                    </div>
+
+                    <div class="sector-arrow">
+                        →
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- INDUSTRIA -->
+
+            <article class="sector-card">
+
+                <div class="sector-image sector-image-industria">
+                    <!-- Imagen posteriormente -->
+                </div>
+
+                <div class="sector-overlay"></div>
+
+                <div class="sector-content">
+
+                    <span class="sector-number">
+                        02
+                    </span>
+
+                    <div class="sector-text">
+
+                        <span class="sector-category">
+                            ENTORNOS INDUSTRIALES
+                        </span>
+
+                        <h3>
+                            Industria
+                        </h3>
+
+                        <p>
+                            Comunicaciones profesionales para plantas,
+                            instalaciones industriales y equipos de trabajo.
+                        </p>
+
+                    </div>
+
+                    <div class="sector-arrow">
+                        →
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- CONSTRUCCIÓN -->
+
+            <article class="sector-card">
+
+                <div class="sector-image sector-image-construccion">
+                    <!-- Imagen posteriormente -->
+                </div>
+
+                <div class="sector-overlay"></div>
+
+                <div class="sector-content">
+
+                    <span class="sector-number">
+                        03
+                    </span>
+
+                    <div class="sector-text">
+
+                        <span class="sector-category">
+                            OPERACIONES EN TERRENO
+                        </span>
+
+                        <h3>
+                            Construcción
+                        </h3>
+
+                        <p>
+                            Soluciones para coordinación de personal,
+                            supervisión y comunicación en obras y proyectos.
+                        </p>
+
+                    </div>
+
+                    <div class="sector-arrow">
+                        →
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- LOGÍSTICA -->
+
+            <article class="sector-card">
+
+                <div class="sector-image sector-image-logistica">
+                    <!-- Imagen posteriormente -->
+                </div>
+
+                <div class="sector-overlay"></div>
+
+                <div class="sector-content">
+
+                    <span class="sector-number">
+                        04
+                    </span>
+
+                    <div class="sector-text">
+
+                        <span class="sector-category">
+                            COORDINACIÓN OPERACIONAL
+                        </span>
+
+                        <h3>
+                            Logística y Transporte
+                        </h3>
+
+                        <p>
+                            Comunicación eficiente para operaciones logísticas,
+                            transporte, centros de distribución y coordinación
+                            de equipos móviles.
+                        </p>
+
+                    </div>
+
+                    <div class="sector-arrow">
+                        →
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+    /* ==========================================
+       SECCIÓN SECTORES
+    ========================================== */
+
+    .sectores {
+        position: relative;
+
+        padding: 70px 30px 55px;
+
+        overflow: hidden;
+
+        background:
+            radial-gradient(
+                circle at 85% 30%,
+                rgba(21, 158, 255, 0.035),
+                transparent 45%
+            ),
+            linear-gradient(
+                180deg,
+                #031827 0%,
+                #041a2b 25%,
+                #041c30 50%,
+                #041a2c 75%,
+                #031827 100%
+            );
+    }
+
+
+    .sectores-container {
+        width: min(1240px, 100%);
+        margin: 0 auto;
+    }
+
+
+    /* ==========================================
+       ENCABEZADO
+    ========================================== */
+
+    .sectores-header {
+        margin-bottom: 60px;
+    }
+
+
+    .sectores-eyebrow {
+        display: flex;
+        align-items: center;
+
+        gap: 12px;
+
+        margin-bottom: 22px;
+
+        color: #159eff;
+
+        font-size: 12px;
+        font-weight: 800;
+
+        letter-spacing: 3px;
+    }
+
+
+    .sectores-dot {
+        width: 7px;
+        height: 7px;
+
+        flex-shrink: 0;
+
+        border-radius: 50%;
+
+        background: #ff6900;
+
+        box-shadow:
+            0 0 8px
+            rgba(255, 105, 0, 0.7);
+    }
+
+
+    .sectores-heading {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1.15fr)
+            minmax(300px, 0.7fr);
+
+        gap: 80px;
+
+        align-items: end;
+    }
+
+
+    .sectores-heading h2 {
+        max-width: 720px;
+
+        margin: 0;
+
+        color: #ffffff;
+
+        font-size:
+            clamp(38px, 4vw, 58px);
+
+        line-height: 1.05;
+
+        letter-spacing: -2px;
+    }
+
+
+    .sectores-heading h2 span {
+        display: block;
+
+        color: #159eff;
+    }
+
+
+    .sectores-heading p {
+        max-width: 470px;
+
+        margin: 0;
+
+        color: #829fb4;
+
+        font-size: 15px;
+
+        line-height: 1.7;
+    }
+
+
+
+    /* ==========================================
+       GRID PRINCIPAL
+    ========================================== */
+
+    .sectores-grid {
+        display: grid;
+
+        grid-template-columns:
+            1.15fr 0.85fr;
+
+        grid-template-rows:
+            repeat(3, 190px);
+
+        gap: 18px;
+    }
+
+
+
+    /* ==========================================
+       TARJETAS
+    ========================================== */
+
+    .sector-card {
+        position: relative;
+
+        min-width: 0;
+
+        overflow: hidden;
+
+        border:
+            1px solid
+            rgba(96, 145, 180, 0.16);
+
+        border-radius: 12px;
+
+        background:
+            #041421;
+
+        isolation: isolate;
+
+        transition:
+            border-color 0.4s ease,
+            transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 0.4s ease;
+    }
+
+
+    /* MINERÍA GRANDE */
+
+    .sector-card-main {
+        grid-row:
+            1 / 4;
+    }
+
+
+
+    /* ==========================================
+       ESPACIO PARA LAS FOTOGRAFÍAS
+    ========================================== */
+
+    .sector-image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    transition:
+        transform 0.8s
+        cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+
+    /* ==========================================
+    IMÁGENES DE SECTORES
+    ========================================== */
+
+    .sector-image-mineria {
+        background-image:
+            url("/images/sectores/mineria.webp");
+    }
+
+    .sector-image-industria {
+        background-image:
+            url("/images/sectores/industria.webp");
+    }
+
+    .sector-image-construccion {
+        background-image:
+            url("/images/sectores/construccion.webp");
+    }
+
+    .sector-image-logistica {
+        background-image:
+            url("/images/sectores/logistica.webp");
+    }
+
+
+
+    /* ==========================================
+       OVERLAY
+    ========================================== */
+
+    .sector-overlay {
+        position: absolute;
+
+        inset: 0;
+
+        z-index: 1;
+
+        background:
+            linear-gradient(
+                90deg,
+                rgba(2, 12, 21, 0.94) 0%,
+                rgba(2, 12, 21, 0.76) 45%,
+                rgba(2, 12, 21, 0.25) 100%
+            );
+
+        pointer-events: none;
+    }
+
+
+    .sector-card-main .sector-overlay {
+        background:
+            linear-gradient(
+                0deg,
+                rgba(2, 12, 21, 0.96) 0%,
+                rgba(2, 12, 21, 0.55) 50%,
+                rgba(2, 12, 21, 0.15) 100%
+            );
+    }
+
+
+
+    /* ==========================================
+       LÍNEA SUPERIOR
+    ========================================== */
+
+    .sector-card::before {
+        content: "";
+
+        position: absolute;
+
+        z-index: 4;
+
+        top: 0;
+        left: 0;
+
+        width: 0;
+        height: 2px;
+
+        background:
+            linear-gradient(
+                90deg,
+                #159eff,
+                #ff6900
+            );
+
+        transition:
+            width 0.45s
+            cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+
+
+    /* ==========================================
+       CONTENIDO
+    ========================================== */
+
+    .sector-content {
+    position: relative;
+
+    z-index: 3;
+
+    min-height: 100%;
+    box-sizing: border-box;
+
+    display: grid;
+
+    grid-template-columns:
+        40px minmax(0, 1fr) 45px;
+
+    gap: 18px;
+
+    align-items: center;
+
+    padding: 28px 30px;
+    }
+
+
+        .sector-card-main .sector-content {
+            display: flex;
+            flex-direction: column;
+
+            align-items: flex-start;
+            justify-content: flex-end;
+
+            padding: 45px;
+
+            padding-top: 100px;
+        }
+
+        .sector-card-main .sector-text {
+        width: 100%;
+        max-width: 520px;
+    }
+
+    .sector-card-main .sector-arrow {
+        position: absolute;
+
+        right: 45px;
+        bottom: 45px;
+    }
+
+
+
+    /* ==========================================
+       NÚMERO
+    ========================================== */
+
+    .sector-number {
+        align-self: start;
+
+        color: #ff6900;
+
+        font-size: 11px;
+
+        font-weight: 800;
+
+        letter-spacing: 1px;
+    }
+
+
+    .sector-card-main .sector-number {
+        position: absolute;
+
+        top: 35px;
+        left: 45px;
+    }
+
+
+
+    /* ==========================================
+       TEXTO
+    ========================================== */
+
+    .sector-category {
+        display: block;
+
+        margin-bottom: 7px;
+
+        color: #729ab6;
+
+        font-size: 9px;
+
+        font-weight: 800;
+
+        letter-spacing: 1.8px;
+    }
+
+
+    .sector-text h3 {
+        margin: 0 0 8px;
+
+        color: #ffffff;
+
+        font-size: 23px;
+
+        line-height: 1.1;
+
+        transition:
+            color 0.3s ease;
+    }
+
+
+    .sector-text p {
+        max-width: 430px;
+
+        margin: 0;
+
+        color: #7f9bb0;
+
+        font-size: 12px;
+
+        line-height: 1.55;
+    }
+
+
+    .sector-card-main .sector-text h3 {
+        font-size:
+            clamp(32px, 3vw, 46px);
+    }
+
+
+    .sector-card-main .sector-text p {
+        max-width: 500px;
+
+        font-size: 14px;
+
+        line-height: 1.65;
+    }
+
+
+
+    /* ==========================================
+       FLECHA
+    ========================================== */
+
+    .sector-arrow {
+        width: 38px;
+        height: 38px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        justify-self: end;
+
+        border:
+            1px solid
+            rgba(91, 139, 173, 0.45);
+
+        border-radius: 50%;
+
+        color: #159eff;
+
+        font-size: 19px;
+
+        transition:
+            border-color 0.35s ease,
+            background 0.35s ease,
+            transform 0.35s ease,
+            box-shadow 0.35s ease;
+    }
+
+
+
+    /* ==========================================
+       HOVER
+    ========================================== */
+
+    .sector-card:hover {
+        border-color:
+            rgba(21, 158, 255, 0.55);
+
+        transform:
+            translateY(-3px);
+
+        box-shadow:
+            0 18px 45px
+            rgba(0, 0, 0, 0.20);
+    }
+
+
+    .sector-card:hover::before {
+        width: 100%;
+    }
+
+
+    .sector-card:hover .sector-image {
+        transform:
+            scale(1.035);
+    }
+
+
+    .sector-card:hover .sector-text h3 {
+        color: #159eff;
+    }
+
+
+    .sector-card:hover .sector-arrow {
+        border-color: #159eff;
+
+        background:
+            rgba(21, 158, 255, 0.07);
+
+        transform:
+            translateX(3px);
+
+        box-shadow:
+            0 0 15px
+            rgba(21, 158, 255, 0.12);
+    }
+
+
+
+    /* ==========================================
+       TABLET
+    ========================================== */
+
+    @media (max-width: 950px) {
+
+        .sectores {
+            padding:
+                100px 25px
+                110px;
+        }
+
+
+        .sectores-heading {
+            grid-template-columns:
+                1fr;
+
+            gap: 25px;
+        }
+
+
+        .sectores-grid {
+            grid-template-columns:
+                1fr 1fr;
+
+            grid-template-rows:
+                420px 220px 220px;
+        }
+
+
+        .sector-card-main {
+            grid-column:
+                1 / 3;
+
+            grid-row:
+                auto;
+        }
+
+    }
+
+
+
+    /* ==========================================
+       MÓVIL
+    ========================================== */
+
+    @media (max-width: 650px) {
+
+        .sectores {
+            padding:
+                85px 20px
+                95px;
+        }
+
+
+        .sectores-header {
+            margin-bottom:
+                40px;
+        }
+
+
+        .sectores-heading h2 {
+            font-size:
+                clamp(34px, 10vw, 44px);
+
+            letter-spacing:
+                -1.5px;
+        }
+
+
+        .sectores-grid {
+            display: flex;
+
+            flex-direction:
+                column;
+
+            gap: 14px;
+        }
+
+
+        .sector-card {
+            min-height:
+                210px;
+        }
+
+
+        .sector-card-main {
+            min-height:
+                420px;
+        }
+
+
+        .sector-content {
+            grid-template-columns:
+                30px minmax(0, 1fr) 36px;
+
+            gap: 12px;
+
+            padding:
+                24px 18px;
+        }
+
+
+        .sector-card-main .sector-content {
+            padding:
+                32px 25px;
+        }
+
+
+        .sector-card-main .sector-number {
+            top: 28px;
+            left: 25px;
+        }
+
+
+        .sector-text h3 {
+            font-size: 20px;
+        }
+
+
+        .sector-text p {
+            font-size: 12px;
+        }
+
+
+        .sector-arrow {
+            width: 34px;
+            height: 34px;
+
+            font-size: 17px;
+        }
+
+    }
+
+
+
+    /* ==========================================
+       ACCESIBILIDAD
+    ========================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .sector-card,
+        .sector-image,
+        .sector-text h3,
+        .sector-arrow,
+        .sector-card::before {
+            transition: none;
+        }
+
+    }
+
+</style>

@@ -1,0 +1,1329 @@
+
+---
+export const prerender = false;
+
+import { createSupabaseServerClient } from "../../../../lib/supabase-server";
+import AdminSidebar from "../../../../components/admin/AdminSidebar.astro";
+
+const supabase = createSupabaseServerClient(Astro);
+
+const {
+  data: { user },
+  error: authError,
+} = await supabase.auth.getUser();
+
+if (authError || !user) {
+  return Astro.redirect("/admin/login");
+}
+
+const { data: perfil, error: perfilError } = await supabase
+  .from("perfiles")
+  .select("nombre,rol,activo")
+  .eq("usuario_id", user.id)
+  .single();
+
+if (
+  perfilError ||
+  !perfil ||
+  perfil.rol !== "administrador" ||
+  perfil.activo !== true
+) {
+  return Astro.redirect("/admin/login?error=acceso");
+}
+
+const productoId = Astro.params.id ?? "";
+
+const { data: producto, error: productoError } = await supabase
+  .from("productos")
+  .select("id,nombre,categoria,control_inventario")
+  .eq("id", productoId)
+  .maybeSingle();
+
+if (productoError || !producto) {
+  return Astro.redirect("/admin/productos");
+}
+
+if (producto.control_inventario !== "serie") {
+  return Astro.redirect(
+    `/admin/productos/${encodeURIComponent(producto.id)}`
+  );
+}
+
+const { data: bodegasData, error: bodegasError } = await supabase
+  .from("bodegas")
+  .select("id,codigo,nombre,ciudad,activa,empresa_id")
+  .eq("activa", true)
+  .order("empresa_id")
+  .order("ciudad");
+
+const { data: empresasData, error: empresasError } = await supabase
+  .from("empresas")
+  .select("id,codigo,nombre")
+  .eq("activa", true);
+
+const empresasMap = new Map(
+  (empresasData ?? []).map((empresa) => [
+    empresa.id,
+    empresa.nombre,
+  ])
+);
+
+const bodegas = bodegasData ?? [];
+
+const bodegasValidas = bodegas.filter(
+  (bodega) => empresasMap.has(bodega.empresa_id)
+);
+
+const volver = `/admin/productos/${encodeURIComponent(producto.id)}`;
+
+// Activar únicamente cuando la función SQL
+// asigne correctamente empresa_propietaria_id.
+const HABILITAR_REGISTRO = true;
+
+const formularioDisponible =
+  HABILITAR_REGISTRO &&
+  !bodegasError &&
+  !empresasError &&
+  bodegasValidas.length > 0;
+
+let mensajeError = "";
+let mensajeExito = "";
+
+let valores = {
+  numero_serie: "",
+  bodega_id: "",
+  condicion: "NUEVO",
+  codigo_interno: "",
+  observaciones: "",
+};
+
+if (Astro.request.method === "POST") {
+  if (!formularioDisponible) {
+    mensajeError =
+      "El registro está temporalmente deshabilitado mientras verificamos la asignación de empresa propietaria.";
+  } else {
+    const origen = Astro.request.headers.get("origin");
+    const origenEsperado = new URL(Astro.request.url).origin;
+
+    if (origen !== origenEsperado) {
+      mensajeError = "Solicitud no autorizada.";
+    } else {
+      const datos = await Astro.request.formData();
+
+      valores = {
+        numero_serie: String(datos.get("numero_serie") ?? "").trim(),
+        bodega_id: String(datos.get("bodega_id") ?? ""),
+        condicion: String(datos.get("condicion") ?? ""),
+        codigo_interno: String(datos.get("codigo_interno") ?? "").trim(),
+        observaciones: String(datos.get("observaciones") ?? "").trim(),
+      };
+
+      const bodegaId = Number(valores.bodega_id);
+
+      if (
+        !valores.numero_serie ||
+        valores.numero_serie.length > 120
+      ) {
+        mensajeError = "Ingresa un número de serie válido.";
+      } else if (
+        !valores.bodega_id ||
+        !Number.isSafeInteger(bodegaId) ||
+        !bodegasValidas.some((bodega) => bodega.id === bodegaId)
+      ) {
+        mensajeError = "Selecciona una bodega válida.";
+      } else if (
+        valores.condicion !== "NUEVO" &&
+        valores.condicion !== "USADO"
+      ) {
+        mensajeError = "Selecciona una condición válida.";
+      } else if (valores.codigo_interno.length > 120) {
+        mensajeError = "El código interno es demasiado largo.";
+      } else if (valores.observaciones.length > 5000) {
+        mensajeError = "Las observaciones son demasiado extensas.";
+      } else {
+        const { error } = await supabase.rpc(
+          "registrar_equipo_serializado",
+          {
+            p_producto_id: producto.id,
+            p_numero_serie: valores.numero_serie,
+            p_bodega_id: bodegaId,
+            p_condicion: valores.condicion,
+            p_codigo_interno: valores.codigo_interno || null,
+            p_observaciones: valores.observaciones || null,
+          }
+        );
+
+        if (error) {
+          console.error("Error al registrar equipo:", error);
+
+          mensajeError =
+            error.code === "23505"
+              ? "El número de serie ya está registrado."
+              : "No se pudo registrar el equipo. Revisa los datos e inténtalo nuevamente.";
+        } else {
+          mensajeExito = "Equipo registrado correctamente en el inventario.";
+
+          valores = {
+            numero_serie: "",
+            bodega_id: "",
+            condicion: "NUEVO",
+            codigo_interno: "",
+            observaciones: "",
+          };
+        }
+      }
+    }
+  }
+}
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Registrar equipo | E-TELECOM</title>
+  </head>
+
+  <body>
+    <div class="admin-layout">
+      <AdminSidebar activePage="productos" />
+
+      <div class="main-area">
+        <header class="topbar">
+          <div class="breadcrumb">
+            <a href="/admin">Administración</a>
+            <span>/</span>
+            <a href="/admin/productos">Productos</a>
+            <span>/</span>
+            <a href={volver}>Detalle</a>
+            <span>/</span>
+            Registrar equipo
+          </div>
+
+          <div class="topbar-right">
+            <div class="user-info">
+              <strong>{perfil.nombre || "Administrador"}</strong>
+              <small>Administrador</small>
+            </div>
+            <div class="avatar">AD</div>
+          </div>
+        </header>
+
+        <main class="content">
+          <a href={volver} class="back-link">
+            ← Volver a la ficha del producto
+          </a>
+
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            INVENTARIO CORPORATIVO
+          </div>
+
+          <div class="page-heading">
+            <h1>Registrar equipo</h1>
+            <p>
+              Ingreso individual de equipos mediante número de serie.
+            </p>
+          </div>
+
+          <div class="form-layout">
+            <section class="panel">
+              <div class="panel-heading">
+                <h2>Información del equipo</h2>
+                <p>
+                  Completa los datos correspondientes a la unidad
+                  que deseas incorporar al inventario.
+                </p>
+              </div>
+
+              <div class="model-box">
+                <span>MODELO SELECCIONADO</span>
+                <strong>{producto.nombre}</strong>
+                <small>
+                  {producto.categoria ?? "Sin categoría"}
+                  {" · "}
+                  Control por número de serie
+                </small>
+              </div>
+
+              <form
+                id="registro-form"
+                class="registration-form"
+                method="POST"
+              >
+                {mensajeError && (
+                  <div class="form-message error" role="alert">
+                    {mensajeError}
+                  </div>
+                )}
+
+                {mensajeExito && (
+                  <div class="form-message success" role="status">
+                    {mensajeExito}
+                    <a href={volver}>
+                      Volver a la ficha del producto
+                    </a>
+                  </div>
+                )}
+
+                {(bodegasError || empresasError) && (
+                  <div class="form-message error" role="alert">
+                    No fue posible consultar las empresas y bodegas.
+                    Revisa los permisos de Supabase.
+                  </div>
+                )}
+
+                <div class="field">
+                  <label for="numero_serie">
+                    Número de serie <em>*</em>
+                  </label>
+
+                  <input
+                    id="numero_serie"
+                    name="numero_serie"
+                    type="text"
+                    value={valores.numero_serie}
+                    placeholder="Ingresa el número de serie"
+                    autocomplete="off"
+                    maxlength="120"
+                    required
+                  />
+
+                  <small>
+                    Debe ser único en todo el inventario corporativo.
+                  </small>
+                </div>
+
+                <div class="field">
+                  <label for="bodega_id">
+                    Bodega de ingreso <em>*</em>
+                  </label>
+
+                  <select
+                    id="bodega_id"
+                    name="bodega_id"
+                    required
+                    disabled={!!bodegasError || !!empresasError || bodegasValidas.length === 0}
+                  >
+                    <option value="">Seleccionar bodega</option>
+
+                    {bodegasValidas.map((bodega) => (
+                      <option
+                        value={bodega.id}
+                        selected={valores.bodega_id === String(bodega.id)}
+                      >
+                        {empresasMap.get(bodega.empresa_id)}
+                        {" — "}
+                        {bodega.ciudad}
+                      </option>
+                    ))}
+                  </select>
+
+                  <small>
+                    Selecciona la empresa y ubicación física de ingreso.
+                  </small>
+                </div>
+
+                <div class="field">
+                  <label for="condicion">
+                    Condición del equipo <em>*</em>
+                  </label>
+
+                  <select
+                    id="condicion"
+                    name="condicion"
+                    required
+                  >
+                    <option
+                      value="NUEVO"
+                      selected={valores.condicion === "NUEVO"}
+                    >
+                      Nuevo
+                    </option>
+                    <option
+                      value="USADO"
+                      selected={valores.condicion === "USADO"}
+                    >
+                      Usado
+                    </option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="codigo_interno">
+                    Código interno
+                  </label>
+
+                  <input
+                    id="codigo_interno"
+                    name="codigo_interno"
+                    type="text"
+                    value={valores.codigo_interno}
+                    placeholder="Opcional"
+                    maxlength="120"
+                  />
+                </div>
+
+                <div class="field full-width">
+                  <label for="observaciones">
+                    Observaciones
+                  </label>
+
+                  <textarea
+                    id="observaciones"
+                    name="observaciones"
+                    rows="4"
+                    maxlength="5000"
+                    placeholder="Información adicional del equipo (opcional)"
+                  >{valores.observaciones}</textarea>
+                </div>
+
+                <div class="form-actions">
+                  <a href={volver} class="cancel-btn">
+                    Cancelar
+                  </a>
+
+                  <button
+                    type="submit"
+                    class="submit-btn"
+                    disabled={!formularioDisponible}
+                  >
+                    Registrar equipo
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <aside class="information-panel">
+              <div class="info-icon">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="4" y="3" width="16" height="18" rx="2" />
+                  <path d="M8 8h8M8 12h8M8 16h5" />
+                </svg>
+              </div>
+
+              <h3>Registro individual</h3>
+
+              <p>
+                Cada equipo será identificado mediante un número
+                de serie único y asociado a su bodega correspondiente.
+              </p>
+
+              <div class="info-divider"></div>
+
+              <h4>Datos del registro</h4>
+
+              <ul>
+                <li>Modelo seleccionado automáticamente</li>
+                <li>Número de serie obligatorio</li>
+                <li>Empresa y bodega de almacenamiento</li>
+                <li>Condición: nuevo o usado</li>
+                <li>Código interno opcional</li>
+                <li>Observaciones adicionales</li>
+              </ul>
+
+              <div class="ownership-note">
+                <strong>Propiedad del equipo</strong>
+                <p>
+                  La empresa propietaria debe quedar registrada
+                  independientemente de la ubicación física.
+                  Un traslado de bodega no modifica la propiedad.
+                </p>
+              </div>
+
+              {!HABILITAR_REGISTRO && (
+                <div class="pending-note">
+                  <strong>Registro temporalmente bloqueado</strong>
+                  <p>
+                    Estamos verificando la asignación automática
+                    de empresa propietaria en Supabase antes de
+                    habilitar nuevos ingresos.
+                  </p>
+                </div>
+              )}
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div
+      id="confirmacion-overlay"
+      class="confirmacion-overlay"
+      hidden
+    >
+      <section
+        class="confirmacion-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="confirmacion-titulo"
+        aria-describedby="confirmacion-descripcion"
+        tabindex="-1"
+      >
+        <div class="confirmacion-header">
+          <div class="confirmacion-icon" aria-hidden="true">✓</div>
+
+          <div>
+            <h2 id="confirmacion-titulo">
+              Confirmar registro de equipo
+            </h2>
+            <p id="confirmacion-descripcion">
+              Verifica los datos antes de incorporar
+              esta unidad al inventario.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            id="cerrar-confirmacion"
+            class="confirmacion-close"
+            aria-label="Cerrar confirmación"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="confirmacion-detalles">
+          <div>
+            <span>Modelo</span>
+            <strong id="confirmacion-modelo"></strong>
+          </div>
+
+          <div>
+            <span>Número de serie</span>
+            <strong id="confirmacion-serie"></strong>
+          </div>
+
+          <div>
+            <span>Empresa y bodega</span>
+            <strong id="confirmacion-bodega"></strong>
+          </div>
+
+          <div>
+            <span>Condición</span>
+            <strong id="confirmacion-condicion"></strong>
+          </div>
+        </div>
+
+        <p class="confirmacion-aviso">
+          Esta operación incorporará una unidad disponible
+          al inventario de la bodega seleccionada.
+        </p>
+
+        <div class="confirmacion-acciones">
+          <button
+            type="button"
+            id="cancelar-confirmacion"
+            class="confirmacion-cancelar"
+          >
+            Cancelar
+          </button>
+
+          <button
+            type="button"
+            id="aceptar-confirmacion"
+            class="confirmacion-aceptar"
+          >
+            Confirmar registro
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const formulario =
+        document.querySelector<HTMLFormElement>("#registro-form");
+
+      const overlay =
+        document.querySelector<HTMLDivElement>("#confirmacion-overlay");
+
+      const modal =
+        overlay?.querySelector<HTMLElement>(".confirmacion-modal");
+
+      const aceptar =
+        document.querySelector<HTMLButtonElement>("#aceptar-confirmacion");
+
+      const cancelar =
+        document.querySelector<HTMLButtonElement>("#cancelar-confirmacion");
+
+      const cerrar =
+        document.querySelector<HTMLButtonElement>("#cerrar-confirmacion");
+
+      let enviando = false;
+      let focoAnterior: HTMLElement | null = null;
+
+      function cerrarModal() {
+        if (!overlay || enviando) return;
+
+        overlay.hidden = true;
+        document.body.classList.remove("modal-abierto");
+        focoAnterior?.focus();
+      }
+
+      formulario?.addEventListener("submit", (evento) => {
+        evento.preventDefault();
+
+        if (
+          enviando ||
+          !formulario.reportValidity() ||
+          !overlay
+        ) {
+          return;
+        }
+
+        const datos = new FormData(formulario);
+
+        const serie = String(
+          datos.get("numero_serie") ?? ""
+        ).trim();
+
+        const selectorBodega =
+          formulario.querySelector<HTMLSelectElement>("#bodega_id");
+
+        const bodega =
+          selectorBodega?.selectedOptions[0]?.textContent?.trim() ??
+          "Sin bodega";
+
+        const condicion = String(
+          datos.get("condicion") ?? ""
+        );
+
+        const modelo =
+          document.querySelector<HTMLElement>(
+            ".model-box strong"
+          )?.textContent?.trim() ?? "";
+
+        if (!serie) return;
+
+        const asignar = (id: string, valor: string) => {
+          const elemento = document.getElementById(id);
+
+          if (elemento) {
+            elemento.textContent = valor;
+          }
+        };
+
+        asignar("confirmacion-modelo", modelo);
+        asignar("confirmacion-serie", serie);
+        asignar("confirmacion-bodega", bodega);
+        asignar(
+          "confirmacion-condicion",
+          condicion === "NUEVO" ? "Nuevo" : "Usado"
+        );
+
+        focoAnterior = document.activeElement as HTMLElement | null;
+
+        overlay.hidden = false;
+        document.body.classList.add("modal-abierto");
+        modal?.focus();
+      });
+
+      aceptar?.addEventListener("click", () => {
+        if (!formulario || enviando) return;
+
+        enviando = true;
+
+        if (aceptar) {
+          aceptar.disabled = true;
+          aceptar.textContent = "Registrando...";
+        }
+
+        HTMLFormElement.prototype.submit.call(formulario);
+      });
+
+      cancelar?.addEventListener("click", cerrarModal);
+      cerrar?.addEventListener("click", cerrarModal);
+
+      overlay?.addEventListener("click", (evento) => {
+        if (evento.target === overlay) cerrarModal();
+      });
+
+      document.addEventListener("keydown", (evento) => {
+        if (
+          !overlay ||
+          overlay.hidden ||
+          enviando
+        ) {
+          return;
+        }
+
+        if (evento.key === "Escape") {
+          cerrarModal();
+        }
+
+        if (evento.key === "Tab" && modal) {
+          const elementos = Array.from(
+            modal.querySelectorAll<HTMLButtonElement>(
+              "button:not(:disabled)"
+            )
+          );
+
+          const primero = elementos[0];
+          const ultimo = elementos[elementos.length - 1];
+
+          if (
+            evento.shiftKey &&
+            document.activeElement === primero
+          ) {
+            evento.preventDefault();
+            ultimo?.focus();
+          } else if (
+            !evento.shiftKey &&
+            document.activeElement === ultimo
+          ) {
+            evento.preventDefault();
+            primero?.focus();
+          } else if (document.activeElement === modal) {
+            evento.preventDefault();
+            (evento.shiftKey ? ultimo : primero)?.focus();
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(body) {
+    margin: 0;
+    background: #f3f6fa;
+    color: #17324d;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .admin-layout {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  .main-area {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .topbar {
+    min-height: 78px;
+    padding: 15px 35px;
+    background: white;
+    border-bottom: 1px solid #e3e9f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .breadcrumb {
+    font-size: 13px;
+    color: #7d8da0;
+    line-height: 1.7;
+  }
+
+  .breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    color: #159eff;
+  }
+
+  .breadcrumb span {
+    margin: 0 9px;
+    color: #b6c2ce;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+  }
+
+  .user-info {
+    text-align: right;
+  }
+
+  .user-info strong {
+    display: block;
+    font-size: 12px;
+  }
+
+  .user-info small {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    color: #8194a6;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #e4f3ff;
+    color: #087fc9;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .content {
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 35px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #168ad5;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #168ad5;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  .eyebrow-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #ff6900;
+    border-radius: 50%;
+  }
+
+  .page-heading {
+    margin: 15px 0 30px;
+  }
+
+  h1 {
+    margin: 0 0 10px;
+    font-size: 30px;
+    color: #092c4b;
+  }
+
+  .page-heading p {
+    margin: 0;
+    font-size: 13px;
+    color: #8090a1;
+  }
+
+  .form-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .panel,
+  .information-panel {
+    min-width: 0;
+    background: white;
+    border: 1px solid #e2eaf1;
+    border-radius: 13px;
+    box-shadow: 0 5px 25px rgba(14, 47, 78, 0.035);
+  }
+
+  .panel {
+    padding: 28px;
+  }
+
+  .panel-heading {
+    padding-bottom: 22px;
+    border-bottom: 1px solid #edf1f5;
+  }
+
+  h2 {
+    margin: 0;
+    color: #153b59;
+    font-size: 17px;
+  }
+
+  .panel-heading p {
+    margin: 9px 0 0;
+    color: #91a0ae;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .model-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 25px 0;
+    padding: 18px;
+    background: #edf6ff;
+    border: 1px solid #d5eaff;
+    border-radius: 10px;
+  }
+
+  .model-box span {
+    color: #168ad5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  .model-box strong {
+    font-size: 15px;
+    color: #092c4b;
+  }
+
+  .model-box small {
+    color: #7995ac;
+    font-size: 11px;
+  }
+
+  .registration-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .field.full-width {
+    grid-column: 1 / -1;
+  }
+
+  .field label {
+    color: #365873;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .field em {
+    color: #ff6900;
+    font-style: normal;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
+    background: white;
+    border: 1px solid #dbe5ed;
+    border-radius: 8px;
+    color: #17324d;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: #159eff;
+    box-shadow: 0 0 0 3px rgba(21, 158, 255, 0.1);
+  }
+
+  .field small {
+    font-size: 11px;
+    color: #97a5b3;
+    line-height: 1.5;
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    border-top: 1px solid #edf1f5;
+    padding-top: 23px;
+  }
+
+  .cancel-btn,
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    text-decoration: none;
+  }
+
+  .cancel-btn {
+    background: white;
+    border: 1px solid #dbe5ed;
+    color: #607b90;
+  }
+
+  .submit-btn {
+    background: #159eff;
+    color: white;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .submit-btn:hover:not(:disabled) {
+    background: #087fc9;
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .information-panel {
+    padding: 25px;
+  }
+
+  .info-icon {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    background: #edf6ff;
+    color: #159eff;
+    margin-bottom: 22px;
+  }
+
+  .information-panel h3 {
+    font-size: 16px;
+    color: #153b59;
+    margin: 0 0 13px;
+  }
+
+  .information-panel p {
+    font-size: 12px;
+    color: #8499aa;
+    line-height: 1.8;
+    margin: 0;
+  }
+
+  .info-divider {
+    height: 1px;
+    background: #edf1f5;
+    margin: 23px 0;
+  }
+
+  .information-panel h4 {
+    margin: 0 0 14px;
+    color: #385a74;
+    font-size: 12px;
+  }
+
+  .information-panel ul {
+    margin: 0;
+    padding-left: 19px;
+    color: #8196a8;
+    font-size: 12px;
+    line-height: 2.1;
+  }
+
+  .ownership-note,
+  .pending-note {
+    margin-top: 24px;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+
+  .ownership-note {
+    background: #edf6ff;
+    border: 1px solid #d5eaff;
+    color: #174b76;
+  }
+
+  .ownership-note strong,
+  .pending-note strong {
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .ownership-note p {
+    color: #527b9a;
+  }
+
+  .pending-note {
+    background: #fff5e9;
+    border: 1px solid #ffe0ba;
+    color: #99621f;
+  }
+
+  .pending-note p {
+    color: #99621f;
+  }
+
+  .form-message {
+    grid-column: 1 / -1;
+    padding: 14px 16px;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .form-message.error {
+    background: #fff0f0;
+    border: 1px solid #f3c5c5;
+    color: #a12b2b;
+  }
+
+  .form-message.success {
+    background: #eaf8ef;
+    border: 1px solid #bce6ca;
+    color: #236c42;
+  }
+
+  .form-message a {
+    display: block;
+    margin-top: 8px;
+    color: inherit;
+    font-weight: 700;
+  }
+
+  :global(body.modal-abierto) {
+    overflow: hidden;
+  }
+
+  .confirmacion-overlay[hidden] {
+    display: none !important;
+  }
+
+  .confirmacion-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(3, 29, 53, 0.68);
+    backdrop-filter: blur(4px);
+  }
+
+  .confirmacion-modal {
+    width: min(100%, 530px);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: 28px;
+    background: white;
+    border: 1px solid #dbe5ed;
+    border-radius: 16px;
+    box-shadow: 0 25px 70px rgba(0, 16, 38, 0.28);
+    outline: none;
+  }
+
+  .confirmacion-header {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .confirmacion-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: #e8f4ff;
+    color: #159eff;
+    font-size: 23px;
+    font-weight: 800;
+  }
+
+  .confirmacion-header > div:nth-child(2) {
+    flex: 1;
+  }
+
+  .confirmacion-header h2 {
+    margin: 1px 0 8px;
+    color: #031d35;
+    font-size: 18px;
+    line-height: 1.3;
+  }
+
+  .confirmacion-header p {
+    margin: 0;
+    color: #70869a;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .confirmacion-close {
+    border: 0;
+    background: transparent;
+    color: #7890a5;
+    font-size: 26px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 2px;
+  }
+
+  .confirmacion-detalles {
+    margin-top: 24px;
+    padding: 8px 18px;
+    border: 1px solid #e3ebf3;
+    border-radius: 10px;
+    background: #f5f8fc;
+  }
+
+  .confirmacion-detalles > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e2eaf2;
+  }
+
+  .confirmacion-detalles > div:last-child {
+    border-bottom: 0;
+  }
+
+  .confirmacion-detalles span {
+    color: #73899b;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .confirmacion-detalles strong {
+    color: #092c4b;
+    font-size: 12px;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .confirmacion-aviso {
+    color: #49677e;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 18px 0 22px;
+  }
+
+  .confirmacion-aviso::before {
+    content: "●";
+    color: #ff6900;
+    margin-right: 8px;
+  }
+
+  .confirmacion-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .confirmacion-acciones button {
+    border-radius: 8px;
+    padding: 12px 18px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .confirmacion-cancelar {
+    background: white;
+    border: 1px solid #dbe5ed;
+    color: #607b90;
+  }
+
+  .confirmacion-aceptar {
+    background: #159eff;
+    border: 1px solid #159eff;
+    color: white;
+  }
+
+  .confirmacion-aceptar:hover:not(:disabled) {
+    background: #087fc9;
+  }
+
+  .confirmacion-aceptar:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  @media (max-width: 1100px) {
+    .form-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .topbar {
+      padding: 15px 18px;
+    }
+
+    .user-info {
+      display: none;
+    }
+
+    .content {
+      padding: 24px 17px;
+    }
+
+    .panel {
+      padding: 20px;
+    }
+
+    .registration-form {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .confirmacion-modal {
+      padding: 20px;
+    }
+
+    .confirmacion-detalles > div {
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .confirmacion-detalles strong {
+      text-align: left;
+    }
+
+    .confirmacion-acciones {
+      flex-direction: column-reverse;
+    }
+
+    .confirmacion-acciones button {
+      width: 100%;
+    }
+
+    .form-actions {
+      flex-wrap: wrap;
+    }
+  }
+</style>

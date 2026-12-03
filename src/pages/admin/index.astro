@@ -1,0 +1,1091 @@
+---
+export const prerender = false;
+
+import { createSupabaseServerClient } from "../../lib/supabase-server";
+
+import {
+  LayoutDashboard,
+  Package,
+  Warehouse,
+  Truck,
+  History,
+  Users
+} from "@lucide/astro";
+
+import AdminSidebar from "../../components/admin/AdminSidebar.astro";
+
+const supabase = createSupabaseServerClient(Astro);
+
+const {
+  data: { user },
+  error,
+} = await supabase.auth.getUser();
+
+if (error || !user) {
+  return Astro.redirect("/admin/login");
+}
+
+const { data: perfil, error: perfilError } = await supabase
+  .from("perfiles")
+  .select("nombre, rol, activo")
+  .eq("usuario_id", user.id)
+  .single();
+
+if (
+  perfilError ||
+  !perfil ||
+  perfil.rol !== "administrador" ||
+  perfil.activo !== true
+) {
+  return Astro.redirect("/admin/login?error=acceso");
+}
+
+type Existencia = {
+  producto_id: string;
+  bodega_id: number;
+  cantidad_fisica: number;
+  cantidad_reservada: number;
+  cantidad_no_vendible: number;
+};
+type EquipoSerializado = {
+  id: number;
+  producto_id: string;
+  bodega_id: number | null;
+  estado:
+    | "DISPONIBLE"
+    | "RESERVADO"
+    | "NO_VENDIBLE"
+    | "EN_TRANSITO"
+    | "BAJA";
+};
+
+type Bodega = { id: number; nombre: string; ciudad: string; activa: boolean };
+type Movimiento = {
+  id: number;
+  producto_id: string;
+  bodega_id: number;
+  tipo_movimiento: string;
+  cantidad: number;
+  motivo: string | null;
+  referencia: string | null;
+  created_at: string;
+};
+
+type HistorialEquipo = {
+  id: number;
+  equipo_id: number;
+  tipo_evento: string;
+  bodega_origen_id: number | null;
+  bodega_destino_id: number | null;
+  observaciones: string | null;
+  created_at: string;
+};
+
+type EquipoHistorial = {
+  id: number;
+  numero_serie: string;
+  producto_id: string;
+};
+
+type MovimientoDashboard = {
+  clave: string;
+  titulo: string;
+  detalle: string;
+  fecha: string;
+  cantidad: number;
+  bodega: string;
+};
+
+// Las consultas solo se ejecutan después de validar el perfil administrativo.
+const [
+  productosResult,
+  bodegasResult,
+  movimientosResult,
+  historialResult
+] = await Promise.all([
+  supabase
+    .from("productos")
+    .select("id", { count: "exact", head: true }),
+
+  supabase
+    .from("bodegas")
+    .select("id,nombre,ciudad,activa")
+    .order("nombre"),
+
+  supabase
+    .from("movimientos_inventario")
+    .select("id,producto_id,bodega_id,tipo_movimiento,cantidad,motivo,referencia,created_at")
+    .order("created_at", { ascending: false })
+    .limit(8),
+
+  supabase
+  .from("historial_equipos")
+  .select(
+    "id,equipo_id,tipo_evento,bodega_origen_id,bodega_destino_id,observaciones,created_at"
+  )
+  .order("created_at", { ascending: false })
+  .order("id", { ascending: false })
+  .limit(8),  
+]);
+
+const historial = (historialResult.data ?? []) as HistorialEquipo[];
+
+const idsEquipos = [...new Set(historial.map((h) => h.equipo_id))];
+
+const equiposHistorialResult = idsEquipos.length > 0
+  ? await supabase
+      .from("equipos_serializados")
+      .select("id,numero_serie,producto_id")
+      .in("id", idsEquipos)
+  : { data: [] as EquipoHistorial[], error: null };
+
+const equiposHistorial = new Map<number, EquipoHistorial>(
+  ((equiposHistorialResult.data ?? []) as EquipoHistorial[])
+    .map((equipo) => [equipo.id, equipo])
+);
+
+const idsProductos = [
+  ...new Set([
+    ...historial
+      .map((h) => equiposHistorial.get(h.equipo_id)?.producto_id)
+      .filter((id): id is string => Boolean(id)),
+    ...((movimientosResult.data ?? []) as Movimiento[])
+      .map((m) => m.producto_id),
+  ]),
+];
+
+const nombresProductosResult = idsProductos.length > 0
+  ? await supabase
+      .from("productos")
+      .select("id,nombre")
+      .in("id", idsProductos)
+  : { data: [] as { id: string; nombre: string }[], error: null };
+
+const nombresProductos = new Map(
+  (nombresProductosResult.data ?? [])
+    .map((producto) => [producto.id, producto.nombre])
+);
+
+
+// Paginación para no truncar el inventario cuando crezca sobre 1.000 registros.
+const existencias: Existencia[] = [];
+let errorExistencias: string | null = null;
+for (let desde = 0; ; desde += 1000) {
+  const { data, error: errorPagina } = await supabase
+    .from("existencias")
+    .select("producto_id,bodega_id,cantidad_fisica,cantidad_reservada,cantidad_no_vendible")
+    .order("id")
+    .range(desde, desde + 999);
+  if (errorPagina) { errorExistencias = errorPagina.message; break; }
+  const pagina = (data ?? []) as Existencia[];
+  existencias.push(...pagina);
+  if (pagina.length < 1000) break;
+}
+
+// Equipos serializados: consulta completa por páginas.
+const equiposSerializados: EquipoSerializado[] = [];
+let errorEquipos: string | null = null;
+for (let desde = 0; ; desde += 1000) {
+  const { data, error: errorPagina } = await supabase
+    .from("equipos_serializados")
+    .select("id,producto_id,bodega_id,estado")
+    .order("id")
+    .range(desde, desde + 999);
+  if (errorPagina) { errorEquipos = errorPagina.message; break; }
+  const pagina = (data ?? []) as EquipoSerializado[];
+  equiposSerializados.push(...pagina);
+  if (pagina.length < 1000) break;
+}
+
+// Para evitar doble conteo, existencias solo aporta productos controlados por cantidad.
+const productosPorCantidad = new Set<string>();
+let errorControlProductos: string | null = null;
+for (let desde = 0; ; desde += 1000) {
+  const { data, error: errorPagina } = await supabase
+    .from("productos")
+    .select("id,control_inventario")
+    .order("id")
+    .range(desde, desde + 999);
+  if (errorPagina) { errorControlProductos = errorPagina.message; break; }
+  const pagina = (data ?? []) as { id: string; control_inventario: string }[];
+  for (const producto of pagina) {
+    if (producto.control_inventario === "cantidad") productosPorCantidad.add(producto.id);
+  }
+  if (pagina.length < 1000) break;
+}
+const existenciasCantidad = existencias.filter(e => productosPorCantidad.has(e.producto_id));
+
+const erroresConsulta = [
+  productosResult.error && `Productos: ${productosResult.error.message}`,
+  bodegasResult.error && `Bodegas: ${bodegasResult.error.message}`,
+  movimientosResult.error && `Movimientos: ${movimientosResult.error.message}`,
+  historialResult.error &&
+  `Historial de equipos: ${historialResult.error.message}`,
+
+equiposHistorialResult.error &&
+  `Identificación de equipos: ${equiposHistorialResult.error.message}`,
+
+nombresProductosResult.error &&
+  `Nombres de productos: ${nombresProductosResult.error.message}`,
+  errorExistencias && `Existencias: ${errorExistencias}`,
+  errorEquipos && `Equipos serializados: ${errorEquipos}`,
+  errorControlProductos && `Control de productos: ${errorControlProductos}`,
+].filter(Boolean);
+
+if (erroresConsulta.length) console.error("Dashboard E-TELECOM:", erroresConsulta);
+
+const bodegas = (bodegasResult.data ?? []) as Bodega[];
+
+const equiposDisponibles = equiposSerializados.filter(
+  (equipo) => equipo.estado === "DISPONIBLE"
+);
+
+const equiposReservados = equiposSerializados.filter(
+  (equipo) => equipo.estado === "RESERVADO"
+);
+
+const equiposNoVendibles = equiposSerializados.filter(
+  (equipo) => equipo.estado === "NO_VENDIBLE"
+);
+const movimientosNormales: MovimientoDashboard[] =
+  ((movimientosResult.data ?? []) as Movimiento[]).map((mov) => ({
+    clave: `cantidad-${mov.id}`,
+    titulo:
+      `${mov.tipo_movimiento} · ` +
+      (nombresProductos.get(mov.producto_id) ?? mov.producto_id),
+    detalle: [mov.motivo, mov.referencia]
+      .filter(Boolean)
+      .join(" · "),
+    fecha: mov.created_at,
+    cantidad: Number(mov.cantidad),
+    bodega:
+      bodegas.find((b) => b.id === mov.bodega_id)?.nombre ??
+      `Bodega ${mov.bodega_id}`,
+  }));
+
+const movimientosSerializados: MovimientoDashboard[] =
+  historial.map((evento) => {
+    const equipo = equiposHistorial.get(evento.equipo_id);
+
+    const producto = equipo
+      ? nombresProductos.get(equipo.producto_id) ??
+        equipo.producto_id
+      : "Equipo no identificado";
+
+    const serie = equipo?.numero_serie ?? "Serie no disponible";
+
+    const bodegaId =
+      evento.bodega_destino_id ??
+      evento.bodega_origen_id;
+
+    const bodega = bodegaId === null
+      ? "Sin bodega"
+      : bodegas.find((b) => b.id === bodegaId)?.nombre ??
+        `Bodega ${bodegaId}`;
+
+    return {
+      clave: `serie-${evento.id}`,
+      titulo: `${evento.tipo_evento} · ${producto}`,
+      detalle: [
+        `Serie: ${serie}`,
+        evento.observaciones,
+      ].filter(Boolean).join(" · "),
+      fecha: evento.created_at,
+      cantidad: 1,
+      bodega,
+    };
+  });
+
+const movimientos: MovimientoDashboard[] = [
+  ...movimientosNormales,
+  ...movimientosSerializados,
+]
+  .sort(
+    (a, b) =>
+      new Date(b.fecha).getTime() -
+      new Date(a.fecha).getTime()
+  )
+  .slice(0, 8);
+
+const errorMovimientos =
+  Boolean(movimientosResult.error) ||
+  Boolean(historialResult.error) ||
+  Boolean(equiposHistorialResult.error) ||
+  Boolean(nombresProductosResult.error);
+const sumar = (campo: "cantidad_fisica" | "cantidad_reservada" | "cantidad_no_vendible") =>
+  existenciasCantidad.reduce((total, fila) => total + (Number(fila[campo]) || 0), 0);
+
+// BAJA no forma parte del inventario; EN_TRANSITO pertenece a la empresa,
+// pero no se asigna a una bodega hasta confirmar su recepción.
+const fisicas = sumar("cantidad_fisica") + equiposSerializados.filter(e => e.estado !== "BAJA").length;
+const reservadas = sumar("cantidad_reservada") + equiposReservados.length;
+const noVendibles = sumar("cantidad_no_vendible") + equiposNoVendibles.length;
+const disponibles = sumar("cantidad_fisica") - sumar("cantidad_reservada") - sumar("cantidad_no_vendible") + equiposDisponibles.length;
+const inventarioOk = !errorExistencias && !errorEquipos && !errorControlProductos;
+const mostrar = (valor: number, ok: boolean) => ok ? valor.toLocaleString("es-CL") : "—";
+
+const indicadores = [
+  { titulo: "Productos registrados", icono: "▣", valor: mostrar(productosResult.count ?? 0, !productosResult.error), descripcion: "Modelos en el catálogo" },
+  { titulo: "Existencias físicas", icono: "▤", valor: mostrar(fisicas, inventarioOk), descripcion: "Unidades de la empresa, incluso en tránsito" },
+  { titulo: "Disponibles para venta", icono: "✓", valor: mostrar(disponibles, inventarioOk), descripcion: "Unidades disponibles en bodegas" },
+  { titulo: "Unidades reservadas", icono: "◷", valor: mostrar(reservadas, inventarioOk), descripcion: "Unidades comprometidas" },
+];
+
+const resumenBodegas = bodegas.map((bodega) => {
+  const filas = existenciasCantidad.filter((fila) => fila.bodega_id === bodega.id);
+  const total = (campo: "cantidad_fisica" | "cantidad_reservada" | "cantidad_no_vendible") =>
+    filas.reduce((n, f) => n + Number(f[campo] ?? 0), 0);
+  const equiposBodega = equiposSerializados.filter(e => e.bodega_id === bodega.id && e.estado !== "BAJA" && e.estado !== "EN_TRANSITO");
+  return {
+    ...bodega,
+    fisicas: total("cantidad_fisica") + equiposBodega.length,
+    reservadas: total("cantidad_reservada") + equiposBodega.filter(e => e.estado === "RESERVADO").length,
+    disponibles: total("cantidad_fisica") - total("cantidad_reservada") - total("cantidad_no_vendible") + equiposBodega.filter(e => e.estado === "DISPONIBLE").length,
+  };
+});
+
+const fechaMovimiento = (fecha: string) => new Intl.DateTimeFormat("es-CL", {
+  dateStyle: "short", timeStyle: "short", timeZone: "America/Santiago",
+}).format(new Date(fecha));
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Dashboard Administrativo | E-TELECOM</title>
+  </head>
+
+  <body>
+    <div class="admin-layout">
+
+      <AdminSidebar activePage="dashboard" />
+
+      <div class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              class="menu-toggle"
+              id="menu-toggle"
+              type="button"
+              aria-label="Abrir menú"
+              aria-controls="sidebar"
+              aria-expanded="false"
+            >
+              ☰
+            </button>
+
+            <div class="breadcrumb">
+              Administración <span>/</span> Dashboard
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="user-info">
+              <strong>{perfil.nombre}</strong>
+              <small>Administrador</small>
+            </div>
+            <div class="avatar">AD</div>
+          </div>
+        </header>
+
+        <main class="dashboard">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                PANEL DE CONTROL
+              </div>
+
+              <h1>Dashboard</h1>
+              <p>
+                Bienvenido, {perfil.nombre}. Gestiona el
+                inventario de E-TELECOM desde un solo lugar.
+              </p>
+            </div>
+
+            <div class="heading-badge">
+              Inventario corporativo
+            </div>
+          </div>
+
+          {erroresConsulta.length > 0 && (
+            <div class="data-warning" role="alert">
+              No se pudieron consultar todos los datos. Los indicadores afectados muestran «—».
+              Revisa los permisos SELECT y las políticas RLS en Supabase.
+            </div>
+          )}
+
+          <section class="stats-grid" aria-label="Indicadores">
+            {indicadores.map((item) => (
+              <article class="stat-card">
+                <div class="stat-header">
+                  <span class="stat-title">{item.titulo}</span>
+                  <span class="stat-icon">{item.icono}</span>
+                </div>
+
+                <div class="stat-value">{item.valor}</div>
+                <div class="stat-description">{item.descripcion}</div>
+              </article>
+            ))}
+          </section>
+
+          <div class="content-grid">
+            <section class="panel movements-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Últimos movimientos</h2>
+                  <p>Actividad reciente del inventario</p>
+                </div>
+                <a href="/admin/movimientos" class="panel-tag">
+                  Historial →
+                </a>
+              </div>
+
+{errorMovimientos ? (
+  <div class="empty-state">
+    <h3>No se pudo consultar el historial</h3>
+    <p>Comprueba los permisos de lectura en Supabase.</p>
+  </div>
+) : movimientos.length === 0 ? (
+  <div class="empty-state">
+    <div class="empty-icon">⇄</div>
+    <h3>Sin movimientos registrados</h3>
+    <p>
+      Los ingresos, traslados, salidas y ajustes
+      aparecerán aquí cuando se registren.
+    </p>
+  </div>
+) : (
+  <div class="movement-list">
+    {movimientos.map((mov) => (
+      <div class="movement-item">
+        <div>
+          <strong>{mov.titulo}</strong>
+
+          <small>
+            {fechaMovimiento(mov.fecha)} · {mov.bodega}
+          </small>
+
+          {mov.detalle && (
+            <small>{mov.detalle}</small>
+          )}
+        </div>
+
+        <span class="movement-qty">
+          {mov.cantidad.toLocaleString("es-CL")} uds.
+        </span>
+      </div>
+    ))}
+  </div>
+)}
+            </section>
+
+            <section class="panel warehouses-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Resumen de bodegas</h2>
+                  <p>Disponibilidad por ubicación</p>
+                </div>
+              </div>
+
+              {bodegasResult.error ? (
+                <div class="warehouse-note">No se pudieron consultar las bodegas.</div>
+              ) : resumenBodegas.length === 0 ? (
+                <div class="warehouse-note">No hay bodegas registradas.</div>
+              ) : (
+                <div class="warehouse-list">
+                  {resumenBodegas.map((bodega) => (
+                    <div class="warehouse-item">
+                      <div class="warehouse-icon">▤</div>
+                      <div class="warehouse-info">
+                        <strong>{bodega.nombre}</strong>
+                        <small>{bodega.ciudad} · {mostrar(bodega.fisicas, inventarioOk)} físicas · {mostrar(bodega.reservadas, inventarioOk)} reservadas</small>
+                      </div>
+                      <span class="warehouse-value">{mostrar(bodega.disponibles, inventarioOk)}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <div class="warehouse-note">Las cantidades a la derecha corresponden a unidades disponibles. Los equipos en tránsito no se asignan a ninguna bodega.</div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      const toggle = document.getElementById("menu-toggle");
+      const sidebar = document.getElementById("sidebar");
+
+      toggle?.addEventListener("click", () => {
+        const isOpen = sidebar?.classList.toggle("open") ?? false;
+        toggle.setAttribute("aria-expanded", String(isOpen));
+        toggle.setAttribute(
+          "aria-label",
+          isOpen ? "Cerrar menú" : "Abrir menú"
+        );
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(body) {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f6fa;
+    color: #17324d;
+  }
+
+  .admin-layout {
+    min-height: 100vh;
+    display: flex;
+  }
+
+  .sidebar {
+    width: 258px;
+    flex-shrink: 0;
+    background: #031d35;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 20;
+    border-right: 1px solid #17405f;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 29px 23px;
+    border-bottom: 1px solid #163b58;
+  }
+
+  .brand-icon {
+    font-size: 35px;
+    font-weight: 900;
+    font-style: italic;
+    color: #159eff;
+    line-height: 1;
+  }
+
+  .brand-icon span {
+    color: #ff6900;
+  }
+
+  .brand strong {
+    display: block;
+    font-size: 17px;
+    letter-spacing: 0.7px;
+  }
+
+  .brand small {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    color: #91afc8;
+  }
+
+  .menu-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #7897b0;
+    margin: 30px 24px 14px;
+  }
+
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0 13px;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 9px;
+    color: #aec5d9;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .nav-link svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  }
+
+  .nav-link span {
+    font-size: 19px;
+    width: 22px;
+    text-align: center;
+  }
+
+  .nav-link.active {
+    background: #123e60;
+    color: white;
+    border-left: 3px solid #ff6900;
+  }
+
+  .nav-link.disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .sidebar-bottom {
+    margin-top: auto;
+    padding: 22px 18px;
+    border-top: 1px solid #163b58;
+  }
+
+  .system-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #9dbbd0;
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+
+  .status-dot,
+  .eyebrow-dot {
+    width: 8px;
+    height: 8px;
+    background: #ff6900;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .logout-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid #35556e;
+    color: #d7e7f3;
+    padding: 12px;
+    border-radius: 9px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .logout-btn:hover {
+    background: #123e60;
+  }
+
+  .main-area {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .topbar {
+    height: 78px;
+    background: white;
+    border-bottom: 1px solid #e3e9f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+  }
+
+  .topbar-left,
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+  }
+
+  .breadcrumb {
+    font-size: 13px;
+    color: #7d8da0;
+  }
+
+  .breadcrumb span {
+    margin: 0 9px;
+    color: #b6c2ce;
+  }
+
+  .user-info {
+    text-align: right;
+  }
+
+  .user-info strong {
+    display: block;
+    font-size: 12px;
+  }
+
+  .user-info small {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    color: #8194a6;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #e4f3ff;
+    color: #087fc9;
+    font-weight: 800;
+    font-size: 13px;
+  }
+
+  .menu-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  .dashboard {
+    padding: 35px;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  .page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 31px;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #168ad5;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  h1 {
+    font-size: 32px;
+    margin: 13px 0 10px;
+    color: #092c4b;
+  }
+
+  .page-heading p {
+    margin: 0;
+    color: #8090a1;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .heading-badge {
+    padding: 11px 16px;
+    border: 1px solid #dce7f0;
+    border-radius: 8px;
+    background: white;
+    color: #53728a;
+    font-size: 12px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 23px;
+  }
+
+  .stat-card,
+  .panel {
+    background: white;
+    border: 1px solid #e2eaf1;
+    border-radius: 13px;
+    box-shadow: 0 5px 25px rgba(14, 47, 78, 0.035);
+  }
+
+  .stat-card {
+    padding: 22px;
+    min-height: 153px;
+  }
+
+  .stat-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .stat-title {
+    font-size: 12px;
+    color: #778b9f;
+    font-weight: 600;
+  }
+
+  .stat-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: #e9f5ff;
+    color: #159eff;
+    font-size: 21px;
+  }
+
+  .stat-value {
+    font-size: 31px;
+    font-weight: 800;
+    color: #092c4b;
+    margin-top: 13px;
+  }
+
+  .stat-description {
+    margin-top: 7px;
+    font-size: 11px;
+    color: #97a5b3;
+  }
+
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+  }
+
+  .panel {
+    padding: 25px;
+    min-height: 350px;
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #edf1f5;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 16px;
+    color: #153b59;
+  }
+
+  .panel-header p {
+    margin: 8px 0 0;
+    color: #91a0ae;
+    font-size: 12px;
+  }
+
+  .panel-tag {
+    font-size: 10px;
+    background: #edf6ff;
+    color: #188bdb;
+    padding: 8px 11px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .panel-tag:hover {
+  background: #dcefff;
+  color: #087fc9;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 48px 18px 25px;
+  }
+
+  .empty-icon {
+    width: 53px;
+    height: 53px;
+    background: #edf6ff;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 17px;
+    font-size: 28px;
+    color: #159eff;
+  }
+
+  .empty-state h3 {
+    margin: 0 0 9px;
+    font-size: 14px;
+    color: #385a74;
+  }
+
+  .empty-state p {
+    margin: 0 auto;
+    max-width: 330px;
+    font-size: 12px;
+    color: #98a8b6;
+    line-height: 1.8;
+  }
+
+  .warehouse-list {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .warehouse-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #e7eef4;
+    border-radius: 9px;
+  }
+
+  .warehouse-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: #edf6ff;
+    color: #159eff;
+    border-radius: 8px;
+    font-size: 20px;
+  }
+
+  .warehouse-info {
+    flex: 1;
+  }
+
+  .warehouse-info strong {
+    display: block;
+    font-size: 12px;
+    color: #2a4c67;
+  }
+
+  .warehouse-info small {
+    display: block;
+    margin-top: 5px;
+    font-size: 10px;
+    color: #9aaab7;
+  }
+
+  .warehouse-value {
+    font-size: 21px;
+    font-weight: 800;
+    color: #092c4b;
+  }
+
+  .warehouse-note {
+    margin-top: 22px;
+    padding: 13px;
+    background: #f4f8fc;
+    border-radius: 8px;
+    color: #8194a6;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .data-warning { background: #fff4e9; color: #8a4108; border: 1px solid #f4cba7; border-radius: 9px; padding: 14px 18px; margin-bottom: 18px; font-size: 13px; }
+  .movement-list { display: flex; flex-direction: column; }
+  .movement-item { display: flex; justify-content: space-between; gap: 14px; padding: 16px 0; border-bottom: 1px solid #edf1f5; }
+  .movement-item strong { display: block; font-size: 12px; color: #153b59; overflow-wrap: anywhere; }
+  .movement-item small { display: block; font-size: 11px; color: #8194a6; margin-top: 6px; overflow-wrap: anywhere; }
+  .movement-qty { white-space: nowrap; color: #087fc9; font-weight: 800; font-size: 13px; }
+
+  @media (max-width: 1150px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      box-shadow: 10px 0 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .sidebar.open {
+      transform: translateX(0);
+    }
+
+    .menu-toggle {
+      display: block;
+    }
+
+    .topbar {
+      padding: 0 18px;
+      height: 67px;
+    }
+
+    .user-info {
+      display: none;
+    }
+
+    .dashboard {
+      padding: 23px 17px;
+    }
+
+    .page-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .heading-badge {
+      display: none;
+    }
+
+    .stats-grid {
+      gap: 12px;
+    }
+
+    .stat-card {
+      padding: 16px;
+    }
+
+    .stat-title {
+      font-size: 11px;
+    }
+
+    .panel {
+      padding: 18px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 20px;
+}
+
+.brand-logo {
+  display: block;
+  width: 100%;
+  max-width: 185px;
+  height: auto;
+  object-fit: contain;
+}
+</style>

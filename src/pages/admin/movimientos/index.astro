@@ -1,0 +1,658 @@
+
+---
+export const prerender = false;
+
+import { createSupabaseServerClient } from "../../../lib/supabase-server";
+import AdminSidebar from "../../../components/admin/AdminSidebar.astro";
+
+const supabase = createSupabaseServerClient(Astro);
+
+const {
+  data: { user },
+  error: authError,
+} = await supabase.auth.getUser();
+
+if (authError || !user) {
+  return Astro.redirect("/admin/login");
+}
+
+const { data: perfil, error: perfilError } = await supabase
+  .from("perfiles")
+  .select("rol,activo")
+  .eq("usuario_id", user.id)
+  .single();
+
+if (
+  perfilError ||
+  perfil?.rol !== "administrador" ||
+  perfil.activo !== true
+) {
+  return Astro.redirect("/admin/login?error=acceso");
+}
+
+// =====================================================
+// FILTROS Y PAGINACIÓN
+// =====================================================
+
+const params = Astro.url.searchParams;
+
+const pagina = Math.max(
+  1,
+  Math.floor(Number(params.get("pagina")) || 1)
+);
+
+const limite = 25;
+const desde = (pagina - 1) * limite;
+
+const serie = (params.get("serie") ?? "").trim();
+const tipo = (params.get("tipo") ?? "").trim();
+
+// =====================================================
+// EQUIPOS SERIALIZADOS
+// =====================================================
+
+const { data: equiposData, error: equiposError } =
+  await supabase
+    .from("equipos_serializados")
+    .select("id,numero_serie,producto_id");
+
+const equipos = equiposData ?? [];
+
+const equiposMap = new Map(
+  equipos.map((e) => [e.id, e])
+);
+
+// =====================================================
+// PRODUCTOS
+// =====================================================
+
+const { data: productosData, error: productosError } =
+  await supabase
+    .from("productos")
+    .select("id,nombre");
+
+const productosMap = new Map(
+  (productosData ?? []).map((p) => [
+    p.id,
+    p.nombre,
+  ])
+);
+
+// =====================================================
+// EMPRESAS
+// =====================================================
+
+const { data: empresasData, error: empresasError } =
+  await supabase
+    .from("empresas")
+    .select("id,nombre");
+
+const empresasMap = new Map(
+  (empresasData ?? []).map((empresa) => [
+    empresa.id,
+    empresa.nombre,
+  ])
+);
+
+// =====================================================
+// BODEGAS
+// =====================================================
+
+const { data: bodegasData, error: bodegasError } =
+  await supabase
+    .from("bodegas")
+    .select("id,nombre,ciudad,empresa_id");
+
+const bodegasMap = new Map(
+  (bodegasData ?? []).map((bodega) => {
+    const empresa = empresasMap.get(
+      bodega.empresa_id
+    );
+
+    const nombreEmpresa =
+      empresa ?? "Empresa no identificada";
+
+    const nombreBodega =
+      bodega.ciudad?.trim() ||
+      bodega.nombre?.trim() ||
+      "Ubicación no identificada";
+
+    return [
+      bodega.id,
+      `${nombreEmpresa} — ${nombreBodega}`,
+    ];
+  })
+);
+
+// =====================================================
+// CONSULTA DEL HISTORIAL
+// =====================================================
+
+let consulta = supabase
+  .from("historial_equipos")
+  .select(
+    "id,equipo_id,tipo_evento,bodega_origen_id,bodega_destino_id,observaciones,created_at",
+    { count: "exact" }
+  )
+  .order("created_at", {
+    ascending: false,
+  })
+  .order("id", {
+    ascending: false,
+  });
+
+if (tipo) {
+  consulta = consulta.eq(
+    "tipo_evento",
+    tipo
+  );
+}
+
+if (serie) {
+  const ids = equipos
+    .filter((e) =>
+      e.numero_serie
+        .toLowerCase()
+        .includes(serie.toLowerCase())
+    )
+    .map((e) => e.id);
+
+  consulta = consulta.in(
+    "equipo_id",
+    ids.length ? ids : [-1]
+  );
+}
+
+const {
+  data: movimientos,
+  count,
+  error: movimientosError,
+} = await consulta.range(
+  desde,
+  desde + limite - 1
+);
+
+const total = count ?? 0;
+
+const totalPaginas = Math.max(
+  1,
+  Math.ceil(total / limite)
+);
+
+// =====================================================
+// URL DE PAGINACIÓN
+// =====================================================
+
+const urlPagina = (numero: number) => {
+  const q = new URLSearchParams();
+
+  if (serie) {
+    q.set("serie", serie);
+  }
+
+  if (tipo) {
+    q.set("tipo", tipo);
+  }
+
+  q.set("pagina", String(numero));
+
+  return `/admin/movimientos?${q.toString()}`;
+};
+
+// =====================================================
+// FORMATO DE FECHA CHILE
+// =====================================================
+
+const fechaChile = (valor: string) =>
+  new Date(valor).toLocaleString("es-CL", {
+    timeZone: "America/Santiago",
+    dateStyle: "short",
+    timeStyle: "short",
+  });
+
+// =====================================================
+// CONTROL DE ERRORES
+// =====================================================
+
+const error =
+  movimientosError?.message ??
+  equiposError?.message ??
+  productosError?.message ??
+  empresasError?.message ??
+  bodegasError?.message;
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+
+    <title>
+      Historial de movimientos | E-TELECOM
+    </title>
+  </head>
+
+  <body>
+    <div class="admin-layout">
+      <AdminSidebar activePage="movimientos" />
+
+      <main class="contenedor">
+        <header class="encabezado">
+          <div>
+            <a href="/admin" class="volver">
+              ← Volver al Dashboard
+            </a>
+
+            <h1>Historial de movimientos</h1>
+
+            <p>
+              Registro de trazabilidad de equipos serializados.
+            </p>
+          </div>
+
+          <span class="contador">
+            {total.toLocaleString("es-CL")} movimientos
+          </span>
+        </header>
+
+        <section class="panel">
+          <!-- FILTROS -->
+
+          <form method="GET" class="filtros">
+            <label>
+              Número de serie
+
+              <input
+                type="search"
+                name="serie"
+                value={serie}
+                placeholder="Buscar número de serie..."
+              />
+            </label>
+
+            <label>
+              Tipo de movimiento
+
+              <select name="tipo">
+                <option value="">
+                  Todos los movimientos
+                </option>
+
+                <option
+                  value="INGRESO"
+                  selected={tipo === "INGRESO"}
+                >
+                  Ingreso
+                </option>
+
+                <option
+                  value="RESERVA"
+                  selected={tipo === "RESERVA"}
+                >
+                  Reserva
+                </option>
+
+                <option
+                  value="LIBERACION"
+                  selected={tipo === "LIBERACION"}
+                >
+                  Liberación
+                </option>
+
+                <option
+                  value="CAMBIO_ESTADO"
+                  selected={tipo === "CAMBIO_ESTADO"}
+                >
+                  Cambio de estado
+                </option>
+
+                <option
+                  value="DESPACHO"
+                  selected={tipo === "DESPACHO"}
+                >
+                  Despacho
+                </option>
+
+                <option
+                  value="RECEPCION"
+                  selected={tipo === "RECEPCION"}
+                >
+                  Recepción
+                </option>
+
+                <option
+                  value="BAJA"
+                  selected={tipo === "BAJA"}
+                >
+                  Baja
+                </option>
+
+                <option
+                  value="CAMBIO_SERIE"
+                  selected={tipo === "CAMBIO_SERIE"}
+                >
+                  Cambio de serie
+                </option>
+              </select>
+            </label>
+
+            <button type="submit">
+              Buscar
+            </button>
+
+            <a
+              href="/admin/movimientos"
+              class="limpiar"
+            >
+              Limpiar
+            </a>
+          </form>
+
+          <!-- HISTORIAL -->
+
+          {error ? (
+            <p class="error">
+              No fue posible consultar el historial: {error}
+            </p>
+          ) : (
+            <>
+              <div class="tabla-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Fecha</th>
+                      <th>Movimiento</th>
+                      <th>Equipo</th>
+                      <th>Número de serie</th>
+                      <th>Bodega origen</th>
+                      <th>Bodega destino</th>
+                      <th>Observaciones</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {(movimientos ?? []).map((mov) => {
+                      const equipo = equiposMap.get(
+                        mov.equipo_id
+                      );
+
+                      const bodegaOrigen =
+                        mov.bodega_origen_id == null
+                          ? "—"
+                          : bodegasMap.get(
+                              mov.bodega_origen_id
+                            ) ?? "—";
+
+                      const bodegaDestino =
+                        mov.bodega_destino_id == null
+                          ? "—"
+                          : bodegasMap.get(
+                              mov.bodega_destino_id
+                            ) ?? "—";
+
+                      return (
+                        <tr>
+                          <td>
+                            {fechaChile(mov.created_at)}
+                          </td>
+
+                          <td>
+                            <span class="etiqueta">
+                              {mov.tipo_evento}
+                            </span>
+                          </td>
+
+                          <td>
+                            {equipo
+                              ? productosMap.get(
+                                  equipo.producto_id
+                                ) ?? equipo.producto_id
+                              : "—"}
+                          </td>
+
+                          <td class="serie">
+                            {equipo?.numero_serie ?? "—"}
+                          </td>
+
+                          <td>
+                            {bodegaOrigen}
+                          </td>
+
+                          <td>
+                            {bodegaDestino}
+                          </td>
+
+                          <td>
+                            {mov.observaciones || "—"}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              {(movimientos ?? []).length === 0 && (
+                <p class="vacio">
+                  No se encontraron movimientos con estos filtros.
+                </p>
+              )}
+
+              <footer class="paginacion">
+                <span>
+                  Página {pagina} de {totalPaginas}
+                </span>
+
+                <div>
+                  {pagina > 1 && (
+                    <a href={urlPagina(pagina - 1)}>
+                      ← Anterior
+                    </a>
+                  )}
+
+                  {pagina < totalPaginas && (
+                    <a href={urlPagina(pagina + 1)}>
+                      Siguiente →
+                    </a>
+                  )}
+                </div>
+              </footer>
+            </>
+          )}
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f6fb;
+    color: #031d35;
+  }
+
+  .admin-layout {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  .contenedor {
+    flex: 1;
+    min-width: 0;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 36px 24px;
+  }
+
+  .encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 26px;
+  }
+
+  .volver {
+    color: #159eff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  h1 {
+    margin: 14px 0 8px;
+    font-size: 28px;
+  }
+
+  .encabezado p {
+    color: #71849b;
+    margin: 0;
+  }
+
+  .contador {
+    padding: 12px 18px;
+    background: #e7f3ff;
+    border-radius: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .panel {
+    background: white;
+    border: 1px solid #dfe9f2;
+    border-radius: 18px;
+    padding: 26px;
+  }
+
+  .filtros {
+    display: flex;
+    align-items: end;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+  }
+
+  label {
+    display: grid;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #52708b;
+  }
+
+  input,
+  select {
+    border: 1px solid #d6e4f0;
+    border-radius: 9px;
+    padding: 12px;
+    min-width: 210px;
+    font: inherit;
+    color: #031d35;
+    background: white;
+  }
+
+  button {
+    background: #159eff;
+    color: white;
+    border: 0;
+    border-radius: 9px;
+    padding: 13px 22px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .limpiar {
+    padding: 12px;
+    color: #52708b;
+    text-decoration: none;
+  }
+
+  .tabla-scroll {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  th {
+    background: #f0f6fb;
+    color: #52708b;
+    text-align: left;
+    padding: 15px 12px;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #eaf0f5;
+  }
+
+  .serie {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .etiqueta {
+    background: #e6f5ec;
+    color: #167a47;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .paginacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 22px;
+    color: #71849b;
+  }
+
+  .paginacion a {
+    display: inline-block;
+    padding: 10px 15px;
+    margin-left: 8px;
+    background: #e7f3ff;
+    color: #006bc4;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .vacio {
+    padding: 35px;
+    text-align: center;
+    color: #71849b;
+  }
+
+  .error {
+    color: #bb2f25;
+  }
+
+  @media (max-width: 700px) {
+    .encabezado {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .contenedor {
+      padding: 18px;
+    }
+
+    .panel {
+      padding: 14px;
+    }
+  }
+</style>

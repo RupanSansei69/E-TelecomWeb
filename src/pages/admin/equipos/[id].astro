@@ -1,0 +1,1019 @@
+---
+export const prerender = false;
+
+import { createSupabaseServerClient } from "../../../lib/supabase-server";
+import AdminSidebar from "../../../components/admin/AdminSidebar.astro";
+
+const supabase = createSupabaseServerClient(Astro);
+
+const urlActual = new URL(Astro.request.url);
+
+let mensajeError = "";
+let mensajeExito = "";
+
+const mensajeUrl = urlActual.searchParams.get("mensaje");
+
+if (mensajeUrl === "serie_actualizada") {
+  mensajeExito = "El número de serie fue actualizado correctamente.";
+}
+
+// AUTENTICACIÓN
+const {
+  data: { user },
+  error: authError,
+} = await supabase.auth.getUser();
+
+if (authError || !user) {
+  return Astro.redirect("/admin/login");
+}
+
+const { data: perfil, error: perfilError } = await supabase
+  .from("perfiles")
+  .select("rol,activo")
+  .eq("usuario_id", user.id)
+  .single();
+
+if (
+  perfilError ||
+  perfil?.rol !== "administrador" ||
+  perfil.activo !== true
+) {
+  return Astro.redirect("/admin/login?error=acceso");
+}
+
+if (Astro.request.method === "POST") {
+  const formulario = await Astro.request.formData();
+
+  const accion = String(formulario.get("accion") ?? "");
+
+  if (accion === "cambiar_serie") {
+    const idEquipo = Number(Astro.params.id);
+    const nuevaSerie = String(
+      formulario.get("nueva_serie") ?? ""
+    ).trim();
+
+    const motivo = String(
+      formulario.get("motivo") ?? ""
+    ).trim();
+
+    if (
+      !Number.isSafeInteger(idEquipo) ||
+      idEquipo <= 0
+    ) {
+      mensajeError = "El ID del equipo no es válido.";
+    } else if (!nuevaSerie || !motivo) {
+      mensajeError =
+        "Debes ingresar la nueva serie y el motivo.";
+    } else {
+      const { data, error } = await supabase.rpc(
+        "registrar_cambio_serie",
+        {
+          p_equipo_id: idEquipo,
+          p_nueva_serie: nuevaSerie,
+          p_motivo: motivo,
+        }
+      );
+
+      if (error) {
+        mensajeError = error.message;
+      } else {
+        const nuevoId = Number(data);
+
+        if (Number.isSafeInteger(nuevoId) && nuevoId > 0) {
+          return Astro.redirect(
+            `/admin/equipos/${nuevoId}?mensaje=serie_actualizada`,
+            303
+          );
+        }
+
+        mensajeError =
+          "La operación no devolvió un ID válido.";
+      }
+    }
+  }
+}
+
+// IDENTIFICAR EQUIPO
+const equipoId = Number(Astro.params.id);
+
+if (
+  !Number.isSafeInteger(equipoId) ||
+  equipoId <= 0
+) {
+  return Astro.redirect("/admin/productos");
+}
+
+const { data: equipo, error: equipoError } = await supabase
+  .from("equipos_serializados")
+  .select(
+    "id,producto_id,numero_serie,codigo_interno,bodega_id,empresa_propietaria_id,estado,condicion,observaciones,serie_anterior_id,created_at"
+  )
+  .eq("id", equipoId)
+  .maybeSingle();
+
+if (equipoError || !equipo) {
+  return Astro.redirect("/admin/productos");
+}
+
+// CONSULTAS COMPLEMENTARIAS
+const [
+  productoRes,
+  empresaRes,
+  bodegaRes,
+  historialRes,
+] = await Promise.all([
+  supabase
+    .from("productos")
+    .select("id,nombre,sku,categoria,tecnologia")
+    .eq("id", equipo.producto_id)
+    .maybeSingle(),
+
+  supabase
+    .from("empresas")
+    .select("id,nombre")
+    .eq("id", equipo.empresa_propietaria_id)
+    .maybeSingle(),
+
+  supabase
+    .from("bodegas")
+    .select("id,nombre,ciudad,empresa_id"),
+
+  supabase
+    .from("historial_equipos")
+    .select(
+      "id,tipo_evento,bodega_origen_id,bodega_destino_id,observaciones,created_at"
+    )
+    .eq("equipo_id", equipoId)
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: false }),
+]);
+
+const producto = productoRes.data;
+const empresa = empresaRes.data;
+const bodegas = bodegaRes.data ?? [];
+const historial = historialRes.data ?? [];
+
+const empresasRes = await supabase
+  .from("empresas")
+  .select("id,nombre");
+
+const empresasMap = new Map(
+  (empresasRes.data ?? []).map((e) => [e.id, e.nombre])
+);
+
+const bodegasMap = new Map(
+  bodegas.map((b) => [
+    b.id,
+    `${empresasMap.get(b.empresa_id) ?? "Empresa desconocida"} — ${b.ciudad}`,
+  ])
+);
+
+const bodegaActual =
+  equipo.bodega_id == null
+    ? "Sin bodega asignada"
+    : bodegasMap.get(equipo.bodega_id) ??
+      "Bodega no identificada";
+
+const fechaChile = (valor: string) =>
+  new Date(valor).toLocaleString("es-CL", {
+    timeZone: "America/Santiago",
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
+
+const estadoClase = (estado: string) => {
+  switch (estado) {
+    case "DISPONIBLE":
+      return "disponible";
+    case "RESERVADO":
+      return "reservado";
+    case "NO_VENDIBLE":
+      return "no-vendible";
+    case "EN_TRANSITO":
+      return "transito";
+    case "BAJA":
+      return "baja";
+    default:
+      return "";
+  }
+};
+
+const errorConsultas =
+  productoRes.error?.message ??
+  empresaRes.error?.message ??
+  bodegaRes.error?.message ??
+  historialRes.error?.message ??
+  empresasRes.error?.message;
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>
+      {equipo.numero_serie} | Administración de equipos
+    </title>
+  </head>
+
+  <body>
+    <div class="admin-layout">
+      <AdminSidebar activePage="productos" />
+
+      <main class="contenedor">
+        <header class="encabezado">
+          <div>
+            <a
+              href={`/admin/productos/${equipo.producto_id}`}
+              class="volver"
+            >
+              ← Volver al producto
+            </a>
+
+            <p class="subtitulo">FICHA INDIVIDUAL DE EQUIPO</p>
+
+            <h1>{equipo.numero_serie}</h1>
+
+            <p class="descripcion">
+              {producto?.nombre ?? equipo.producto_id}
+            </p>
+          </div>
+
+          <span class={`estado ${estadoClase(equipo.estado)}`}>
+            {equipo.estado.replaceAll("_", " ")}
+          </span>
+        </header>
+
+        {errorConsultas && (
+          <div class="alerta-error">
+            No fue posible cargar todos los datos:
+            {errorConsultas}
+          </div>
+        )}
+
+        {mensajeError && (
+        <div class="alerta-error" role="alert">
+        {mensajeError}
+        </div>
+        )}
+
+        {mensajeExito && (
+        <div class="alerta-exito" role="status">
+        {mensajeExito}
+        </div>
+        )}
+
+        <section class="panel">
+          <div class="panel-titulo">
+            <div>
+              <h2>Información del equipo</h2>
+              <p>
+                Identificación, propiedad y ubicación física.
+              </p>
+            </div>
+
+            <span class="identificador">
+              ID #{equipo.id}
+            </span>
+          </div>
+
+          <div class="datos-grid">
+            <div class="dato">
+              <span>Número de serie</span>
+              <strong>{equipo.numero_serie}</strong>
+            </div>
+
+            <div class="dato">
+              <span>Código interno</span>
+              <strong>{equipo.codigo_interno || "—"}</strong>
+            </div>
+
+            <div class="dato">
+              <span>Empresa propietaria</span>
+              <strong>
+                {empresa?.nombre ?? "No identificada"}
+              </strong>
+            </div>
+
+            <div class="dato">
+              <span>Bodega actual</span>
+              <strong>{bodegaActual}</strong>
+            </div>
+
+            <div class="dato">
+              <span>Condición</span>
+              <strong>{equipo.condicion}</strong>
+            </div>
+
+            <div class="dato">
+              <span>Estado</span>
+              <strong>{equipo.estado.replaceAll("_", " ")}</strong>
+            </div>
+
+            <div class="dato">
+              <span>SKU del producto</span>
+              <strong>{producto?.sku || "—"}</strong>
+            </div>
+
+            <div class="dato">
+              <span>Fecha de registro</span>
+              <strong>{fechaChile(equipo.created_at)}</strong>
+            </div>
+          </div>
+
+          <div class="observaciones">
+            <h3>Observaciones</h3>
+            <p>
+              {equipo.observaciones ||
+                "Este equipo no tiene observaciones registradas."}
+            </p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-titulo">
+            <div>
+              <h2>Acciones administrativas</h2>
+              <p>
+                Operaciones que incorporaremos en las
+                siguientes etapas.
+              </p>
+            </div>
+          </div>
+
+            <div class="acciones">
+            <button disabled>Reservar / Liberar</button>
+
+            <button disabled>Cambiar estado</button>
+
+            <button
+                type="button"
+                id="abrirCambioSerie"
+                class="boton-cambiar-serie"
+                disabled={equipo.estado !== "DISPONIBLE"}
+            >
+                Cambiar serie
+            </button>
+
+            <button disabled>Dar de baja</button>
+            </div>
+
+            <p class="nota">
+            El cambio de serie está disponible únicamente
+            para equipos en estado DISPONIBLE.
+            Las demás acciones se implementarán posteriormente.
+            </p>
+        </section>
+
+        <dialog id="modalCambioSerie" class="modal-serie">
+  <div class="modal-contenido">
+    <div class="modal-encabezado">
+      <div>
+        <h2>Cambiar número de serie</h2>
+        <p>
+          Esta operación conservará la trazabilidad
+          de ambos registros.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        id="cerrarCambioSerie"
+        class="cerrar-modal"
+        aria-label="Cerrar"
+      >
+        ×
+      </button>
+    </div>
+
+    <form method="POST" id="formCambioSerie">
+      <input
+        type="hidden"
+        name="accion"
+        value="cambiar_serie"
+      />
+
+      <div class="campo-modal">
+        <label for="serie_actual">Serie actual</label>
+        <input
+          id="serie_actual"
+          type="text"
+          value={equipo.numero_serie}
+          readonly
+        />
+      </div>
+
+      <div class="campo-modal">
+        <label for="nueva_serie">
+          Nueva serie
+        </label>
+
+        <input
+          id="nueva_serie"
+          name="nueva_serie"
+          type="text"
+          maxlength="120"
+          placeholder="Ingrese el nuevo número de serie"
+          required
+        />
+      </div>
+
+      <div class="campo-modal">
+        <label for="motivo">
+          Motivo del cambio
+        </label>
+
+        <textarea
+          id="motivo"
+          name="motivo"
+          rows="4"
+          maxlength="1000"
+          placeholder="Explique por qué se reemplaza el número de serie"
+          required
+        ></textarea>
+      </div>
+
+      <div class="advertencia-serie">
+        <strong>Importante:</strong>
+        La serie anterior quedará en estado BAJA.
+        Se creará un nuevo registro conservando
+        el modelo, la empresa propietaria y la bodega.
+        Esta operación no se puede deshacer desde el panel.
+      </div>
+
+      <div class="modal-acciones">
+        <button
+          type="button"
+          id="cancelarCambioSerie"
+          class="boton-cancelar"
+        >
+          Cancelar
+        </button>
+
+        <button
+          type="submit"
+          class="boton-confirmar"
+          id="confirmarCambioSerie"
+        >
+          Confirmar cambio
+        </button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+        <section class="panel">
+          <div class="panel-titulo">
+            <div>
+              <h2>Historial del equipo</h2>
+              <p>
+                Movimientos asociados exclusivamente a
+                este número de serie.
+              </p>
+            </div>
+
+            <span class="identificador">
+              {historial.length} movimientos
+            </span>
+          </div>
+
+          {historial.length > 0 ? (
+            <div class="tabla-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Movimiento</th>
+                    <th>Bodega origen</th>
+                    <th>Bodega destino</th>
+                    <th>Observaciones</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {historial.map((mov) => (
+                    <tr>
+                      <td>{fechaChile(mov.created_at)}</td>
+
+                      <td>
+                        <span class="etiqueta">
+                          {mov.tipo_evento}
+                        </span>
+                      </td>
+
+                      <td>
+                        {mov.bodega_origen_id == null
+                          ? "—"
+                          : bodegasMap.get(mov.bodega_origen_id) ?? "—"}
+                      </td>
+
+                      <td>
+                        {mov.bodega_destino_id == null
+                          ? "—"
+                          : bodegasMap.get(mov.bodega_destino_id) ?? "—"}
+                      </td>
+
+                      <td>{mov.observaciones || "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p class="vacio">
+              Este equipo todavía no tiene movimientos registrados.
+            </p>
+          )}
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f6fb;
+    color: #031d35;
+  }
+
+  .admin-layout {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  .contenedor {
+    flex: 1;
+    min-width: 0;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 36px 24px;
+  }
+
+  .encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 26px;
+  }
+
+  .volver {
+    color: #159eff;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .subtitulo {
+    margin: 18px 0 5px;
+    color: #159eff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 30px;
+    overflow-wrap: anywhere;
+  }
+
+  .descripcion {
+    margin: 9px 0 0;
+    color: #71849b;
+  }
+
+  .estado {
+    padding: 11px 15px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .disponible {
+    background: #e6f5ec;
+    color: #167a47;
+  }
+
+  .reservado {
+    background: #fff3dc;
+    color: #a66b00;
+  }
+
+  .no-vendible {
+    background: #fff0e4;
+    color: #c65d00;
+  }
+
+  .transito {
+    background: #e7f3ff;
+    color: #006bc4;
+  }
+
+  .baja {
+    background: #ffe8e8;
+    color: #ba3030;
+  }
+
+  .panel {
+    background: white;
+    border: 1px solid #dfe9f2;
+    border-radius: 18px;
+    padding: 26px;
+    margin-bottom: 24px;
+  }
+
+  .panel-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+
+  h2 {
+    margin: 0 0 7px;
+    font-size: 19px;
+  }
+
+  .panel-titulo p {
+    margin: 0;
+    color: #71849b;
+    font-size: 13px;
+  }
+
+  .identificador {
+    background: #edf5fd;
+    color: #52708b;
+    padding: 9px 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .datos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .dato {
+    background: #f7fafd;
+    border: 1px solid #e8eff6;
+    border-radius: 12px;
+    padding: 17px;
+    min-width: 0;
+  }
+
+  .dato span {
+    display: block;
+    margin-bottom: 8px;
+    color: #71849b;
+    font-size: 12px;
+  }
+
+  .dato strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .observaciones {
+    margin-top: 23px;
+    padding: 20px;
+    background: #f7fafd;
+    border-radius: 12px;
+  }
+
+  h3 {
+    margin: 0 0 10px;
+    font-size: 14px;
+  }
+
+  .observaciones p {
+    margin: 0;
+    color: #52708b;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .acciones button {
+  padding: 12px 17px;
+  border: 1px solid #dbe6ef;
+  border-radius: 9px;
+  background: #eef3f8;
+  color: #8a9caf;
+  font-weight: 700;
+  cursor: pointer;
+  }
+
+  .acciones button:disabled {
+  cursor: not-allowed;
+  }
+
+  .nota {
+    margin: 18px 0 0;
+    color: #71849b;
+    font-size: 12px;
+  }
+
+  .tabla-scroll {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  th {
+    background: #f0f6fb;
+    color: #52708b;
+    text-align: left;
+    padding: 15px 12px;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #eaf0f5;
+  }
+
+  .etiqueta {
+    display: inline-block;
+    background: #e6f5ec;
+    color: #167a47;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .vacio {
+    padding: 30px;
+    text-align: center;
+    color: #71849b;
+  }
+
+  .alerta-error {
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #fff0ee;
+    color: #b52f25;
+  }
+
+  @media (max-width: 760px) {
+    .contenedor {
+      padding: 20px 16px;
+    }
+
+    .encabezado,
+    .panel-titulo {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .datos-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .panel {
+      padding: 18px;
+    }
+  }
+
+.acciones button.boton-cambiar-serie:not(:disabled) {
+  background: #159eff;
+  border: 1px solid #159eff;
+  color: #ffffff;
+  opacity: 1;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.acciones button.boton-cambiar-serie:not(:disabled):hover {
+  background: #087fd3;
+  border-color: #087fd3;
+  color: #ffffff;
+}
+
+.acciones button.boton-cambiar-serie:disabled {
+  background: #eef3f8;
+  color: #8a9caf;
+  border-color: #dbe6ef;
+  cursor: not-allowed;
+}
+
+.boton-cambiar-serie:not(:disabled):hover {
+  background: #087fd3;
+}
+
+.alerta-exito {
+  margin-bottom: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  background: #e6f5ec;
+  color: #167a47;
+  font-weight: 700;
+}
+
+.modal-serie {
+  width: min(520px, calc(100% - 32px));
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  border: none;
+  border-radius: 18px;
+  padding: 0;
+  background: white;
+  color: #031d35;
+  box-shadow: 0 20px 70px #031d3540;
+}
+
+.modal-serie::backdrop {
+  background: #031d35b8;
+}
+
+.modal-contenido {
+  padding: 28px;
+}
+
+.modal-encabezado {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.modal-encabezado h2 {
+  margin: 0 0 8px;
+}
+
+.modal-encabezado p {
+  margin: 0;
+  color: #71849b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cerrar-modal {
+  border: none;
+  background: #eef3f8;
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  font-size: 23px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.campo-modal {
+  margin-bottom: 18px;
+}
+
+.campo-modal label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.campo-modal input,
+.campo-modal textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dbe6ef;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+  color: #031d35;
+}
+
+.campo-modal input:focus,
+.campo-modal textarea:focus {
+  outline: 2px solid #159eff;
+  outline-offset: 1px;
+}
+
+.campo-modal input[readonly] {
+  background: #f2f6fb;
+  color: #71849b;
+}
+
+.advertencia-serie {
+  padding: 15px;
+  background: #fff5e9;
+  border: 1px solid #ffd9ac;
+  border-radius: 10px;
+  color: #885000;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.modal-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.modal-acciones button {
+  padding: 12px 16px;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.boton-cancelar {
+  background: #eef3f8;
+  color: #52708b;
+  border: 1px solid #dbe6ef;
+}
+
+.boton-confirmar {
+  background: #159eff;
+  color: white;
+  border: 1px solid #159eff;
+}
+
+.boton-confirmar:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+</style>
+
+<script>
+  const modal = document.getElementById(
+    "modalCambioSerie"
+  ) as HTMLDialogElement | null;
+
+  const abrir = document.getElementById(
+    "abrirCambioSerie"
+  );
+
+  const cerrar = document.getElementById(
+    "cerrarCambioSerie"
+  );
+
+  const cancelar = document.getElementById(
+    "cancelarCambioSerie"
+  );
+
+  const formulario = document.getElementById(
+    "formCambioSerie"
+  ) as HTMLFormElement | null;
+
+  const confirmar = document.getElementById(
+    "confirmarCambioSerie"
+  ) as HTMLButtonElement | null;
+
+  abrir?.addEventListener("click", () => {
+    modal?.showModal();
+  });
+
+  cerrar?.addEventListener("click", () => {
+    modal?.close();
+  });
+
+  cancelar?.addEventListener("click", () => {
+    modal?.close();
+  });
+
+  formulario?.addEventListener("submit", (evento) => {
+    if (!formulario.reportValidity()) {
+      evento.preventDefault();
+      return;
+    }
+
+    const aceptado = window.confirm(
+      "¿Confirmas el cambio de serie? " +
+      "La serie anterior quedará dada de baja."
+    );
+
+    if (!aceptado) {
+      evento.preventDefault();
+      return;
+    }
+
+    if (confirmar) {
+      confirmar.disabled = true;
+      confirmar.textContent = "Procesando...";
+    }
+  });
+</script>

@@ -1,0 +1,1556 @@
+
+---
+export const prerender = false;
+
+import { createSupabaseServerClient } from "../../../lib/supabase-server";
+import AdminSidebar from "../../../components/admin/AdminSidebar.astro";
+
+const supabase = createSupabaseServerClient(Astro);
+
+// ============================================
+// AUTENTICACIÓN Y PERMISOS
+// ============================================
+
+const {
+  data: { user },
+  error: authError,
+} = await supabase.auth.getUser();
+
+if (authError || !user) {
+  return Astro.redirect("/admin/login");
+}
+
+const { data: perfil, error: perfilError } = await supabase
+  .from("perfiles")
+  .select("nombre,rol,activo")
+  .eq("usuario_id", user.id)
+  .single();
+
+if (
+  perfilError ||
+  !perfil ||
+  perfil.rol !== "administrador" ||
+  perfil.activo !== true
+) {
+  return Astro.redirect("/admin/login?error=acceso");
+}
+
+// ============================================
+// TIPOS
+// ============================================
+
+type Producto = {
+  id: string;
+  nombre: string;
+  categoria: string;
+  tipo: string | null;
+  tecnologia: string | null;
+  sku: string | null;
+  precio_clp: number | null;
+  publicado: boolean;
+  permite_compra: boolean;
+  permite_cotizacion: boolean;
+  control_inventario: string;
+};
+
+type Bodega = {
+  id: number;
+  nombre: string;
+  ciudad: string;
+  codigo: string;
+  empresa_id: number;
+};
+
+type Empresa = {
+  id: number;
+  codigo: string;
+  nombre: string;
+};
+
+type Existencia = {
+  producto_id: string;
+  bodega_id: number;
+  cantidad_fisica: number;
+  cantidad_reservada: number;
+  cantidad_no_vendible: number;
+};
+
+type EquipoSerializado = {
+  producto_id: string;
+  bodega_id: number | null;
+  estado: string;
+};
+
+// ============================================
+// CONSULTAS A SUPABASE
+// ============================================
+
+const { data: bodegasData, error: bodegasError } =
+  await supabase
+    .from("bodegas")
+    .select("id,nombre,ciudad,codigo,empresa_id")
+    .order("empresa_id")
+    .order("ciudad");
+
+const bodegas = (bodegasData ?? []) as Bodega[];
+
+const { data: empresasData, error: empresasError } =
+  await supabase
+    .from("empresas")
+    .select("id,codigo,nombre");
+
+const empresas = (empresasData ?? []) as Empresa[];
+
+const empresasMap = new Map(
+  empresas.map((empresa) => [empresa.id, empresa])
+);
+
+// Obtener todos los registros por lotes,
+// evitando el límite habitual de 1000 filas.
+
+async function obtenerTodas<T>(
+  tabla: string,
+  columnas: string
+): Promise<{
+  filas: T[];
+  error: string | null;
+}> {
+  const filas: T[] = [];
+
+  for (let desde = 0; desde < 100000; desde += 1000) {
+    const { data, error } = await supabase
+      .from(tabla)
+      .select(columnas)
+      .order("id")
+      .range(desde, desde + 999);
+
+    if (error) {
+      return {
+        filas: [],
+        error: error.message,
+      };
+    }
+
+    const pagina = (data ?? []) as T[];
+
+    filas.push(...pagina);
+
+    if (pagina.length < 1000) {
+      return {
+        filas,
+        error: null,
+      };
+    }
+  }
+
+  return {
+    filas: [],
+    error: "Se alcanzó el límite de registros por consulta.",
+  };
+}
+
+const [
+  resultadoProductos,
+  resultadoExistencias,
+  resultadoEquipos,
+] = await Promise.all([
+  obtenerTodas<Producto>(
+    "productos",
+    "id,nombre,categoria,tipo,tecnologia,sku,precio_clp,publicado,permite_compra,permite_cotizacion,control_inventario"
+  ),
+
+  obtenerTodas<Existencia>(
+    "existencias",
+    "id,producto_id,bodega_id,cantidad_fisica,cantidad_reservada,cantidad_no_vendible"
+  ),
+
+  obtenerTodas<EquipoSerializado>(
+    "equipos_serializados",
+    "id,producto_id,bodega_id,estado"
+  ),
+]);
+
+const productos = resultadoProductos.filas;
+const existencias = resultadoExistencias.filas;
+const equipos = resultadoEquipos.filas;
+
+const errores = [
+  resultadoProductos.error,
+  resultadoExistencias.error,
+  resultadoEquipos.error,
+  bodegasError?.message,
+  empresasError?.message,
+].filter(Boolean);
+
+if (errores.length > 0) {
+  console.error("Productos admin E-TELECOM:", errores);
+}
+
+// ============================================
+// CÁLCULO DE STOCK DISPONIBLE
+// ============================================
+
+const stock = new Map<string, number>();
+
+// Productos controlados por cantidad.
+
+for (const existencia of existencias) {
+  const clave =
+    `${existencia.producto_id}::${existencia.bodega_id}`;
+
+  const disponibles =
+    Number(existencia.cantidad_fisica) -
+    Number(existencia.cantidad_reservada) -
+    Number(existencia.cantidad_no_vendible);
+
+  stock.set(
+    clave,
+    (stock.get(clave) ?? 0) + disponibles
+  );
+}
+
+// Equipos controlados por número de serie.
+
+const stockSerializado = new Map<string, number>();
+
+for (const equipo of equipos) {
+  if (
+    equipo.estado !== "DISPONIBLE" ||
+    equipo.bodega_id === null
+  ) {
+    continue;
+  }
+
+  const clave =
+    `${equipo.producto_id}::${equipo.bodega_id}`;
+
+  stockSerializado.set(
+    clave,
+    (stockSerializado.get(clave) ?? 0) + 1
+  );
+}
+
+// Elegir el origen correcto del inventario.
+
+for (const producto of productos) {
+  if (producto.control_inventario !== "serie") {
+    continue;
+  }
+
+  for (const bodega of bodegas) {
+    const clave = `${producto.id}::${bodega.id}`;
+
+    stock.set(
+      clave,
+      stockSerializado.get(clave) ?? 0
+    );
+  }
+}
+
+const errorStock =
+  !!resultadoProductos.error ||
+  !!resultadoExistencias.error ||
+  !!resultadoEquipos.error ||
+  !!bodegasError;
+
+// ============================================
+// UTILIDADES
+// ============================================
+
+const formatoPrecio = (valor: number | null) => {
+  if (valor === null) {
+    return "Sin precio";
+  }
+
+  return new Intl.NumberFormat("es-CL", {
+    style: "currency",
+    currency: "CLP",
+    maximumFractionDigits: 0,
+  }).format(valor);
+};
+
+const categorias = [
+  ...new Set(productos.map((producto) => producto.categoria)),
+].sort((a, b) => a.localeCompare(b, "es"));
+
+const nombreEmpresa = (empresaId: number) => {
+  const empresa = empresasMap.get(empresaId);
+
+  return empresa?.nombre ?? `Empresa ${empresaId}`;
+};
+
+const codigoEmpresa = (empresaId: number) => {
+  const empresa = empresasMap.get(empresaId);
+
+  if (!empresa) {
+    return "EMP";
+  }
+
+  if (empresa.nombre.toUpperCase().includes("RENTALS")) {
+    return "ER";
+  }
+
+  if (empresa.nombre.toUpperCase().includes("TELECOM")) {
+    return "ET";
+  }
+
+  return empresa.codigo;
+};
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+
+    <meta
+      name="robots"
+      content="noindex,nofollow"
+    />
+
+    <title>Productos | Administración E-TELECOM</title>
+  </head>
+
+  <body>
+    <div class="admin-layout">
+
+      <!-- MENÚ LATERAL COMPARTIDO -->
+
+      <AdminSidebar activePage="productos" />
+
+      <!-- CONTENIDO PRINCIPAL -->
+
+      <div class="main-area">
+
+        <!-- BARRA SUPERIOR -->
+
+        <header class="topbar">
+          <div class="topbar-left">
+
+            <button
+              class="menu-toggle"
+              id="menu-toggle"
+              type="button"
+              aria-label="Abrir menú"
+              aria-controls="sidebar"
+              aria-expanded="false"
+            >
+              ☰
+            </button>
+
+            <div class="breadcrumb">
+              Administración
+              <span>/</span>
+              Productos
+            </div>
+
+          </div>
+
+          <div class="topbar-right">
+
+            <div class="user-info">
+              <strong>{perfil.nombre}</strong>
+              <small>Administrador</small>
+            </div>
+
+            <div class="avatar">AD</div>
+
+          </div>
+        </header>
+
+        <!-- DASHBOARD DE PRODUCTOS -->
+
+        <main class="dashboard">
+
+          <!-- ENCABEZADO -->
+
+          <div class="page-heading">
+
+            <div class="heading-text">
+
+              <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                INVENTARIO CORPORATIVO
+              </div>
+
+              <h1>Productos</h1>
+
+              <p>
+                Consulta los productos, precios y existencias
+                disponibles por empresa y bodega.
+              </p>
+
+            </div>
+
+            <div class="heading-actions">
+
+              <div class="heading-badge">
+                {
+                  resultadoProductos.error
+                    ? "Sin datos"
+                    : `${productos.length} productos`
+                }
+              </div>
+
+              <a
+                href="/admin/productos/importar"
+                class="import-btn"
+                title="Importar equipos desde Excel"
+              >
+                <span aria-hidden="true">↑</span>
+                Importación masiva
+              </a>
+
+            </div>
+          </div>
+
+          <!-- ADVERTENCIAS -->
+
+          {
+            errores.length > 0 && (
+              <div class="data-warning" role="alert">
+                No fue posible cargar toda la información.
+                Revisa los permisos y políticas RLS en Supabase.
+                Las existencias no disponibles se muestran como «—».
+              </div>
+            )
+          }
+
+          <!-- PANEL DE PRODUCTOS -->
+
+          <section class="panel products-panel">
+
+            <!-- FILTROS -->
+
+            <div class="filters">
+
+              <label class="search-wrap">
+                <span class="sr-only">
+                  Buscar productos
+                </span>
+
+                <input
+                  id="buscar"
+                  type="search"
+                  placeholder="Buscar por nombre, ID o SKU..."
+                />
+              </label>
+
+              <label>
+                <span class="sr-only">
+                  Filtrar por categoría
+                </span>
+
+                <select id="categoria">
+                  <option value="">
+                    Todas las categorías
+                  </option>
+
+                  {
+                    categorias.map((categoria) => (
+                      <option value={categoria}>
+                        {categoria}
+                      </option>
+                    ))
+                  }
+                </select>
+              </label>
+
+              <label>
+                <span class="sr-only">
+                  Filtrar por publicación
+                </span>
+
+                <select id="estado">
+                  <option value="">
+                    Todos los estados
+                  </option>
+
+                  <option value="publicado">
+                    Publicados
+                  </option>
+
+                  <option value="oculto">
+                    No publicados
+                  </option>
+                </select>
+              </label>
+
+            </div>
+
+            <!-- INDICACIÓN DE DESPLAZAMIENTO -->
+
+            <div class="table-hint">
+              <span>
+                Inventario por bodega
+              </span>
+
+              <span class="scroll-instruction">
+                Desplaza horizontalmente para consultar todas las columnas →
+              </span>
+            </div>
+
+            <!-- TABLA CON SCROLL HORIZONTAL -->
+
+            <div
+              class="table-scroll"
+              role="region"
+              aria-label="Tabla de productos e inventario"
+              tabindex="0"
+            >
+
+              <table>
+
+                <thead>
+                  <tr>
+
+                    <th class="column-product">
+                      Producto
+                    </th>
+
+                    <th>
+                      Categoría
+                    </th>
+
+                    <th>
+                      Precio CLP
+                    </th>
+
+                    <th>
+                      Venta / Cotización
+                    </th>
+
+                    {
+                      bodegas.map((bodega) => (
+                        <th class="warehouse-column">
+                          <div class="warehouse-heading">
+                            <span class="warehouse-company">
+                              {codigoEmpresa(bodega.empresa_id)}
+                            </span>
+
+                            <span class="warehouse-city">
+                              {bodega.ciudad || bodega.nombre}
+                            </span>
+                          </div>
+                        </th>
+                      ))
+                    }
+
+                    <th>
+                      Publicado
+                    </th>
+
+                    <th class="column-actions">
+                      Acciones
+                    </th>
+
+                  </tr>
+                </thead>
+
+                <tbody>
+
+                  {
+                    productos.map((producto) => (
+                      <tr
+                        class="product-row"
+                        data-search={`${producto.nombre} ${producto.id} ${producto.sku ?? ""}`.toLocaleLowerCase("es-CL")}
+                        data-category={producto.categoria}
+                        data-published={producto.publicado ? "publicado" : "oculto"}
+                      >
+
+                        <!-- PRODUCTO -->
+
+                        <td class="product-cell">
+
+                          <strong>
+                            {producto.nombre}
+                          </strong>
+
+                          <small>
+                            {
+                              producto.sku
+                                ? `SKU: ${producto.sku}`
+                                : `ID: ${producto.id}`
+                            }
+                          </small>
+
+                        </td>
+
+                        <!-- CATEGORÍA -->
+
+                        <td>
+                          {producto.categoria}
+                        </td>
+
+                        <!-- PRECIO -->
+
+                        <td class="price">
+                          {formatoPrecio(producto.precio_clp)}
+                        </td>
+
+                        <!-- VENTA Y COTIZACIÓN -->
+
+                        <td>
+                          <div class="tag-stack">
+
+                            <span
+                              class={
+                                producto.permite_compra
+                                  ? "tag yes"
+                                  : "tag no"
+                              }
+                            >
+                              Compra {producto.permite_compra ? "Sí" : "No"}
+                            </span>
+
+                            <span
+                              class={
+                                producto.permite_cotizacion
+                                  ? "tag yes"
+                                  : "tag no"
+                              }
+                            >
+                              Cotización {producto.permite_cotizacion ? "Sí" : "No"}
+                            </span>
+
+                          </div>
+                        </td>
+
+                        <!-- EXISTENCIAS POR BODEGA -->
+
+                        {
+                          bodegas.map((bodega) => (
+                            <td
+                              class="qty"
+                              title={`${nombreEmpresa(bodega.empresa_id)} - ${bodega.ciudad}`}
+                            >
+                              {
+                                errorStock
+                                  ? "—"
+                                  : (
+                                      stock.get(
+                                        `${producto.id}::${bodega.id}`
+                                      ) ?? 0
+                                    ).toLocaleString("es-CL")
+                              }
+                            </td>
+                          ))
+                        }
+
+                        <!-- PUBLICADO -->
+
+                        <td>
+                          <span
+                            class={
+                              producto.publicado
+                                ? "tag yes"
+                                : "tag no"
+                            }
+                          >
+                            {producto.publicado ? "Sí" : "No"}
+                          </span>
+                        </td>
+
+                        <!-- ACCIONES -->
+
+                        <td class="actions-cell">
+
+                          <a
+                            href={`/admin/productos/${encodeURIComponent(producto.id)}`}
+                            class="view-equipment-btn"
+                            aria-label={`Ver equipos de ${producto.nombre}`}
+                          >
+                            Ver equipos
+
+                            <span aria-hidden="true">
+                              →
+                            </span>
+                          </a>
+
+                        </td>
+
+                      </tr>
+                    ))
+                  }
+
+                </tbody>
+              </table>
+            </div>
+
+            <!-- PIE DE TABLA -->
+
+            <div class="table-footer">
+
+              <span id="contador">
+                {productos.length} productos mostrados
+              </span>
+
+              <span>
+                Disponibles = físicas − reservadas − no vendibles
+              </span>
+
+            </div>
+
+            <p
+              id="sin-resultados"
+              class="no-results"
+              hidden
+            >
+              No se encontraron productos con esos filtros.
+            </p>
+
+          </section>
+
+        </main>
+      </div>
+    </div>
+
+    <!-- INTERACTIVIDAD -->
+
+    <script>
+      const toggle = document.getElementById("menu-toggle");
+      const sidebar = document.getElementById("sidebar");
+
+      toggle?.addEventListener("click", () => {
+        const abierto =
+          sidebar?.classList.toggle("open") ?? false;
+
+        toggle.setAttribute(
+          "aria-expanded",
+          String(abierto)
+        );
+
+        toggle.setAttribute(
+          "aria-label",
+          abierto ? "Cerrar menú" : "Abrir menú"
+        );
+      });
+
+      const buscar =
+        document.querySelector<HTMLInputElement>("#buscar");
+
+      const categoria =
+        document.querySelector<HTMLSelectElement>("#categoria");
+
+      const estado =
+        document.querySelector<HTMLSelectElement>("#estado");
+
+      const filas = Array.from(
+        document.querySelectorAll<HTMLTableRowElement>(
+          ".product-row"
+        )
+      );
+
+      const contador =
+        document.getElementById("contador");
+
+      const sinResultados =
+        document.getElementById("sin-resultados");
+
+      function filtrar() {
+        const texto = (buscar?.value ?? "")
+          .trim()
+          .toLocaleLowerCase("es-CL");
+
+        let visibles = 0;
+
+        for (const fila of filas) {
+          const coincide =
+            (fila.dataset.search ?? "").includes(texto) &&
+            (!categoria?.value ||
+              fila.dataset.category === categoria.value) &&
+            (!estado?.value ||
+              fila.dataset.published === estado.value);
+
+          fila.hidden = !coincide;
+
+          if (coincide) {
+            visibles++;
+          }
+        }
+
+        if (contador) {
+          contador.textContent =
+            `${visibles} productos mostrados`;
+        }
+
+        if (sinResultados) {
+          sinResultados.hidden = visibles !== 0;
+        }
+      }
+
+      [buscar, categoria, estado].forEach((elemento) => {
+        elemento?.addEventListener("input", filtrar);
+      });
+    </script>
+
+  </body>
+</html>
+
+<style>
+  /* ========================================
+     ESTILOS GENERALES
+  ======================================== */
+
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(body) {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f6fa;
+    color: #17324d;
+  }
+
+  /* ========================================
+     ESTRUCTURA ADMINISTRATIVA
+  ======================================== */
+
+  .admin-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .main-area {
+    flex: 1;
+    min-width: 0;
+    width: 0;
+  }
+
+  /* ========================================
+     BARRA SUPERIOR
+  ======================================== */
+
+  .topbar {
+    min-height: 78px;
+    background: white;
+    border-bottom: 1px solid #e3e9f0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+    padding: 15px 35px;
+  }
+
+  .topbar-left,
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-width: 0;
+  }
+
+  .breadcrumb {
+    font-size: 13px;
+    color: #7d8da0;
+  }
+
+  .breadcrumb span {
+    margin: 0 9px;
+    color: #b6c2ce;
+  }
+
+  .user-info {
+    text-align: right;
+  }
+
+  .user-info strong {
+    display: block;
+    font-size: 12px;
+  }
+
+  .user-info small {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    color: #8194a6;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 11px;
+    background: #e4f3ff;
+    color: #087fc9;
+
+    font-weight: 800;
+    font-size: 13px;
+  }
+
+  .menu-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    font-size: 24px;
+    cursor: pointer;
+    color: #031d35;
+  }
+
+  /* ========================================
+     CONTENIDO
+  ======================================== */
+
+  .dashboard {
+    width: 100%;
+    max-width: 1600px;
+    min-width: 0;
+    padding: 35px;
+    margin: 0 auto;
+  }
+
+  .page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+    margin-bottom: 31px;
+  }
+
+  .heading-text {
+    min-width: 0;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #168ad5;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  .eyebrow-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+
+    background: #ff6900;
+    border-radius: 50%;
+  }
+
+  h1 {
+    font-size: 32px;
+    margin: 13px 0 10px;
+    color: #092c4b;
+  }
+
+  .page-heading p {
+    margin: 0;
+    color: #8090a1;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  /* ========================================
+     ACCIONES SUPERIORES
+  ======================================== */
+
+  .heading-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .heading-badge {
+    padding: 11px 16px;
+    border: 1px solid #dce7f0;
+    border-radius: 8px;
+
+    background: white;
+    color: #53728a;
+
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .import-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 12px 17px;
+
+    border: 1px solid #159eff;
+    border-radius: 9px;
+
+    background: #159eff;
+    color: white;
+
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .import-btn:hover {
+    background: #087fc9;
+    border-color: #087fc9;
+  }
+
+  .import-btn:focus-visible {
+    outline: 2px solid #ff6900;
+    outline-offset: 3px;
+  }
+
+  .import-btn span {
+    font-size: 17px;
+    line-height: 1;
+  }
+
+  /* ========================================
+     PANEL PRINCIPAL
+  ======================================== */
+
+  .panel {
+    background: white;
+    border: 1px solid #e2eaf1;
+    border-radius: 13px;
+
+    box-shadow:
+      0 5px 25px rgba(14, 47, 78, 0.035);
+  }
+
+  .products-panel {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    padding: 22px;
+    overflow: hidden;
+  }
+
+  /* ========================================
+     FILTROS
+  ======================================== */
+
+  .filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    margin-bottom: 20px;
+  }
+
+  .filters label {
+    flex: 1;
+    min-width: 190px;
+  }
+
+  .filters .search-wrap {
+    flex: 2;
+  }
+
+  .filters input,
+  .filters select {
+    width: 100%;
+    min-width: 0;
+
+    border: 1px solid #dce7f0;
+    border-radius: 9px;
+
+    padding: 13px;
+
+    background: white;
+    color: #17324d;
+
+    font: inherit;
+    font-size: 13px;
+  }
+
+  .filters input:focus,
+  .filters select:focus {
+    outline: 2px solid #159eff;
+    outline-offset: 1px;
+  }
+
+  /* ========================================
+     INDICADOR DE TABLA
+  ======================================== */
+
+  .table-hint {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    margin-bottom: 12px;
+
+    font-size: 11px;
+    color: #8094a6;
+  }
+
+  .table-hint > span:first-child {
+    font-weight: 700;
+    color: #52708b;
+  }
+
+  .scroll-instruction {
+    font-style: italic;
+  }
+
+  /* ========================================
+     TABLA - CORRECCIÓN PRINCIPAL
+  ======================================== */
+
+  .table-scroll {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: #b8d5e9 #f1f6fa;
+  }
+
+  .table-scroll::-webkit-scrollbar {
+    height: 9px;
+  }
+
+  .table-scroll::-webkit-scrollbar-track {
+    background: #f1f6fa;
+    border-radius: 10px;
+  }
+
+  .table-scroll::-webkit-scrollbar-thumb {
+    background: #b8d5e9;
+    border-radius: 10px;
+  }
+
+  .table-scroll::-webkit-scrollbar-thumb:hover {
+    background: #159eff;
+  }
+
+  table {
+    width: 100%;
+
+    /* Evita comprimir las columnas */
+    min-width: 1150px;
+
+    border-collapse: collapse;
+    table-layout: auto;
+
+    font-size: 12px;
+    text-align: left;
+  }
+
+  th {
+    background: #f3f8fc;
+    color: #627f95;
+
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  th,
+  td {
+    padding: 15px 13px;
+
+    border-bottom: 1px solid #e9eef4;
+    vertical-align: middle;
+  }
+
+  tbody tr:hover {
+    background: #f8fbff;
+  }
+
+  /* ========================================
+     COLUMNA PRODUCTO
+  ======================================== */
+
+  .column-product,
+  .product-cell {
+    min-width: 240px;
+    width: 260px;
+  }
+
+  .product-cell strong {
+    display: block;
+
+    color: #173b57;
+    font-size: 12px;
+    line-height: 1.5;
+
+    overflow-wrap: break-word;
+  }
+
+  .product-cell small {
+    display: block;
+
+    color: #92a2af;
+    font-size: 10px;
+    line-height: 1.5;
+
+    margin-top: 5px;
+
+    overflow-wrap: anywhere;
+  }
+
+  /* ========================================
+     PRECIO
+  ======================================== */
+
+  .price {
+    white-space: nowrap;
+    font-weight: 700;
+    color: #173b57;
+  }
+
+  /* ========================================
+     ETIQUETAS
+  ======================================== */
+
+  .tag-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .tag {
+    display: inline-block;
+
+    font-size: 10px;
+    border-radius: 6px;
+
+    padding: 5px 7px;
+    white-space: nowrap;
+  }
+
+  .tag.yes {
+    background: #e5f5eb;
+    color: #267444;
+  }
+
+  .tag.no {
+    background: #f0f2f4;
+    color: #778797;
+  }
+
+  /* ========================================
+     ENCABEZADOS DE BODEGAS
+  ======================================== */
+
+  .warehouse-column {
+    min-width: 88px;
+    text-align: center;
+  }
+
+  .warehouse-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .warehouse-company {
+    color: #087fc9;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+
+  .warehouse-city {
+    color: #627f95;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* ========================================
+     EXISTENCIAS
+  ======================================== */
+
+  .qty {
+    min-width: 88px;
+
+    text-align: center;
+    font-weight: 800;
+    color: #0a7fbe;
+
+    white-space: nowrap;
+  }
+
+  /* ========================================
+     COLUMNA ACCIONES
+  ======================================== */
+
+  .column-actions,
+  .actions-cell {
+    min-width: 150px;
+    width: 150px;
+    text-align: center;
+  }
+
+  .view-equipment-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-width: 112px;
+
+    padding: 10px 13px;
+
+    background: #e9f5ff;
+    border: 1px solid #cfe8fb;
+    border-radius: 8px;
+
+    color: #087fc9;
+
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .view-equipment-btn:hover {
+    background: #159eff;
+    border-color: #159eff;
+    color: white;
+  }
+
+  .view-equipment-btn:focus-visible {
+    outline: 2px solid #ff6900;
+    outline-offset: 3px;
+  }
+
+  .view-equipment-btn span {
+    font-size: 15px;
+    transition: transform 0.2s ease;
+  }
+
+  .view-equipment-btn:hover span {
+    transform: translateX(3px);
+  }
+
+  /* ========================================
+     PIE DE TABLA
+  ======================================== */
+
+  .table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+    flex-wrap: wrap;
+
+    margin-top: 18px;
+
+    color: #8397a7;
+    font-size: 11px;
+  }
+
+  .no-results {
+    text-align: center;
+    padding: 24px;
+    color: #8397a7;
+  }
+
+  .data-warning {
+    background: #fff4e9;
+    color: #8a4108;
+
+    border: 1px solid #f4cba7;
+    border-radius: 9px;
+
+    padding: 14px 18px;
+    margin-bottom: 18px;
+
+    font-size: 13px;
+  }
+
+  .sr-only {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+
+    border: 0;
+  }
+
+  tr[hidden],
+  p[hidden] {
+    display: none !important;
+  }
+
+  /* ========================================
+     PANTALLAS INTERMEDIAS
+  ======================================== */
+
+  @media (max-width: 1150px) {
+    .dashboard {
+      padding: 25px;
+    }
+
+    .page-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .heading-actions {
+      justify-content: flex-start;
+    }
+
+    .products-panel {
+      padding: 18px;
+    }
+  }
+
+  /* ========================================
+     DISPOSITIVOS MÓVILES
+  ======================================== */
+
+  @media (max-width: 760px) {
+    .main-area {
+      width: 100%;
+    }
+
+    .menu-toggle {
+      display: block;
+    }
+
+    .topbar {
+      padding: 0 18px;
+      min-height: 67px;
+    }
+
+    .user-info {
+      display: none;
+    }
+
+    .dashboard {
+      padding: 23px 17px;
+    }
+
+    .page-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .heading-actions {
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    .heading-badge {
+      display: none;
+    }
+
+    .products-panel {
+      padding: 13px;
+    }
+
+    .filters {
+      flex-direction: column;
+    }
+
+    .filters label,
+    .filters .search-wrap {
+      flex: auto;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .table-hint {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    table {
+      min-width: 1150px;
+    }
+
+    .table-footer {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+/* Producto siempre visible a la izquierda */
+table th:first-child,
+table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #ffffff;
+  min-width: 240px;
+  max-width: 280px;
+  box-shadow: 3px 0 7px rgba(3, 29, 53, 0.06);
+}
+
+/* Encabezado fijo de Producto */
+table thead th:first-child {
+  background: #f3f8fc;
+  z-index: 3;
+}
+
+/* Acciones siempre visibles a la derecha */
+table th:last-child,
+table td:last-child {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  background: #ffffff;
+  min-width: 150px;
+  box-shadow: -3px 0 7px rgba(3, 29, 53, 0.06);
+}
+
+/* Encabezado fijo de Acciones */
+table thead th:last-child {
+  background: #f3f8fc;
+  z-index: 3;
+}
+
+/* Conservar el efecto visual al pasar el mouse */
+table tbody tr:hover td:first-child,
+table tbody tr:hover td:last-child {
+  background: #f8fbff;
+}
+
+</style>

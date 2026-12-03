@@ -1,0 +1,86 @@
+{
+  "grupos": {
+    "VHF_ANALOGO": [
+      "Anglo American Sur",
+      "Codelco - Chuquicamata",
+      "Codelco - El Salvador",
+      "Michilla",
+      "Nueva Victoria",
+      "Salina Punta de Lobos",
+      "SQM Nueva Victoria",
+      "SQM María Elena",
+      "SQM Salar (Litio)",
+      "SQM Antofagasta",
+      "Cía. Minera Santa Fe",
+      "Mantos de la Luna",
+      "Mantos de Oro",
+      "Las Cenizas"
+    ],
+    "MOTOTRBO_VHF": [
+      "Caserones",
+      "Centinela",
+      "Cerro Colorado",
+      "Codelco - Andina",
+      "Codelco - El Salvador",
+      "Lomas Bayas",
+      "Los Pelambres (Puerto)",
+      "Quebrada Blanca",
+      "Sierra Gorda",
+      "Zaldívar",
+      "Algorta Norte",
+      "Alto Norte",
+      "Anglo - Chagres",
+      "Anglo - El Soldado",
+      "Anglo - Las Tórtolas",
+      "Anglo - Mantos Verdes",
+      "Anglo - Mantos Blancos",
+      "Teck Andacollo",
+      "El Morro",
+      "El Peñón",
+      "Florida",
+      "Maricunga",
+      "Rockwood Lithium",
+      "Albemarle (Litio)",
+      "Punta de Cobre",
+      "Romeral",
+      "Esperanza Centinela",
+      "Tesoro (Centinela)",
+      "Refinería de Concón",
+      "Cemin (Mina UVA)",
+      "Arqueros"
+    ],
+    "TETRA_400": [
+      "Sierra Gorda",
+      "Antucoya"
+    ],
+    "TETRA_800": [
+      "Candelaria",
+      "El Abra"
+    ],
+    "P25_UHF": [
+      "Codelco - Andina",
+      "Codelco - Chuquicamata",
+      "Codelco - El Teniente",
+      "Codelco - Gaby",
+      "Codelco - Ministro Hales",
+      "Codelco - Radomiro Tomic",
+      "Collahuasi (Mina)",
+      "Escondida",
+      "Spencer"
+    ],
+    "P25_VHF": [
+      "Anglo American - Sur",
+      "Los Bronces",
+      "Los Pelambres (Mina)"
+    ]
+  },
+  "licencias_referencia": {
+    "Centinela": "CAPACITY MAX",
+    "Esperanza Centinela": "CAPACITY MAX",
+    "Tesoro (Centinela)": "CAPACITY MAX",
+    "Caserones": "IP SITE CONNECT",
+    "Zaldívar": "IP SITE CONNECT",
+    "Quebrada Blanca": "T.GOB / C.MAX / TURBONET",
+    "Teck Andacollo": "CONNECT PLUS / T.GOB"
+  }
+}

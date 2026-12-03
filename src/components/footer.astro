@@ -1,0 +1,574 @@
+---
+const year = new Date().getFullYear();
+
+const navegacion = [
+  { nombre: "Inicio", href: "#inicio" },
+  { nombre: "Soluciones", href: "#soluciones" },
+  { nombre: "Por qué E-Telecom", href: "#porque-etelecom" },
+  { nombre: "Sectores", href: "#sectores" },
+  { nombre: "Productos", href: "#productos" },
+  { nombre: "Servicios", href: "#servicios" },
+  { nombre: "Contacto", href: "#contacto" },
+];
+
+const ubicaciones = [
+  { nombre: "Calama", region: "Región de Antofagasta" },
+  { nombre: "Santiago", region: "Región Metropolitana" },
+];
+---
+
+<footer class="footer" id="footer">
+  <div class="footer-container">
+
+    <div class="footer-main">
+
+      <!-- IDENTIDAD CORPORATIVA -->
+      <div class="footer-brand">
+        <a href="/" class="footer-logo" aria-label="E-Telecom - Inicio">
+          <img
+            src="/images/logo.png"
+            alt="E-Telecom"
+            loading="lazy"
+          />
+        </a>
+
+        <p class="footer-description">
+          Soluciones profesionales de radiocomunicación para
+          operaciones que requieren conectividad confiable,
+          tecnología y soporte especializado.
+        </p>
+
+        <div class="footer-brand-detail">
+          <span class="footer-orange-dot"></span>
+          TELECOMUNICACIONES PROFESIONALES
+        </div>
+      </div>
+
+      <!-- NAVEGACIÓN -->
+      <div class="footer-column">
+        <h3>Navegación</h3>
+
+        <nav aria-label="Navegación del pie de página">
+          {navegacion.map((item) => (
+            <a href={item.href} class="footer-link">
+              <svg
+                class="footer-radio-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 7V3" />
+                <path d="M8 3h2" />
+                <rect x="6" y="7" width="12" height="15" rx="2" />
+                <rect x="8.5" y="10" width="7" height="4" rx="0.6" />
+                <path d="M9 17h2" />
+                <path d="M9 19h2" />
+                <circle cx="15" cy="18" r="1" />
+              </svg>
+              <span>{item.nombre}</span>
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <!-- OFICINAS -->
+      <div class="footer-column">
+        <h3>Nuestras oficinas</h3>
+
+        <div class="footer-offices">
+          {ubicaciones.map((oficina) => (
+            <div class="footer-office">
+              <span class="footer-office-dot"></span>
+              <div>
+                <strong>{oficina.nombre}</strong>
+                <span>{oficina.region}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <a href="#contacto" class="footer-accent-link">
+          Ver ubicaciones
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M7 17 17 7M8 7h9v9" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- CONTACTO COMERCIAL -->
+      <div class="footer-column footer-contact">
+        <h3>Contacto comercial</h3>
+
+        <a href="mailto:contacto@e-telecom.cl" class="footer-email">
+          contacto@e-telecom.cl
+        </a>
+
+        <p>
+          Nuestro equipo está disponible para asesorarte
+          en soluciones de radiocomunicación.
+        </p>
+
+        <a href="#contacto" class="footer-contact-button">
+          Solicitar Cotización
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14m-6-6 6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <!-- FRANJA INFERIOR -->
+    <div class="footer-bottom">
+      <p>© {year} E-Telecom. Todos los derechos reservados.</p>
+
+      <span class="footer-bottom-center">
+        CONECTIVIDAD PARA OPERACIONES EXIGENTES
+      </span>
+
+      <a href="#inicio" class="footer-back-top">
+        Volver Arriba
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 19V5m-6 6 6-6 6 6" />
+        </svg>
+      </a>
+    </div>
+
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(
+      180deg,
+      #031827 0%,
+      #031522 55%,
+      #020f1a 100%
+    );
+    border-top: 1px solid rgba(21, 158, 255, 0.13);
+    color: #ffffff;
+  }
+
+  .footer-container {
+    position: relative;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 46px 34px 0;
+  }
+
+  /* DISTRIBUCIÓN COMPACTA */
+
+  .footer-main {
+    display: grid;
+    grid-template-columns:
+      minmax(240px, 1.4fr)
+      minmax(145px, 0.75fr)
+      minmax(175px, 0.9fr)
+      minmax(205px, 1fr);
+    gap: 30px;
+    align-items: start;
+    padding-bottom: 38px;
+  }
+
+  /* LOGO CORPORATIVO */
+
+    .footer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 290px;
+    text-decoration: none;
+    }
+
+  .footer-logo img {
+    display: block;
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .footer-description {
+    max-width: 290px;
+    margin: 16px 0 18px;
+    color: #91abc0;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .footer-brand-detail {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #719ab7;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    line-height: 1.5;
+  }
+
+  .footer-orange-dot {
+    flex: 0 0 auto;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ff7100;
+    box-shadow: 0 0 10px rgba(255, 113, 0, 0.4);
+  }
+
+  /* ENCABEZADOS */
+
+  .footer-column h3 {
+    position: relative;
+    margin: 3px 0 23px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+
+  .footer-column h3::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 25px;
+    height: 2px;
+    background: #159eff;
+    border-radius: 5px;
+  }
+
+  /* NAVEGACIÓN */
+
+  .footer-column nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #91abc0;
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.45;
+    transition: color 0.25s ease;
+  }
+
+  .footer-link:hover,
+  .footer-link:focus-visible {
+    color: #ffffff;
+  }
+
+  /* RADIO PORTÁTIL NARANJA */
+
+  .footer-radio-icon {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    color: #ff7100;
+    opacity: 0;
+    transform: translateX(-5px) scale(0.85);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .footer-link:hover .footer-radio-icon,
+  .footer-link:focus-visible .footer-radio-icon {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+
+  /* OFICINAS */
+
+  .footer-offices {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .footer-office {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .footer-office-dot {
+    flex: 0 0 auto;
+    width: 7px;
+    height: 7px;
+    margin-top: 5px;
+    border-radius: 50%;
+    background: #159eff;
+    box-shadow: 0 0 12px rgba(21, 158, 255, 0.25);
+  }
+
+  .footer-office div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .footer-office strong {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .footer-office div span {
+    font-size: 12px;
+    color: #83a0b6;
+    line-height: 1.5;
+  }
+
+  .footer-accent-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    color: #159eff;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  .footer-accent-link svg {
+    width: 15px;
+    height: 15px;
+    transition: transform 0.25s ease;
+  }
+
+  .footer-accent-link:hover {
+    color: #ffffff;
+  }
+
+  .footer-accent-link:hover svg {
+    transform: translate(3px, -3px);
+  }
+
+  /* CONTACTO */
+
+  .footer-email {
+    display: inline-block;
+    color: #d8ebfa;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 0.25s ease;
+  }
+
+  .footer-email:hover {
+    color: #159eff;
+  }
+
+  .footer-contact p {
+    max-width: 250px;
+    margin: 13px 0 17px;
+    color: #91abc0;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .footer-contact-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 11px 14px;
+    border: 1px solid rgba(21, 158, 255, 0.35);
+    border-radius: 8px;
+    background: rgba(21, 158, 255, 0.07);
+    color: #e0f2ff;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      background 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .footer-contact-button svg {
+    width: 16px;
+    height: 16px;
+    color: #159eff;
+  }
+
+  .footer-contact-button:hover {
+    background: rgba(21, 158, 255, 0.15);
+    border-color: #159eff;
+    transform: translateY(-2px);
+  }
+
+  /* SEPARADOR */
+
+  .footer-divider {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(21, 158, 255, 0.20) 20%,
+      rgba(21, 158, 255, 0.20) 80%,
+      transparent 100%
+    );
+  }
+
+  /* FRANJA INFERIOR */
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 62px;
+  }
+
+  .footer-bottom p {
+    margin: 0;
+    color: #7795ab;
+    font-size: 11px;
+  }
+
+  .footer-bottom-center {
+    color: #54748a;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-align: center;
+  }
+
+  .footer-back-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #91abc0;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  .footer-back-top svg {
+    width: 15px;
+    height: 15px;
+    color: #159eff;
+    transition: transform 0.25s ease;
+  }
+
+  .footer-back-top:hover {
+    color: #ffffff;
+  }
+
+  .footer-back-top:hover svg {
+    transform: translateY(-4px);
+  }
+
+  /* RESPONSIVE */
+
+  @media (max-width: 1100px) {
+    .footer-main {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 40px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .footer-container {
+      padding: 40px 24px 0;
+    }
+
+    .footer-main {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px 22px;
+      padding-bottom: 30px;
+    }
+
+    .footer-logo img {
+      width: 165px;
+    }
+
+    .footer-bottom {
+      flex-wrap: wrap;
+      padding: 17px 0;
+      min-height: auto;
+    }
+
+    .footer-bottom-center {
+      display: none;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .footer-main {
+      grid-template-columns: 1fr;
+      gap: 27px;
+    }
+
+    .footer-description {
+      margin: 14px 0 16px;
+    }
+
+    .footer-column h3 {
+      margin-bottom: 22px;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer-link,
+    .footer-radio-icon,
+    .footer-accent-link,
+    .footer-accent-link svg,
+    .footer-contact-button,
+    .footer-back-top,
+    .footer-back-top svg {
+      transition: none;
+    }
+  }
+</style>

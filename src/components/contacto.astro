@@ -1,0 +1,2249 @@
+---
+const correo = "contacto@e-telecom.cl";
+
+const whatsapp = "56992861434";
+
+const mensajeWhatsApp =
+  "Hola, quisiera solicitar información sobre sus soluciones de telecomunicaciones.";
+
+const whatsappUrl =
+  `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensajeWhatsApp)}`;
+
+const sucursales = [
+  {
+    id: "calama",
+    ciudad: "Calama",
+    direccion: "Av. Balmaceda 1750",
+    detalle: "Oficina 803 · Torre Cobre",
+    ubicacion: "Calama, Región de Antofagasta",
+    telefono: "+56 55 260 3752",
+    telefonoHref: "tel:+56552603752",
+    busqueda: "Av. Balmaceda 1750, Torre Cobre, Calama, Chile",
+  },
+  {
+    id: "santiago",
+    ciudad: "Santiago",
+    direccion: "Av. Santa Clara 301",
+    detalle: "Oficina 5806 · Ciudad Empresarial",
+    ubicacion: "Huechuraba, Región Metropolitana",
+    telefono: "+56 23 375 9936",
+    telefonoHref: "tel:+56233759936",
+    busqueda: "Av. Santa Clara 301, Huechuraba, Santiago, Chile",
+  },
+];
+
+const mapaUrl = (direccion: string) =>
+  `https://maps.google.com/maps?q=${encodeURIComponent(direccion)}&z=16&output=embed`;
+
+const direccionesUrl = (direccion: string) =>
+  `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(direccion)}`;
+---
+
+<section id="contacto" class="contacto-section">
+
+  <!-- FONDO DECORATIVO -->
+
+  <div class="contacto-background" aria-hidden="true">
+    <div class="contacto-grid-pattern"></div>
+    <div class="contacto-glow contacto-glow-uno"></div>
+    <div class="contacto-glow contacto-glow-dos"></div>
+    <div class="contacto-orbit"></div>
+  </div>
+
+  <div class="contacto-container">
+
+    <!-- ENCABEZADO -->
+
+    <header class="contacto-heading reveal-contacto">
+
+      <div class="contacto-eyebrow">
+        <span class="eyebrow-dot"></span>
+        CONTACTO / E-TELECOM
+      </div>
+
+      <div class="heading-content">
+
+        <h2>
+          Hablemos de tu
+          <span>próxima solución.</span>
+        </h2>
+
+        <p>
+          Cada operación tiene necesidades diferentes.
+          Nuestro equipo está preparado para ayudarte
+          a encontrar soluciones de radiocomunicación
+          adaptadas a tu empresa.
+        </p>
+
+      </div>
+
+    </header>
+
+    <!-- DISTRIBUCIÓN PRINCIPAL -->
+
+    <div class="contacto-layout">
+
+      <!-- COLUMNA IZQUIERDA -->
+
+      <div class="contacto-left reveal-contacto">
+
+        <div class="contacto-intro">
+
+          <div class="intro-marker">
+            <span class="marker-pulse"></span>
+            ASESORÍA COMERCIAL
+          </div>
+
+          <h3>
+            Estamos aquí para <span>conectar tus proyectos.</span>
+          </h3>
+
+          <p>
+            Desde la selección de equipos hasta su instalación,
+            programación y soporte técnico, te acompañamos
+            para encontrar la solución adecuada.
+          </p>
+
+        </div>
+
+        <!-- CANALES DE CONTACTO -->
+
+        <div class="contacto-canales">
+
+          <!-- CORREO -->
+
+          <a
+            class="contacto-canal"
+            href={`mailto:${correo}`}
+          >
+
+            <div class="canal-icono">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="m3 7 9 6 9-6"/>
+              </svg>
+            </div>
+
+            <div class="canal-info">
+              <span class="canal-label">
+                CORREO CORPORATIVO
+              </span>
+
+              <strong>{correo}</strong>
+
+              <small>
+                Envíanos tu consulta comercial
+              </small>
+            </div>
+
+            <span class="canal-flecha" aria-hidden="true">
+              ↗
+            </span>
+
+          </a>
+
+          <!-- TELÉFONOS FIJOS -->
+
+          <div class="contacto-canal canal-telefonos">
+
+            <div class="canal-icono">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.25a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.68A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+
+            <div class="canal-info">
+
+              <span class="canal-label">
+                CONTACTO TELEFÓNICO
+              </span>
+
+              <div class="telefonos-lista">
+
+                {sucursales.map((sucursal) => (
+                  <div class="telefono-item">
+                    <span>{sucursal.ciudad}</span>
+
+                    <a href={sucursal.telefonoHref}>
+                      {sucursal.telefono}
+                    </a>
+                  </div>
+                ))}
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- WHATSAPP -->
+
+          <a
+            class="contacto-canal"
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            <div class="canal-icono">
+
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.966-.273-.099-.471-.148-.67.15-.198.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.496.099-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.009-.372-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.693.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.45 4.437-9.885 9.892-9.885a9.825 9.825 0 0 1 6.99 2.897 9.825 9.825 0 0 1 2.893 6.993c-.003 5.45-4.438 9.887-9.891 9.887m8.413-18.3A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.893a11.84 11.84 0 0 0 1.587 5.938L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.684 1.448h.005c6.557 0 11.894-5.335 11.897-11.893a11.82 11.82 0 0 0-3.484-8.416Z"/>
+              </svg>
+
+            </div>
+
+            <div class="canal-info">
+
+              <span class="canal-label">
+                WHATSAPP COMERCIAL
+              </span>
+
+              <strong>
+                Conversemos directamente
+              </strong>
+
+              <small>
+                Inicia una conversación con nosotros
+              </small>
+
+            </div>
+
+            <span class="canal-flecha" aria-hidden="true">
+              ↗
+            </span>
+
+          </a>
+
+        </div>
+
+        <!-- UBICACIONES INTEGRADAS -->
+
+        <div class="contacto-ubicaciones">
+
+          <div class="ubicaciones-header">
+
+            <div class="ubicaciones-heading">
+
+              <span class="ubicaciones-eyebrow">
+                <span class="ubicaciones-dot"></span>
+                NUESTRAS OFICINAS
+              </span>
+
+              <h4>Visítanos en nuestras sucursales.</h4>
+
+            </div>
+
+            <div class="ubicaciones-icono" aria-hidden="true">
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 6 9 3l6 3 6-3v15l-6 3-6-3-6 3z"/>
+                <path d="M9 3v15M15 6v15"/>
+              </svg>
+
+            </div>
+
+          </div>
+
+          <!-- SELECTOR -->
+
+          <div
+            class="ubicaciones-selector"
+            role="group"
+            aria-label="Seleccionar sucursal"
+          >
+
+            {sucursales.map((sucursal, index) => (
+
+              <button
+                type="button"
+                class:list={[
+                  "ubicacion-tab",
+                  { activo: index === 0 }
+                ]}
+                data-sucursal={sucursal.id}
+                aria-pressed={index === 0 ? "true" : "false"}
+              >
+
+                <span class="tab-dot"></span>
+                {sucursal.ciudad}
+
+              </button>
+
+            ))}
+
+          </div>
+
+          <!-- MAPA SELECCIONABLE -->
+
+          <div class="ubicaciones-mapa">
+
+            <iframe
+              id="contacto-mapa"
+              title="Mapa de Oficina Calama E-Telecom"
+              src={mapaUrl(sucursales[0].busqueda)}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+
+          </div>
+
+          <!-- DIRECCIÓN Y CÓMO LLEGAR -->
+
+          <div class="ubicaciones-footer">
+
+            <div class="ubicacion-direccion">
+
+              <strong id="ubicacion-direccion">
+                {sucursales[0].direccion}
+              </strong>
+
+              <span id="ubicacion-detalle">
+                {sucursales[0].detalle}
+              </span>
+
+              <small id="ubicacion-comuna">
+                {sucursales[0].ubicacion}
+              </small>
+
+            </div>
+
+            <a
+              id="ubicacion-como-llegar"
+              class="ubicacion-como-llegar"
+              href={direccionesUrl(sucursales[0].busqueda)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+
+              Cómo llegar
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7"/>
+                <path d="M8 7h9v9"/>
+              </svg>
+
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- COLUMNA DERECHA: FORMULARIO -->
+
+      <div class="contacto-form-wrapper reveal-contacto">
+
+        <div class="form-card">
+
+          <div class="form-top-line"></div>
+
+          <div class="form-header">
+
+            <div>
+
+              <span class="form-eyebrow">
+                <span class="form-eyebrow-dot"></span>
+                SOLICITUD COMERCIAL
+              </span>
+
+              <h3>Cuéntanos qué necesitas.</h3>
+
+              <p>
+                Completa el formulario y nuestro equipo
+                revisará tu requerimiento.
+              </p>
+
+            </div>
+
+            <div class="form-header-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="4" y="4" width="16" height="16"/>
+                <path d="M8 8h8M8 12h8M8 16h5"/>
+              </svg>
+            </div>
+
+          </div>
+
+          <div class="form-divider"></div>
+
+          <form id="form-contacto">
+
+            <!-- WEB3FORMS -->
+
+            <input
+              type="hidden"
+              name="access_key"
+              value="d47e644b-a83d-45a1-a356-28c91df13d7c"
+            />
+
+            <input
+              type="hidden"
+              name="subject"
+              value="Nueva solicitud comercial - E-Telecom"
+            />
+
+            <input
+              type="hidden"
+              name="from_name"
+              value="Sitio Web E-Telecom"
+            />
+
+            <input
+              type="checkbox"
+              name="botcheck"
+              class="botcheck"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
+
+            <!-- INFORMACIÓN DE CONTACTO -->
+
+            <div class="form-section-label">
+              <span>01</span>
+              INFORMACIÓN DE CONTACTO
+            </div>
+
+            <div class="form-row">
+
+              <div class="field">
+
+                <label for="contacto-nombre">
+                  Nombre completo <span>*</span>
+                </label>
+
+                <input
+                  id="contacto-nombre"
+                  type="text"
+                  name="name"
+                  placeholder="Tu nombre completo"
+                  autocomplete="name"
+                  maxlength="120"
+                  required
+                />
+
+              </div>
+
+              <div class="field">
+
+                <label for="contacto-empresa">
+                  Empresa <span>*</span>
+                </label>
+
+                <input
+                  id="contacto-empresa"
+                  type="text"
+                  name="empresa"
+                  placeholder="Nombre de tu empresa"
+                  autocomplete="organization"
+                  maxlength="150"
+                  required
+                />
+
+              </div>
+
+            </div>
+
+            <div class="form-row">
+
+              <div class="field">
+
+                <label for="contacto-email">
+                  Correo electrónico <span>*</span>
+                </label>
+
+                <input
+                  id="contacto-email"
+                  type="email"
+                  name="email"
+                  placeholder="correo@empresa.cl"
+                  autocomplete="email"
+                  maxlength="254"
+                  required
+                />
+
+              </div>
+
+              <div class="field">
+
+                <label for="contacto-telefono">
+                  Teléfono
+                </label>
+
+                <input
+                  id="contacto-telefono"
+                  type="tel"
+                  name="telefono"
+                  placeholder="+56 9 1234 5678"
+                  autocomplete="tel"
+                  maxlength="25"
+                />
+
+              </div>
+
+            </div>
+
+            <!-- DETALLES -->
+
+            <div class="form-section-label second-label">
+              <span>02</span>
+              DETALLES DEL REQUERIMIENTO
+            </div>
+
+            <div class="field">
+
+              <label for="contacto-servicio">
+                Tipo de requerimiento <span>*</span>
+              </label>
+
+              <div class="select-wrapper">
+
+                <select
+                  id="contacto-servicio"
+                  name="servicio"
+                  required
+                >
+
+                  <option value="" disabled selected>
+                    Selecciona una opción
+                  </option>
+
+                  <option value="Venta de equipos">
+                    Venta de equipos
+                  </option>
+
+                  <option value="Arriendo de equipos">
+                    Arriendo de equipos
+                  </option>
+
+                  <option value="Instalación">
+                    Instalación
+                  </option>
+
+                  <option value="Programación">
+                    Programación
+                  </option>
+
+                  <option value="Reparación">
+                    Reparación
+                  </option>
+
+                  <option value="Mantención">
+                    Mantención
+                  </option>
+
+                  <option value="Otra consulta">
+                    Otra consulta
+                  </option>
+
+                </select>
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+
+              </div>
+
+            </div>
+
+            <div class="field">
+
+              <label for="contacto-mensaje">
+                Describe tu requerimiento <span>*</span>
+              </label>
+
+              <textarea
+                id="contacto-mensaje"
+                name="message"
+                rows="5"
+                minlength="10"
+                maxlength="3000"
+                placeholder="Cuéntanos qué equipos o servicios necesita tu empresa, cantidades estimadas, ubicación de la operación u otros antecedentes relevantes..."
+                required
+              ></textarea>
+
+            </div>
+
+            <label class="privacy-check">
+
+              <input
+                type="checkbox"
+                name="autorizacion"
+                value="Autorizado"
+                required
+              />
+
+              <span>
+                Autorizo el tratamiento de mis datos
+                personales para responder esta solicitud comercial.
+              </span>
+
+            </label>
+
+            <button type="submit" id="contacto-enviar">
+
+              <span class="button-text">
+                Enviar solicitud
+              </span>
+
+              <span class="button-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14"/>
+                  <path d="m13 6 6 6-6 6"/>
+                </svg>
+              </span>
+
+            </button>
+
+            <p
+              id="contacto-estado"
+              class="form-status"
+              role="status"
+              aria-live="polite"
+            ></p>
+
+            <div class="form-footer">
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="5" y="10" width="14" height="11" rx="2"/>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+              </svg>
+
+              <span>
+                Tu información será utilizada únicamente
+                para gestionar tu solicitud.
+              </span>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+  /* ======================================
+     SECCIÓN PRINCIPAL
+  ====================================== */
+
+  .contacto-section {
+  --azul: #159eff;
+  --naranja: #ff7100;
+  --muted: #9cb5ca;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 50px 24px 110px;
+
+  background: linear-gradient(
+    180deg,
+    #031827 0%,
+    #041d30 35%,
+    #041d30 65%,
+    #031827 100%
+  );
+
+  color: #ffffff;
+  }
+
+  .contacto-background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .contacto-grid-pattern {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+      linear-gradient(
+        rgba(21,158,255,.035) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        rgba(21,158,255,.035) 1px,
+        transparent 1px
+      );
+
+    background-size: 65px 65px;
+    opacity: .55;
+
+    mask-image: linear-gradient(
+      180deg,
+      transparent,
+      black 20%,
+      black 80%,
+      transparent
+    );
+  }
+
+  .contacto-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(75px);
+  }
+
+  .contacto-glow-uno {
+    width: 620px;
+    height: 620px;
+    top: 4%;
+    right: -220px;
+    background: rgba(21,158,255,.065);
+  }
+
+  .contacto-glow-dos {
+    width: 520px;
+    height: 520px;
+    bottom: -240px;
+    left: -180px;
+    background: rgba(0,102,204,.045);
+  }
+
+  .contacto-orbit {
+    position: absolute;
+    width: 850px;
+    height: 850px;
+    right: -480px;
+    top: -300px;
+    border: 1px solid rgba(21,158,255,.055);
+    border-radius: 50%;
+  }
+
+  .contacto-container {
+    position: relative;
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+
+  /* ======================================
+     ENCABEZADO
+  ====================================== */
+
+  .contacto-heading {
+    margin-bottom: 58px;
+  }
+
+  .contacto-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-bottom: 25px;
+
+    color: #58b8ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+  }
+
+  .eyebrow-dot {
+    display: block;
+    flex-shrink: 0;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: var(--naranja);
+
+    box-shadow:
+      0 0 0 4px rgba(255,113,0,.08),
+      0 0 14px rgba(255,113,0,.45);
+  }
+
+  .heading-content {
+    display: grid;
+    grid-template-columns:
+      minmax(0,1.05fr)
+      minmax(0,.95fr);
+
+    align-items: end;
+    gap: 55px;
+  }
+
+  .contacto-heading h2 {
+    margin: 0;
+
+    font-size: clamp(38px,4.4vw,58px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.12;
+  }
+
+  .contacto-heading h2 span {
+    display: block;
+    color: var(--azul);
+  }
+
+  .contacto-heading p {
+    max-width: 510px;
+    margin: 0 0 5px;
+
+    color: #a8c0d3;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  /* ======================================
+     COLUMNAS PRINCIPALES
+  ====================================== */
+
+  .contacto-layout {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0,.92fr)
+      minmax(0,1.08fr);
+
+    align-items: stretch;
+    gap: 38px;
+  }
+
+  .contacto-left,
+  .contacto-form-wrapper {
+    min-width: 0;
+  }
+
+  .contacto-left {
+    display: flex;
+    flex-direction: column;
+
+    padding: 32px;
+
+    border: 1px solid rgba(21,158,255,.19);
+    border-radius: 20px;
+
+    background: linear-gradient(
+      145deg,
+      rgba(9,37,60,.7),
+      rgba(4,24,41,.85)
+    );
+
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.025);
+  }
+
+  /* ======================================
+     INTRODUCCIÓN
+  ====================================== */
+
+  .intro-marker {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+
+    margin-bottom: 18px;
+
+    color: #8dbbd9;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .marker-pulse {
+    position: relative;
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: var(--naranja);
+
+    box-shadow:
+      0 0 12px rgba(255,113,0,.55);
+  }
+
+  .marker-pulse::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+
+    border: 1px solid rgba(255,113,0,.45);
+    border-radius: 50%;
+
+    animation: contactoPulse 3s ease-out infinite;
+  }
+
+  @keyframes contactoPulse {
+    0% {
+      transform: scale(.65);
+      opacity: .8;
+    }
+
+    100% {
+      transform: scale(1.7);
+      opacity: 0;
+    }
+  }
+
+  .contacto-intro h3 {
+    margin: 0 0 15px;
+
+    font-size: clamp(27px,2.7vw,35px);
+    font-weight: 750;
+    letter-spacing: -1.2px;
+    line-height: 1.25;
+  }
+
+  .contacto-intro h3 span {
+    color: #70bfff;
+  }
+
+  .contacto-intro p {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  /* ======================================
+     CANALES
+  ====================================== */
+
+  .contacto-canales {
+    display: flex;
+    flex-direction: column;
+
+    margin-top: 23px;
+
+    border-top: 1px solid rgba(119,179,221,.15);
+  }
+
+  .contacto-canal {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 18px 0;
+
+    border-bottom: 1px solid rgba(119,179,221,.15);
+
+    color: #ffffff;
+    text-decoration: none;
+
+    transition:
+      background .35s ease,
+      border-color .35s ease;
+  }
+
+  a.contacto-canal:hover {
+    background: rgba(21,158,255,.045);
+    border-color: rgba(21,158,255,.35);
+  }
+
+  .canal-icono {
+    flex: 0 0 46px;
+
+    width: 46px;
+    height: 46px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(21,158,255,.25);
+    border-radius: 12px;
+
+    background: rgba(21,158,255,.065);
+    color: #55b5ff;
+
+    transition:
+      background .35s ease,
+      border-color .35s ease,
+      transform .35s ease;
+  }
+
+  .canal-icono svg {
+    width: 23px;
+    height: 23px;
+    display: block;
+  }
+
+  a.contacto-canal:hover .canal-icono {
+    background: rgba(21,158,255,.13);
+    border-color: rgba(21,158,255,.55);
+    transform: translateY(-2px);
+  }
+
+  .canal-info {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .canal-label {
+    color: #5798c7;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+  }
+
+  .canal-info strong {
+    color: #edf7ff;
+    font-size: 14px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+
+  .canal-info small {
+    color: #829fb5;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .canal-flecha {
+    margin-left: auto;
+    color: #4a8bb8;
+    font-size: 20px;
+
+    transition:
+      transform .35s ease,
+      color .35s ease;
+  }
+
+  a.contacto-canal:hover .canal-flecha {
+    color: var(--azul);
+    transform: translate(3px,-3px);
+  }
+
+  /* TELÉFONOS */
+
+  .telefonos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 4px;
+  }
+
+  .telefono-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 5px 12px;
+  }
+
+  .telefono-item span {
+    min-width: 65px;
+    color: #829fb5;
+    font-size: 12px;
+  }
+
+  .telefono-item a {
+    color: #edf7ff;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: color .25s ease;
+  }
+
+  .telefono-item a:hover {
+    color: var(--azul);
+  }
+
+  /* ======================================
+     UBICACIONES INTEGRADAS
+  ====================================== */
+
+  .contacto-ubicaciones {
+    margin-top: 29px;
+    padding-top: 25px;
+
+    border-top: 1px solid rgba(119,179,221,.17);
+  }
+
+  .ubicaciones-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 20px;
+  }
+
+  .ubicaciones-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #609fc9;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+  }
+
+  .ubicaciones-dot {
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+    background: var(--naranja);
+    box-shadow: 0 0 10px rgba(255,113,0,.4);
+  }
+
+  .ubicaciones-heading h4 {
+    margin: 10px 0 0;
+
+    color: #f1f8ff;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -.4px;
+  }
+
+  .ubicaciones-icono {
+    flex: 0 0 37px;
+
+    width: 37px;
+    height: 37px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(21,158,255,.2);
+    border-radius: 10px;
+
+    background: rgba(21,158,255,.055);
+    color: var(--azul);
+  }
+
+  .ubicaciones-icono svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  /* SELECTOR CALAMA / SANTIAGO */
+
+  .ubicaciones-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+
+    margin-bottom: 13px;
+  }
+
+  .ubicacion-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 40px;
+    padding: 9px 14px;
+
+    border: 1px solid rgba(21,158,255,.2);
+    border-radius: 9px;
+
+    background: rgba(4,24,42,.65);
+    color: #8daec5;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition:
+      border-color .3s ease,
+      background .3s ease,
+      color .3s ease,
+      box-shadow .3s ease;
+  }
+
+  .tab-dot {
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+    background: #416d8d;
+
+    transition:
+      background .3s ease,
+      box-shadow .3s ease;
+  }
+
+  .ubicacion-tab:hover {
+    color: #ffffff;
+    border-color: rgba(21,158,255,.5);
+  }
+
+  .ubicacion-tab.activo {
+    border-color: rgba(21,158,255,.75);
+
+    background: rgba(21,158,255,.12);
+    color: #ffffff;
+
+    box-shadow:
+      inset 0 0 0 1px rgba(21,158,255,.08);
+  }
+
+  .ubicacion-tab.activo .tab-dot {
+    background: var(--naranja);
+    box-shadow: 0 0 9px rgba(255,113,0,.5);
+  }
+
+  /* MAPA */
+
+  .ubicaciones-mapa {
+    position: relative;
+    overflow: hidden;
+
+    height: 185px;
+
+    border: 1px solid rgba(21,158,255,.2);
+    border-radius: 10px;
+
+    background: #102b43;
+  }
+
+  .ubicaciones-mapa iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+
+    filter: saturate(.85);
+  }
+
+  /* DIRECCIÓN Y ENLACE */
+
+  .ubicaciones-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    padding-top: 16px;
+  }
+
+  .ubicacion-direccion {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .ubicacion-direccion strong {
+    color: #e7f5ff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .ubicacion-direccion span {
+    color: #aac6d9;
+    font-size: 11px;
+  }
+
+  .ubicacion-direccion small {
+    color: #819fb4;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .ubicacion-como-llegar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-shrink: 0;
+
+    padding: 9px 11px;
+
+    border: 1px solid rgba(21,158,255,.25);
+    border-radius: 8px;
+
+    background: rgba(21,158,255,.055);
+    color: #70bfff;
+
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+
+    transition:
+      background .3s ease,
+      border-color .3s ease,
+      color .3s ease;
+  }
+
+  .ubicacion-como-llegar svg {
+    width: 13px;
+    height: 13px;
+
+    transition: transform .3s ease;
+  }
+
+  .ubicacion-como-llegar:hover {
+    background: rgba(21,158,255,.13);
+    border-color: rgba(21,158,255,.6);
+    color: #ffffff;
+  }
+
+  .ubicacion-como-llegar:hover svg {
+    transform: translate(2px,-2px);
+  }
+
+  /* ======================================
+     FORMULARIO
+  ====================================== */
+
+  .form-card {
+    position: relative;
+    overflow: hidden;
+
+    height: 100%;
+    box-sizing: border-box;
+
+    padding: 37px;
+
+    border: 1px solid rgba(21,158,255,.24);
+    border-radius: 20px;
+
+    background: linear-gradient(
+      145deg,
+      rgba(12,43,68,.96),
+      rgba(5,25,43,.98)
+    );
+
+    box-shadow:
+      0 30px 85px rgba(0,0,0,.15),
+      inset 0 1px 0 rgba(255,255,255,.035);
+
+    transition: border-color .4s ease;
+  }
+
+  .form-card:hover {
+    border-color: rgba(21,158,255,.38);
+  }
+
+  .form-top-line {
+    position: absolute;
+    top: 0;
+    left: 8%;
+    width: 84%;
+    height: 1px;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,113,0,.75),
+      transparent
+    );
+  }
+
+  .form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 26px;
+  }
+
+  .form-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #5cbaff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .form-eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--naranja);
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(255,113,0,.4);
+  }
+
+  .form-header h3 {
+    margin: 16px 0 12px;
+
+    color: #ffffff;
+    font-size: clamp(24px,2.5vw,30px);
+    font-weight: 750;
+    letter-spacing: -.9px;
+    line-height: 1.2;
+  }
+
+  .form-header p {
+    max-width: 380px;
+    margin: 0;
+
+    color: #91adc1;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .form-header-icon {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(21,158,255,.2);
+    border-radius: 12px;
+
+    background: rgba(21,158,255,.055);
+    color: var(--azul);
+  }
+
+  .form-header-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .form-divider {
+    height: 1px;
+    margin-bottom: 27px;
+
+    background: linear-gradient(
+      90deg,
+      rgba(21,158,255,.35),
+      rgba(21,158,255,.04)
+    );
+  }
+
+  .form-section-label {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    margin-bottom: 20px;
+
+    color: #a7c7dc;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+  }
+
+  .form-section-label span {
+    display: grid;
+    place-items: center;
+
+    width: 25px;
+    height: 25px;
+
+    border: 1px solid rgba(255,113,0,.3);
+    border-radius: 7px;
+
+    background: rgba(255,113,0,.07);
+    color: var(--naranja);
+    font-size: 10px;
+  }
+
+  .second-label {
+    margin-top: 10px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 16px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    min-width: 0;
+    margin-bottom: 21px;
+  }
+
+  .field label {
+    color: #c4d9e8;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .field label span {
+    color: var(--naranja);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    box-sizing: border-box;
+
+    width: 100%;
+    min-width: 0;
+    padding: 14px 16px;
+
+    border: 1px solid rgba(112,169,207,.23);
+    border-radius: 9px;
+
+    background: rgba(4,23,40,.8);
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    outline: none;
+
+    transition:
+      border-color .3s ease,
+      background .3s ease,
+      box-shadow .3s ease;
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: #7794a9;
+    opacity: 1;
+  }
+
+  .field input:hover,
+  .field select:hover,
+  .field textarea:hover {
+    border-color: rgba(21,158,255,.4);
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--azul);
+    background: rgba(5,29,49,.95);
+    box-shadow: 0 0 0 3px rgba(21,158,255,.09);
+  }
+
+  .select-wrapper {
+    position: relative;
+  }
+
+  .select-wrapper select {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 46px;
+  }
+
+  .select-wrapper select:invalid {
+    color: #7794a9;
+  }
+
+  .select-wrapper select option {
+    background: #09253e;
+    color: #ffffff;
+  }
+
+  .select-wrapper svg {
+    position: absolute;
+    top: 50%;
+    right: 17px;
+
+    width: 17px;
+    height: 17px;
+
+    transform: translateY(-50%);
+    color: var(--azul);
+    pointer-events: none;
+  }
+
+  .field textarea {
+    min-height: 135px;
+    resize: vertical;
+  }
+
+  .privacy-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    margin: 3px 0 23px;
+
+    color: #a4bbcc;
+    font-size: 12px;
+    line-height: 1.7;
+    cursor: pointer;
+  }
+
+  .privacy-check input {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+
+    accent-color: var(--azul);
+    cursor: pointer;
+  }
+
+  #contacto-enviar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    min-height: 56px;
+
+    padding: 8px 10px 8px 22px;
+
+    border: 1px solid var(--azul);
+    border-radius: 10px;
+
+    background: var(--azul);
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+      background .3s ease,
+      transform .3s ease,
+      box-shadow .3s ease;
+  }
+
+  #contacto-enviar:hover:not(:disabled) {
+    background: #087bd3;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(21,158,255,.2);
+  }
+
+  #contacto-enviar:disabled {
+    opacity: .65;
+    cursor: wait;
+  }
+
+  .button-icon {
+    display: grid;
+    place-items: center;
+
+    width: 39px;
+    height: 39px;
+
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 8px;
+
+    background: rgba(255,255,255,.12);
+  }
+
+  .button-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .form-status {
+    margin: 17px 0 0;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .form-status:empty {
+    display: none;
+  }
+
+  .form-status.success {
+    color: #83e0ad;
+  }
+
+  .form-status.error {
+    color: #ffb0a6;
+  }
+
+  .form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    margin-top: 21px;
+
+    color: #7795aa;
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .form-footer svg {
+    flex: 0 0 15px;
+    width: 15px;
+    height: 15px;
+  }
+
+  .botcheck {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ======================================
+     ANIMACIONES
+  ====================================== */
+
+  .reveal-contacto {
+    opacity: 0;
+    transform: translateY(35px);
+    filter: blur(5px);
+
+    transition:
+      opacity 1s ease,
+      transform 1.1s cubic-bezier(.22,1,.36,1),
+      filter 1s ease;
+  }
+
+  .reveal-contacto.visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+
+  /* ======================================
+     RESPONSIVE
+  ====================================== */
+
+  @media (max-width: 1100px) {
+    .contacto-layout {
+      gap: 24px;
+    }
+
+    .contacto-left,
+    .form-card {
+      padding: 26px;
+    }
+
+    .heading-content {
+      gap: 30px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .contacto-section {
+      padding: 90px 22px;
+    }
+
+    .heading-content {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .contacto-heading p {
+      max-width: 700px;
+    }
+
+    .contacto-layout {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .contacto-left,
+    .form-card {
+      padding: 32px;
+    }
+
+    .ubicaciones-mapa {
+      height: 250px;
+    }
+  }
+
+  @media (max-width: 650px) {
+    .contacto-section {
+      padding: 75px 18px 85px;
+    }
+
+    .contacto-heading {
+      margin-bottom: 42px;
+    }
+
+    .contacto-heading h2 {
+      font-size: clamp(35px,9vw,46px);
+      letter-spacing: -1.5px;
+    }
+
+    .contacto-heading p {
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .contacto-left,
+    .form-card {
+      padding: 24px 19px;
+      border-radius: 15px;
+    }
+
+    .contacto-intro h3 {
+      font-size: 28px;
+    }
+
+    .contacto-intro p {
+      font-size: 13px;
+    }
+
+    .contacto-canales {
+      margin-top: 20px;
+    }
+
+    .contacto-canal {
+      gap: 13px;
+      padding: 17px 0;
+    }
+
+    .canal-icono {
+      flex-basis: 44px;
+      width: 44px;
+      height: 44px;
+    }
+
+    .canal-icono svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .canal-info strong {
+      font-size: 13px;
+    }
+
+    .canal-info small {
+      font-size: 11px;
+    }
+
+    .telefono-item {
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .contacto-ubicaciones {
+      margin-top: 24px;
+      padding-top: 22px;
+    }
+
+    .ubicaciones-heading h4 {
+      font-size: 16px;
+    }
+
+    .ubicaciones-mapa {
+      height: 210px;
+    }
+
+    .ubicaciones-footer {
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .ubicacion-como-llegar {
+      margin-left: auto;
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .form-header-icon {
+      display: none;
+    }
+
+    .form-header h3 {
+      font-size: 25px;
+    }
+
+    .form-footer {
+      text-align: left;
+      align-items: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-contacto {
+      opacity: 1;
+      transform: none;
+      filter: none;
+      transition: none;
+    }
+
+    .marker-pulse::after {
+      animation: none;
+    }
+
+    .contacto-section *,
+    .contacto-section *::before,
+    .contacto-section *::after {
+      animation-duration: .01ms !important;
+      transition-duration: .01ms !important;
+    }
+  }
+</style>
+
+<script>
+  function iniciarContacto() {
+    const seccion = document.getElementById("contacto");
+
+    if (!seccion) return;
+
+    /* ======================================
+       ANIMACIONES
+    ====================================== */
+
+    const elementos =
+      seccion.querySelectorAll<HTMLElement>(
+        ".reveal-contacto"
+      );
+
+    const reducirMovimiento = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (
+      reducirMovimiento ||
+      !("IntersectionObserver" in window)
+    ) {
+      elementos.forEach((elemento) => {
+        elemento.classList.add("visible");
+      });
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      elementos.forEach((elemento, indice) => {
+        elemento.style.transitionDelay =
+          `${indice * 140}ms`;
+
+        observer.observe(elemento);
+      });
+    }
+
+    /* ======================================
+       SELECTOR DE SUCURSALES
+    ====================================== */
+
+    const sucursales = [
+      {
+        id: "calama",
+        ciudad: "Calama",
+        direccion: "Av. Balmaceda 1750",
+        detalle: "Oficina 803 · Torre Cobre",
+        ubicacion: "Calama, Región de Antofagasta",
+        busqueda:
+          "Av. Balmaceda 1750, Torre Cobre, Calama, Chile",
+      },
+      {
+        id: "santiago",
+        ciudad: "Santiago",
+        direccion: "Av. Santa Clara 301",
+        detalle: "Oficina 5806 · Ciudad Empresarial",
+        ubicacion: "Huechuraba, Región Metropolitana",
+        busqueda:
+          "Av. Santa Clara 301, Huechuraba, Santiago, Chile",
+      },
+    ];
+
+    const botones =
+      seccion.querySelectorAll<HTMLButtonElement>(
+        ".ubicacion-tab"
+      );
+
+    const mapa =
+      seccion.querySelector<HTMLIFrameElement>(
+        "#contacto-mapa"
+      );
+
+    const direccion =
+      seccion.querySelector<HTMLElement>(
+        "#ubicacion-direccion"
+      );
+
+    const detalle =
+      seccion.querySelector<HTMLElement>(
+        "#ubicacion-detalle"
+      );
+
+    const comuna =
+      seccion.querySelector<HTMLElement>(
+        "#ubicacion-comuna"
+      );
+
+    const comoLlegar =
+      seccion.querySelector<HTMLAnchorElement>(
+        "#ubicacion-como-llegar"
+      );
+
+    botones.forEach((boton) => {
+      if (boton.dataset.configurado === "true") return;
+
+      boton.dataset.configurado = "true";
+
+      boton.addEventListener("click", () => {
+        const id = boton.dataset.sucursal;
+
+        const sucursal = sucursales.find(
+          (item) => item.id === id
+        );
+
+        if (!sucursal) return;
+
+        botones.forEach((otroBoton) => {
+          const activo =
+            otroBoton.dataset.sucursal === id;
+
+          otroBoton.classList.toggle(
+            "activo",
+            activo
+          );
+
+          otroBoton.setAttribute(
+            "aria-pressed",
+            String(activo)
+          );
+        });
+
+        if (mapa) {
+          mapa.src =
+            `https://maps.google.com/maps?q=${encodeURIComponent(sucursal.busqueda)}&z=16&output=embed`;
+
+          mapa.title =
+            `Mapa de Oficina ${sucursal.ciudad} E-Telecom`;
+        }
+
+        if (direccion) {
+          direccion.textContent =
+            sucursal.direccion;
+        }
+
+        if (detalle) {
+          detalle.textContent =
+            sucursal.detalle;
+        }
+
+        if (comuna) {
+          comuna.textContent =
+            sucursal.ubicacion;
+        }
+
+        if (comoLlegar) {
+          comoLlegar.href =
+            `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(sucursal.busqueda)}`;
+
+          comoLlegar.setAttribute(
+            "aria-label",
+            `Cómo llegar a Oficina ${sucursal.ciudad}`
+          );
+        }
+      });
+    });
+
+    /* ======================================
+       FORMULARIO WEB3FORMS
+    ====================================== */
+
+    const form =
+      seccion.querySelector<HTMLFormElement>(
+        "#form-contacto"
+      );
+
+    const botonEnviar =
+      seccion.querySelector<HTMLButtonElement>(
+        "#contacto-enviar"
+      );
+
+    const estado =
+      seccion.querySelector<HTMLElement>(
+        "#contacto-estado"
+      );
+
+    if (!form || !botonEnviar || !estado) return;
+
+    if (form.dataset.configurado === "true") return;
+
+    form.dataset.configurado = "true";
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      const datos = new FormData(form);
+
+      const clave = String(
+        datos.get("access_key") || ""
+      ).trim();
+
+      estado.className = "form-status";
+      estado.textContent = "";
+
+      if (
+        !clave ||
+        clave === "TU_ACCESS_KEY_AQUI"
+      ) {
+        estado.textContent =
+          "El formulario aún no está configurado. " +
+          "Por favor, contáctanos directamente " +
+          "a contacto@e-telecom.cl.";
+
+        estado.classList.add("error");
+        return;
+      }
+
+      botonEnviar.disabled = true;
+
+      const textoBoton =
+        botonEnviar.querySelector<HTMLElement>(
+          ".button-text"
+        );
+
+      if (textoBoton) {
+        textoBoton.textContent =
+          "Enviando solicitud...";
+      }
+
+      try {
+        const respuesta = await fetch(
+          "https://api.web3forms.com/submit",
+          {
+            method: "POST",
+            body: datos,
+          }
+        );
+
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok || !resultado.success) {
+          throw new Error(
+            "No se pudo completar el envío."
+          );
+        }
+
+        form.reset();
+
+        estado.textContent =
+          "¡Solicitud enviada correctamente! " +
+          "Hemos recibido tu requerimiento y " +
+          "nuestro equipo se pondrá en contacto contigo.";
+
+        estado.classList.add("success");
+
+      } catch (error) {
+        console.error(
+          "Error al enviar formulario:",
+          error
+        );
+
+        estado.textContent =
+          "No pudimos enviar tu solicitud. " +
+          "Inténtalo nuevamente o escríbenos " +
+          "a contacto@e-telecom.cl.";
+
+        estado.classList.add("error");
+
+      } finally {
+        botonEnviar.disabled = false;
+
+        if (textoBoton) {
+          textoBoton.textContent =
+            "Enviar solicitud";
+        }
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      iniciarContacto,
+      { once: true }
+    );
+  } else {
+    iniciarContacto();
+  }
+
+  document.addEventListener(
+    "astro:page-load",
+    iniciarContacto
+  );
+</script>

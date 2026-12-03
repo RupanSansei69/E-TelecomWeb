@@ -1,0 +1,1115 @@
+---
+export const prerender = false;
+
+import { createSupabaseServerClient } from "../../../lib/supabase-server";
+
+import AdminSidebar from "../../../components/admin/AdminSidebar.astro";
+
+const supabase = createSupabaseServerClient(Astro);
+
+const {
+  data: { user },
+  error: authError,
+} = await supabase.auth.getUser();
+
+if (authError || !user) {
+  return Astro.redirect("/admin/login");
+}
+
+const { data: perfil, error: perfilError } = await supabase
+  .from("perfiles")
+  .select("nombre,rol,activo")
+  .eq("usuario_id", user.id)
+  .single();
+
+if (
+  perfilError ||
+  !perfil ||
+  perfil.rol !== "administrador" ||
+  perfil.activo !== true
+) {
+  return Astro.redirect("/admin/login?error=acceso");
+}
+
+const id = Number(Astro.params.id);
+
+if (!Number.isSafeInteger(id) || id <= 0) {
+  return Astro.redirect("/admin/bodegas");
+}
+
+const { data: bodega, error: bodegaError } = await supabase
+  .from("bodegas")
+  .select("id,codigo,nombre,ciudad,activa,empresa_id")
+  .eq("id", id)
+  .single();
+
+if (bodegaError || !bodega) {
+  return Astro.redirect("/admin/bodegas");
+}
+
+const { data: empresa, error: empresaError } = await supabase
+  .from("empresas")
+  .select("id,codigo,nombre")
+  .eq("id", bodega.empresa_id)
+  .single();
+
+type Equipo = {
+  id: number;
+  producto_id: string;
+  numero_serie: string;
+  codigo_interno: string | null;
+  empresa_propietaria_id: number;
+  estado: string;
+  condicion: string;
+  observaciones: string | null;
+};
+
+type Producto = {
+  id: string;
+  nombre: string;
+  sku: string | null;
+};
+
+type Existencia = {
+  id: number;
+  producto_id: string;
+  cantidad_fisica: number;
+  cantidad_reservada: number;
+  cantidad_no_vendible: number;
+};
+
+type Empresa = {
+  id: number;
+  nombre: string;
+};
+
+async function obtenerTodos<T>(
+  tabla: string,
+  columnas: string,
+  columnaFiltro?: string,
+  valorFiltro?: number
+): Promise<{ datos: T[]; error: string | null }> {
+  const datos: T[] = [];
+
+  for (let desde = 0; ; desde += 1000) {
+    let consulta = supabase
+      .from(tabla)
+      .select(columnas)
+      .order("id")
+      .range(desde, desde + 999);
+
+    if (columnaFiltro && valorFiltro !== undefined) {
+      consulta = consulta.eq(columnaFiltro, valorFiltro);
+    }
+
+    const { data, error } = await consulta;
+
+    if (error) {
+      return { datos, error: error.message };
+    }
+
+    const pagina = (data ?? []) as T[];
+    datos.push(...pagina);
+
+    if (pagina.length < 1000) break;
+  }
+
+  return { datos, error: null };
+}
+
+const [
+  equiposResult,
+  existenciasResult,
+  productosResult,
+  empresasResult,
+] = await Promise.all([
+  obtenerTodos<Equipo>(
+    "equipos_serializados",
+    "id,producto_id,numero_serie,codigo_interno,empresa_propietaria_id,estado,condicion,observaciones",
+    "bodega_id",
+    id
+  ),
+  obtenerTodos<Existencia>(
+    "existencias",
+    "id,producto_id,cantidad_fisica,cantidad_reservada,cantidad_no_vendible",
+    "bodega_id",
+    id
+  ),
+  obtenerTodos<Producto>(
+    "productos",
+    "id,nombre,sku"
+  ),
+  obtenerTodos<Empresa>(
+    "empresas",
+    "id,nombre"
+  ),
+]);
+
+const errores = [
+  empresaError?.message,
+  equiposResult.error,
+  existenciasResult.error,
+  productosResult.error,
+  empresasResult.error,
+].filter(Boolean);
+
+const equipos = equiposResult.datos.filter(
+  (equipo) =>
+    equipo.estado !== "BAJA" &&
+    equipo.estado !== "EN_TRANSITO"
+);
+
+const existencias = existenciasResult.datos;
+const productos = new Map(
+  productosResult.datos.map((producto) => [
+    producto.id,
+    producto,
+  ])
+);
+
+const empresas = new Map(
+  empresasResult.datos.map((item) => [
+    item.id,
+    item.nombre,
+  ])
+);
+
+const filasEquipos = equipos.map((equipo) => {
+  const producto = productos.get(equipo.producto_id);
+
+  return {
+    ...equipo,
+    nombre: producto?.nombre ?? equipo.producto_id,
+    sku: producto?.sku ?? "—",
+    propietaria:
+      empresas.get(equipo.empresa_propietaria_id) ??
+      "Empresa desconocida",
+    esExterno:
+      equipo.empresa_propietaria_id !== bodega.empresa_id,
+  };
+});
+
+const filasCantidades = existencias
+  .filter((fila) => Number(fila.cantidad_fisica) > 0)
+  .map((fila) => {
+    const producto = productos.get(fila.producto_id);
+
+    return {
+      ...fila,
+      nombre: producto?.nombre ?? fila.producto_id,
+      sku: producto?.sku ?? "—",
+      disponibles:
+        Number(fila.cantidad_fisica) -
+        Number(fila.cantidad_reservada) -
+        Number(fila.cantidad_no_vendible),
+    };
+  });
+
+const disponiblesSerie = equipos.filter(
+  (equipo) => equipo.estado === "DISPONIBLE"
+).length;
+
+const reservadosSerie = equipos.filter(
+  (equipo) => equipo.estado === "RESERVADO"
+).length;
+
+const noVendiblesSerie = equipos.filter(
+  (equipo) => equipo.estado === "NO_VENDIBLE"
+).length;
+
+const totalCantidad = filasCantidades.reduce(
+  (total, fila) => total + Number(fila.cantidad_fisica),
+  0
+);
+
+const totalDisponibleCantidad = filasCantidades.reduce(
+  (total, fila) => total + fila.disponibles,
+  0
+);
+
+const totalReservadoCantidad = filasCantidades.reduce(
+  (total, fila) => total + Number(fila.cantidad_reservada),
+  0
+);
+
+const totalNoVendibleCantidad = filasCantidades.reduce(
+  (total, fila) => total + Number(fila.cantidad_no_vendible),
+  0
+);
+
+const totalFisico = equipos.length + totalCantidad;
+const totalDisponible =
+  disponiblesSerie + totalDisponibleCantidad;
+const totalReservado =
+  reservadosSerie + totalReservadoCantidad;
+const totalNoVendible =
+  noVendiblesSerie + totalNoVendibleCantidad;
+
+const numero = (valor: number) =>
+  valor.toLocaleString("es-CL");
+
+const datosCompletos = errores.length === 0;
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>{bodega.nombre} | Administración</title>
+  </head>
+
+  <body>
+    <div class="admin-layout">
+<AdminSidebar activePage="bodegas" />
+
+      <div class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              class="menu-toggle"
+              id="menu-toggle"
+              type="button"
+              aria-label="Abrir menú"
+              aria-controls="sidebar"
+              aria-expanded="false"
+            >
+              ☰
+            </button>
+
+            <div class="breadcrumb">
+              Administración <span>/</span>
+              <a href="/admin/bodegas">Bodegas</a>
+              <span>/</span> {bodega.nombre}
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="user-info">
+              <strong>{perfil.nombre ?? "Administrador"}</strong>
+              <small>Administrador</small>
+            </div>
+            <div class="avatar">AD</div>
+          </div>
+        </header>
+
+        <main class="page">
+          <a class="back-link" href="/admin/bodegas">
+            ← Volver a bodegas
+          </a>
+
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                {empresa?.nombre ?? "EMPRESA"}
+                · {bodega.codigo}
+              </div>
+
+              <h1>{bodega.nombre}</h1>
+
+              <p>
+                Inventario físico de {bodega.ciudad}.
+                Consulta de equipos, modelos y existencias.
+              </p>
+            </div>
+
+            <div class="heading-badge">
+              {bodega.activa ? "● Bodega activa" : "● Bodega inactiva"}
+            </div>
+          </div>
+
+          {errores.length > 0 && (
+            <div class="warning" role="alert">
+              <strong>No se pudieron cargar todos los datos.</strong>
+              <p>{errores.join(" · ")}</p>
+            </div>
+          )}
+
+          {datosCompletos && (
+            <>
+              <section class="stats-grid">
+                <article class="stat-card">
+                  <span>Unidades físicas</span>
+                  <strong>{numero(totalFisico)}</strong>
+                  <small>Equipos y productos almacenados</small>
+                </article>
+
+                <article class="stat-card">
+                  <span>Disponibles</span>
+                  <strong>{numero(totalDisponible)}</strong>
+                  <small>Inventario disponible</small>
+                </article>
+
+                <article class="stat-card">
+                  <span>Reservadas</span>
+                  <strong>{numero(totalReservado)}</strong>
+                  <small>Unidades comprometidas</small>
+                </article>
+
+                <article class="stat-card">
+                  <span>No vendibles</span>
+                  <strong>{numero(totalNoVendible)}</strong>
+                  <small>Unidades no disponibles para venta</small>
+                </article>
+              </section>
+
+              <section class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2>Equipos serializados</h2>
+                    <p>
+                      Radios, repetidores y equipos identificados
+                      individualmente.
+                    </p>
+                  </div>
+
+                  <span class="counter">
+                    {numero(filasEquipos.length)} equipos
+                  </span>
+                </div>
+
+                <div class="toolbar">
+                  <input
+                    id="buscar-equipo"
+                    type="search"
+                    placeholder="Buscar modelo, SKU, serie o código interno..."
+                    aria-label="Buscar equipos"
+                  />
+
+                  <select
+                    id="estado-equipo"
+                    aria-label="Filtrar por estado"
+                  >
+                    <option value="TODOS">Todos los estados</option>
+                    <option value="DISPONIBLE">Disponible</option>
+                    <option value="RESERVADO">Reservado</option>
+                    <option value="NO_VENDIBLE">No vendible</option>
+                  </select>
+                </div>
+
+                <div class="table-scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Producto</th>
+                        <th>Número de serie</th>
+                        <th>Condición</th>
+                        <th>Estado</th>
+                        <th>Propietaria</th>
+                      </tr>
+                    </thead>
+
+                    <tbody id="tabla-equipos">
+                      {filasEquipos.map((equipo) => (
+                        <tr
+                          data-busqueda={[
+                            equipo.nombre,
+                            equipo.sku,
+                            equipo.numero_serie,
+                            equipo.codigo_interno ?? "",
+                            equipo.propietaria,
+                          ].join(" ").toLowerCase()}
+                          data-estado={equipo.estado}
+                        >
+                          <td>
+                            <strong>{equipo.nombre}</strong>
+                            <small>{equipo.sku}</small>
+                          </td>
+
+                          <td class="serial">
+                            {equipo.numero_serie}
+                            {equipo.codigo_interno && (
+                              <small>
+                                Código: {equipo.codigo_interno}
+                              </small>
+                            )}
+                          </td>
+
+                          <td>{equipo.condicion}</td>
+
+                          <td>
+                            <span class:list={[
+                              "state-tag",
+                              equipo.estado.toLowerCase(),
+                            ]}>
+                              {equipo.estado.replaceAll("_", " ")}
+                            </span>
+                          </td>
+
+                          <td>
+                            <strong>{equipo.propietaria}</strong>
+                            {equipo.esExterno && (
+                              <small class="external">
+                                Propiedad de otra empresa
+                              </small>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="empty" id="sin-equipos" hidden>
+                  No se encontraron equipos con los filtros seleccionados.
+                </div>
+
+                <div class="panel-note">
+                  Los equipos dados de baja o en tránsito no se
+                  contabilizan como inventario físico de esta bodega.
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2>Productos por cantidad</h2>
+                    <p>
+                      Accesorios, baterías, cargadores, cables y
+                      repuestos.
+                    </p>
+                  </div>
+
+                  <span class="counter">
+                    {numero(filasCantidades.length)} modelos
+                  </span>
+                </div>
+
+                {filasCantidades.length > 0 ? (
+                  <div class="table-scroll">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Producto</th>
+                          <th>SKU / Modelo</th>
+                          <th>Físicas</th>
+                          <th>Reservadas</th>
+                          <th>No vendibles</th>
+                          <th>Disponibles</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        {filasCantidades.map((fila) => (
+                          <tr>
+                            <td><strong>{fila.nombre}</strong></td>
+                            <td>{fila.sku}</td>
+                            <td>{numero(fila.cantidad_fisica)}</td>
+                            <td>{numero(fila.cantidad_reservada)}</td>
+                            <td>{numero(fila.cantidad_no_vendible)}</td>
+                            <td>
+                              <strong>{numero(fila.disponibles)}</strong>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <div class="empty">
+                    Todavía no hay productos por cantidad
+                    registrados en esta bodega.
+                  </div>
+                )}
+              </section>
+            </>
+          )}
+        </main>
+      </div>
+    </div>
+
+    <script>
+      const toggle = document.getElementById("menu-toggle");
+      const sidebar = document.getElementById("sidebar");
+
+      toggle?.addEventListener("click", () => {
+        const abierto =
+          sidebar?.classList.toggle("open") ?? false;
+
+        toggle.setAttribute("aria-expanded", String(abierto));
+      });
+
+      const buscar = document.getElementById(
+        "buscar-equipo"
+      ) as HTMLInputElement | null;
+
+      const estado = document.getElementById(
+        "estado-equipo"
+      ) as HTMLSelectElement | null;
+
+      const filas = document.querySelectorAll<HTMLElement>(
+        "#tabla-equipos tr"
+      );
+
+      const vacio = document.getElementById("sin-equipos");
+
+      function filtrarEquipos() {
+        const texto = buscar?.value.trim().toLowerCase() ?? "";
+        const estadoSeleccionado = estado?.value ?? "TODOS";
+
+        let visibles = 0;
+
+        filas.forEach((fila) => {
+          const coincideTexto =
+            (fila.dataset.busqueda ?? "").includes(texto);
+
+          const coincideEstado =
+            estadoSeleccionado === "TODOS" ||
+            fila.dataset.estado === estadoSeleccionado;
+
+          const mostrar = coincideTexto && coincideEstado;
+
+          fila.hidden = !mostrar;
+
+          if (mostrar) visibles++;
+        });
+
+        if (vacio) {
+          vacio.hidden = visibles !== 0;
+        }
+      }
+
+      buscar?.addEventListener("input", filtrarEquipos);
+      estado?.addEventListener("change", filtrarEquipos);
+
+      filtrarEquipos();
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(body) {
+    margin: 0;
+    background: #f3f6fa;
+    color: #17324d;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .admin-layout {
+    min-height: 100vh;
+    display: flex;
+  }
+
+  .sidebar {
+    width: 258px;
+    flex-shrink: 0;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #031d35;
+    color: white;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand {
+    padding: 25px 20px;
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid #163b58;
+  }
+
+  .brand-logo {
+    width: 100%;
+    max-width: 185px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .menu-label {
+    margin: 30px 24px 14px;
+    color: #7897b0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0 13px;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    color: #aec5d9;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 9px;
+  }
+
+  .nav-link span {
+    width: 22px;
+    font-size: 19px;
+    text-align: center;
+  }
+
+  .nav-link.active {
+    background: #123e60;
+    color: white;
+    border-left: 3px solid #ff6900;
+  }
+
+  .nav-link:not(.active):not(.disabled):hover {
+    background: #123e60;
+    color: white;
+  }
+
+  .nav-link.disabled {
+    opacity: 0.55;
+  }
+
+  .sidebar-bottom {
+    margin-top: auto;
+    padding: 22px 18px;
+    border-top: 1px solid #163b58;
+  }
+
+  .system-status {
+    color: #9dbbd0;
+    font-size: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .status-dot,
+  .eyebrow-dot {
+    width: 8px;
+    height: 8px;
+    background: #ff6900;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .logout-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 9px;
+    background: transparent;
+    color: #d7e7f3;
+    border: 1px solid #35556e;
+    text-align: left;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .main-area {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .topbar {
+    height: 78px;
+    background: white;
+    border-bottom: 1px solid #e3e9f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+  }
+
+  .topbar-left,
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+  }
+
+  .breadcrumb {
+    font-size: 13px;
+    color: #7d8da0;
+  }
+
+  .breadcrumb span {
+    margin: 0 9px;
+    color: #b6c2ce;
+  }
+
+  .breadcrumb a {
+    color: #7d8da0;
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    color: #159eff;
+  }
+
+  .user-info {
+    text-align: right;
+  }
+
+  .user-info strong {
+    display: block;
+    font-size: 12px;
+  }
+
+  .user-info small {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    color: #8194a6;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: #e4f3ff;
+    color: #087fc9;
+    border-radius: 11px;
+    font-weight: 800;
+  }
+
+  .menu-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  .page {
+    padding: 35px;
+    max-width: 1600px;
+    margin: auto;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 23px;
+    color: #168ad5;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    text-decoration: underline;
+  }
+
+  .page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #168ad5;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+  }
+
+  h1 {
+    margin: 13px 0 10px;
+    color: #092c4b;
+    font-size: 32px;
+  }
+
+  .page-heading p {
+    margin: 0;
+    color: #8090a1;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .heading-badge {
+    padding: 11px 16px;
+    border: 1px solid #dce7f0;
+    border-radius: 8px;
+    background: white;
+    color: #228358;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 23px;
+  }
+
+  .stat-card,
+  .panel {
+    background: white;
+    border: 1px solid #e2eaf1;
+    border-radius: 13px;
+    box-shadow: 0 5px 25px rgba(14, 47, 78, 0.035);
+  }
+
+  .stat-card {
+    padding: 23px;
+  }
+
+  .stat-card span {
+    display: block;
+    color: #778b9f;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .stat-card strong {
+    display: block;
+    margin: 18px 0 8px;
+    color: #092c4b;
+    font-size: 32px;
+  }
+
+  .stat-card small {
+    color: #97a5b3;
+    font-size: 11px;
+  }
+
+  .panel {
+    padding: 25px;
+    margin-bottom: 22px;
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 16px;
+    color: #153b59;
+  }
+
+  .panel-header p {
+    margin: 8px 0 0;
+    color: #91a0ae;
+    font-size: 12px;
+  }
+
+  .counter {
+    background: #e9f5ff;
+    color: #087fc9;
+    border-radius: 7px;
+    padding: 9px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .toolbar input,
+  .toolbar select {
+    padding: 12px 14px;
+    border: 1px solid #dce7f0;
+    border-radius: 8px;
+    background: white;
+    color: #17324d;
+    font-size: 12px;
+    outline: none;
+  }
+
+  .toolbar input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .toolbar input:focus,
+  .toolbar select:focus {
+    border-color: #159eff;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 12px;
+  }
+
+  thead {
+    background: #f5f8fc;
+  }
+
+  th {
+    padding: 15px 13px;
+    color: #7890a4;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 16px 13px;
+    border-bottom: 1px solid #edf1f5;
+    color: #587086;
+    vertical-align: middle;
+  }
+
+  td strong {
+    display: block;
+    color: #173b59;
+    font-weight: 700;
+  }
+
+  td small {
+    display: block;
+    color: #97a5b3;
+    margin-top: 6px;
+    font-size: 10px;
+  }
+
+  td.serial {
+    font-weight: 700;
+    color: #153b59;
+    white-space: nowrap;
+  }
+
+  .external {
+    color: #a85313;
+  }
+
+  .state-tag {
+    display: inline-block;
+    padding: 7px 9px;
+    border-radius: 6px;
+    background: #edf2f7;
+    color: #62778a;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .state-tag.disponible {
+    background: #e8f7ee;
+    color: #228358;
+  }
+
+  .state-tag.reservado {
+    background: #fff4e5;
+    color: #b97819;
+  }
+
+  .state-tag.no_vendible {
+    background: #fdeaea;
+    color: #ad4c4c;
+  }
+
+  .panel-note {
+    margin-top: 19px;
+    padding: 14px;
+    border-radius: 8px;
+    background: #f4f8fc;
+    color: #8194a6;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .warning {
+    padding: 17px;
+    margin-bottom: 20px;
+    border: 1px solid #f4cba7;
+    border-radius: 9px;
+    background: #fff4e9;
+    color: #8a4108;
+    font-size: 12px;
+  }
+
+  .empty {
+    padding: 35px;
+    color: #8194a6;
+    text-align: center;
+    font-size: 12px;
+  }
+
+  .empty[hidden],
+  tr[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 1150px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar.open {
+      transform: translateX(0);
+    }
+
+    .menu-toggle {
+      display: block;
+    }
+
+    .topbar {
+      height: 67px;
+      padding: 0 18px;
+    }
+
+    .user-info {
+      display: none;
+    }
+
+    .page {
+      padding: 23px 17px;
+    }
+
+    .page-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .toolbar {
+      flex-direction: column;
+    }
+
+    .panel {
+      padding: 17px;
+    }
+  }
+
+  @media (max-width: 440px) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
