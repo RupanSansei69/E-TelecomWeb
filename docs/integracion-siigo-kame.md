@@ -96,3 +96,10 @@ Si el usuario del portal no puede consultar bodegas, se puede omitir ese argumen
 Si no se conoce el SKU, la documentación de getListArticulo permite filtrar por descripción (parametro descrito como descripcion; comprobar con una consulta real):
 `node --env-file=.env scripts/kame-probe.mjs --descripcion "DESCRIPCION_REAL"`
 No asumir que el número de parte incluido en el nombre es el SKU del ERP. El script sigue mostrando solo la forma de la respuesta. No cargar artículos piloto ni precios internos al catálogo público hasta confirmar identificación y autorización comercial.
+
+## Fase 3: checkout local simulado
+- El carrito valida al abrirse y 450 ms después de un cambio, solo mientras está abierto. Se conserva el botón manual.
+- El checkout solo se habilita tras validar todos los productos en modo demo. Se muestra como diálogo en el catálogo y conserva la selección al cerrarlo.
+- Datos ficticios de comprador (persona o empresa), boleta/factura, datos tributarios y retiro/despacho. Para empresas se preselecciona factura; decisión de interfaz pendiente de confirmación comercial. Calama/Santiago son opciones de referencia, no bodegas ERP verificadas.
+- El formulario valida RUT y campos requeridos localmente; no transmite ni almacena información del comprador. La validación final consulta únicamente IDs de productos y cantidades al endpoint de simulación. No genera pedidos, cobros ni DTE. No calcula despacho.
+- Prueba: KAME_DEMO_MODE=true, npm run dev, agregar MXM600 (stock simulado disponible), abrir carrito, esperar validación, continuar al checkout con datos ficticios. Revisar los tipos de comprador/entrega, RUT inválido, confirmación simulada y cerrar. Verificar modo demo desactivado y stock insuficiente bloquean checkout. Ejecutar npm run build antes de merge.
