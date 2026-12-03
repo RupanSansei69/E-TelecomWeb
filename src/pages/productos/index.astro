@@ -739,8 +739,8 @@ const categorias = [
           <div class="checkout-totals"><span>Neto</span><strong id="checkout-net">—</strong><span>IVA</span><strong id="checkout-tax">—</strong><span>Total productos</span><strong id="checkout-total">—</strong></div>
         </fieldset>
         <p id="checkout-status" role="status" aria-live="polite"></p>
-        <button type="submit" id="checkout-submit" class="continue-btn">Validar checkout de prueba</button>
-        <p class="checkout-small">No se crea pedido en Kame. No se solicita información de tarjetas.</p>
+        <button type="submit" id="checkout-submit" class="continue-btn">Generar borrador de pedido de prueba</button>
+        <p class="checkout-small">Se genera una referencia temporal de simulación sin datos personales. No se guarda un pedido ni se envía a Kame.</p>
       </form>
     </dialog>
     <dialog id="cart-clear-dialog" class="cart-confirm-dialog" aria-labelledby="cart-confirm-title" aria-describedby="cart-confirm-description">
@@ -1899,7 +1899,7 @@ const categorias = [
       }
       let cart: CartItem[] = readCart();
       type PricedLine = { id: string; cantidad: number; estado: string; precioNeto?: number; stockDisponible?: number; subtotal?: number };
-      type PricingResult = { fuente: string; lineas: PricedLine[]; validado: boolean; totales: { neto: number; iva: number; total: number } | null };
+      type PricingResult = { fuente: string; lineas: PricedLine[]; validado: boolean; totales: { neto: number; iva: number; total: number } | null; borrador?: { referencia: string; estado: string; enviadoERP: boolean; persistido: boolean } };
       let cartPricing: PricingResult | null = null;
       let validationVersion = 0;
       let validationController: AbortController | null = null;
@@ -1923,7 +1923,7 @@ const categorias = [
         if (!cart.length || !document.getElementById("cart-drawer")?.classList.contains("open")) return;
         cartValidationTimer = window.setTimeout(() => { cartValidationTimer = undefined; void validateCommercialCart(); }, 450);
       }
-      async function validateCommercialCart() {
+      async function validateCommercialCart(preview?: { tipo: string; documento: string; entrega: string; sucursal: string | null }) {
         if (!cart.length) return;
         resetPricing();
         const version = validationVersion;
@@ -1936,7 +1936,7 @@ const categorias = [
         try {
           const response = await fetch("/api/kame/validar-carrito", {
             method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ items: cart.map(({ id, cantidad }) => ({ id, cantidad })) }),
+            body: JSON.stringify({ items: cart.map(({ id, cantidad }) => ({ id, cantidad })), ...(preview ? { preview } : {}) }),
             signal: controller.signal
           });
           if (version !== validationVersion) return;
@@ -1957,7 +1957,7 @@ const categorias = [
           }
         }
       }
-      document.getElementById("cart-validate")?.addEventListener("click", validateCommercialCart);
+      document.getElementById("cart-validate")?.addEventListener("click", () => { void validateCommercialCart(); });
       function saveCart() {
         try { localStorage.setItem(cartKey, JSON.stringify(cart)); } catch {}
         resetPricing();
@@ -2174,12 +2174,17 @@ const categorias = [
         const before = checkoutSummary();
         setCheckoutText("checkout-status", "Revalidando precios y stock de prueba…");
         try {
-          await validateCommercialCart();
+          const tipo = field("checkout-type")?.value ?? "";
+          const documento = field("checkout-document")?.value ?? "";
+          const entrega = field("checkout-delivery")?.value ?? "";
+          const sucursal = entrega === "retiro" ? field("checkout-branch")?.value ?? "" : null;
+          await validateCommercialCart({ tipo, documento, entrega, sucursal });
           if (!checkoutDialog?.open) return;
           const after = checkoutSummary();
           if (!after) setCheckoutText("checkout-status", "No se pudo validar el carrito. Regresa al carrito y revisa disponibilidad.");
           else if (!before || before.total !== after.total || before.neto !== after.neto || before.iva !== after.iva) setCheckoutText("checkout-status", "Los totales cambiaron. Revísalos y vuelve a validar.");
-          else setCheckoutText("checkout-status", "Checkout simulado validado. No se creó ningún pedido, cobro ni documento tributario.");
+          else if (cartPricing?.borrador?.estado === "BORRADOR_SIMULADO" && cartPricing.borrador.enviadoERP === false && cartPricing.borrador.persistido === false) setCheckoutText("checkout-status", `Borrador simulado generado: ${cartPricing.borrador.referencia}. No se guardó ni se envió al ERP. Sin cobro ni documento tributario.`);
+          else setCheckoutText("checkout-status", "No se pudo generar el borrador de prueba.");
         } finally { submit.disabled = false; }
       });
       renderCart();
