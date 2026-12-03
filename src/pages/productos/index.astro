@@ -722,7 +722,7 @@ const categorias = [
           <label>Comuna<input id="checkout-bill-comuna" maxlength="80" /></label>
           <label>Ciudad<input id="checkout-bill-city" maxlength="80" /></label>
         </div></fieldset>
-        <fieldset><legend>3. Entrega</legend>
+        <fieldset><legend id="checkout-delivery-legend">2. Entrega</legend>
           <div class="checkout-grid">
             <label>Método<select id="checkout-delivery"><option value="retiro">Retiro en sucursal</option><option value="despacho">Despacho a domicilio</option></select></label>
             <label id="checkout-branch-wrap">Sucursal de referencia<select id="checkout-branch"><option value="calama">Calama</option><option value="santiago">Santiago</option></select></label>
@@ -734,7 +734,7 @@ const categorias = [
           </div>
           <p class="checkout-small">Sucursales y despacho pendientes de confirmación operativa. No se calcula el costo de envío.</p>
         </fieldset>
-        <fieldset><legend>4. Resumen de prueba</legend>
+        <fieldset><legend id="checkout-summary-legend">3. Resumen de prueba</legend>
           <p id="checkout-items-summary"></p>
           <div class="checkout-totals"><span>Neto</span><strong id="checkout-net">—</strong><span>IVA</span><strong id="checkout-tax">—</strong><span>Total productos</span><strong id="checkout-total">—</strong></div>
         </fieldset>
@@ -2119,6 +2119,8 @@ const categorias = [
         const documentField = field("checkout-document");
         if (documentField) { if (company) documentField.value = "factura"; documentField.disabled = company; }
         const invoice = documentField?.value === "factura";
+        setCheckoutText("checkout-delivery-legend", invoice ? "3. Entrega" : "2. Entrega");
+        setCheckoutText("checkout-summary-legend", invoice ? "4. Resumen de prueba" : "3. Resumen de prueba");
         setCheckoutText("checkout-name-label", company || invoice ? "Razón social / nombre tributario" : "Nombre completo");
         toggleCheckoutFields("checkout-giro-wrap", !!invoice, ["checkout-giro"]);
         toggleCheckoutFields("checkout-billing", !!invoice, ["checkout-bill-address","checkout-bill-comuna","checkout-bill-city"]);
