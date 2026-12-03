@@ -687,13 +687,18 @@ const categorias = [
     <span>Total de unidades</span>
     <strong id="cart-units-total">0</strong>
   </div>
+  <div class="cart-summary-row"><span>Neto</span><strong id="cart-net">—</strong></div>
+  <div class="cart-summary-row"><span>IVA</span><strong id="cart-tax">—</strong></div>
+  <div class="cart-summary-row"><span>Total productos</span><strong id="cart-grand-total">—</strong></div>
+  <p id="cart-pricing-status" role="status" aria-live="polite">Valida el carrito para consultar precios y disponibilidad.</p>
 </div>
       <div class="drawer-footer">
         <div class="cart-utility-actions">
           <button type="button" id="cart-continue-shopping" class="cart-keep-shopping">Seguir comprando</button>
           <button type="button" id="cart-clear" class="cart-clear-button" disabled>Vaciar carrito</button>
         </div>
-        <p>Los precios y la disponibilidad se confirmarán cuando esté habilitada la integración comercial.</p>
+        <p>Los totales no incluyen despacho. Las compras reales aún no están habilitadas.</p>
+        <button type="button" id="cart-validate" class="continue-btn" disabled>Validar precios y stock</button>
         <button type="button" class="continue-btn" disabled>Finalizar compra — Próximamente</button>
       </div>
     </aside>
@@ -1852,8 +1857,61 @@ const categorias = [
         } catch { return []; }
       }
       let cart: CartItem[] = readCart();
+      type PricedLine = { id: string; cantidad: number; estado: string; precioNeto?: number; stockDisponible?: number };
+      type PricingResult = { fuente: string; lineas: PricedLine[]; validado: boolean; totales: { neto: number; iva: number; total: number } | null };
+      let cartPricing: PricingResult | null = null;
+      let validationVersion = 0;
+      let validationController: AbortController | null = null;
+      const clp = new Intl.NumberFormat("es-CL", { style: "currency", currency: "CLP", maximumFractionDigits: 0 });
+      function setPricingStatus(message: string) {
+        const status = document.getElementById("cart-pricing-status");
+        if (status) status.textContent = message;
+      }
+      function resetPricing() {
+        validationVersion++;
+        validationController?.abort();
+        validationController = null;
+        cartPricing = null;
+        setPricingStatus("Valida el carrito para consultar precios y disponibilidad.");
+      }
+      async function validateCommercialCart() {
+        if (!cart.length) return;
+        resetPricing();
+        const version = validationVersion;
+        const controller = new AbortController();
+        validationController = controller;
+        const button = document.getElementById("cart-validate") as HTMLButtonElement | null;
+        renderCart();
+        if (button) button.disabled = true;
+        setPricingStatus("Consultando precios y disponibilidad…");
+        try {
+          const response = await fetch("/api/kame/validar-carrito", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ items: cart.map(({ id, cantidad }) => ({ id, cantidad })) }),
+            signal: controller.signal
+          });
+          if (version !== validationVersion) return;
+          if (!response.ok) throw new Error("ERP_NO_DISPONIBLE");
+          const data: PricingResult = await response.json();
+          if (version !== validationVersion) return;
+          if (!Array.isArray(data.lineas) || !["demo", "erp"].includes(data.fuente)) throw new Error("INVALID_RESPONSE");
+          cartPricing = data;
+          const prefix = data.fuente === "demo" ? "SIMULACIÓN — precios y stock ficticios. " : "";
+          setPricingStatus(prefix + (data.validado ? "Carrito validado; no reserva existencias." : "Revisa los artículos sin datos o con stock insuficiente."));
+        } catch {
+          if (version !== validationVersion) return;
+          setPricingStatus("Consulta comercial no disponible. No se puede confirmar la compra.");
+        } finally {
+          if (version === validationVersion) {
+            validationController = null;
+            renderCart();
+          }
+        }
+      }
+      document.getElementById("cart-validate")?.addEventListener("click", validateCommercialCart);
       function saveCart() {
         try { localStorage.setItem(cartKey, JSON.stringify(cart)); } catch {}
+        resetPricing();
         renderCart();
       }
       function addToCart(id: string, amount: number) {
@@ -1881,6 +1939,13 @@ const categorias = [
         if (counter) { counter.textContent = String(total); counter.hidden = total === 0; }
         const clearButton = document.getElementById("cart-clear") as HTMLButtonElement | null;
         if (clearButton) clearButton.disabled = cart.length === 0;
+        const validateButton = document.getElementById("cart-validate") as HTMLButtonElement | null;
+        if (validateButton) validateButton.disabled = !cart.length || validationController !== null;
+        const amounts = [["cart-net", cartPricing?.totales?.neto], ["cart-tax", cartPricing?.totales?.iva], ["cart-grand-total", cartPricing?.totales?.total]] as const;
+        for (const [id, value] of amounts) {
+          const el = document.getElementById(id);
+          if (el) el.textContent = typeof value === "number" ? clp.format(value) : "—";
+        }
         if (!container) return;
         container.replaceChildren();
         if (!cart.length) {
@@ -1902,6 +1967,12 @@ const categorias = [
           const name = document.createElement("strong"); name.className = "quote-product-name"; name.textContent = product.nombre;
           const qty = document.createElement("span"); qty.className = "quote-product-quantity"; qty.textContent = `${item.cantidad} unidad(es)`;
           details.append(name, qty);
+          const line = cartPricing?.lineas.find(l => l.id === item.id);
+          if (line) {
+            const price = document.createElement("span"); price.className = "quote-product-quantity";
+            price.textContent = line.estado === "sin_datos" ? "Precio o stock no disponible" : `${cartPricing?.fuente === "demo" ? "Demo: " : ""}${clp.format(line.precioNeto ?? 0)} neto/u · Stock: ${line.stockDisponible ?? "—"}${line.estado === "stock_insuficiente" ? " (insuficiente)" : ""}`;
+            details.append(price);
+          }
           const actions = document.createElement("div"); actions.className = "quote-actions";
           const makeButton = (symbol: string, label: string, fn: () => void) => {
             const btn = document.createElement("button"); btn.type = "button"; btn.textContent = symbol;

@@ -2,8 +2,7 @@
 
 ## Estado
 Primera etapa: autenticación de servidor y auditoría de códigos SKU.
-No habilita ventas, pagos, facturación ni modificaciones al ERP. El carrito
-existente y las cotizaciones se conservan intactos. No se agregan rutas públicas
+No habilita ventas, pagos, facturación ni modificaciones al ERP. El carrito existente conserva su selección y las cotizaciones se conservan intactas. No se agregan rutas públicas
 de diagnóstico. No usar credenciales de E-Rentals.
 
 ## Prueba local (Node >= 22.12)
@@ -44,3 +43,13 @@ de diagnóstico. No usar credenciales de E-Rentals.
 El adaptador Node ya existe en el proyecto. Los futuros endpoints Astro
 deben ser dinámicos (prerender = false), mantener credenciales en servidor y
 retornar solo los datos comerciales públicos necesarios.
+
+## Fase 2: validación comercial local
+- Añadir KAME_DEMO_MODE=true a .env y reiniciar npm run dev.
+- En /productos, abrir Mi carrito y pulsar Validar precios y stock.
+- Los valores son ficticios, no provienen del ERP. La simulación se bloquea en producción, incluso con la variable activa.
+- El endpoint POST /api/kame/validar-carrito acepta únicamente IDs locales y cantidades, calcula en servidor y rechaza datos inválidos. Los totales se ocultan si falta stock o precio.
+- Cambiar una cantidad invalida la consulta previa. No se reservan existencias ni se registran ventas.
+- Ejecutar node --test tests/kame-auth.test.mjs tests/kame-cart.test.mjs.
+- El proveedor comercial real sigue pendiente: requiere documentación y ejemplos de respuesta Kame, lista de precios, moneda/IVA, stock vendible y SKU verificados. La interfaz normalizada es interna, no una suposición sobre el JSON del ERP.
+- El cálculo de IVA es por línea en la simulación y requiere conciliación con las reglas reales de Kame antes de facturar.
