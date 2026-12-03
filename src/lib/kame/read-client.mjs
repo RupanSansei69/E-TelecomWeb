@@ -44,6 +44,7 @@ export function createKameReadClient({ env = process.env, fetchImpl = globalThis
   }
   return {
     getArticulo: sku => get("Maestro/getListArticulo", { Sku: required(sku) }),
+    getArticuloByDescripcion: descripcion => get("Maestro/getListArticulo", { descripcion: required(descripcion) }),
     getStockArticuloByBodega: (sku, bodega) => get("Inventario/getStockArticuloByBodega/" + segment(sku) + "/" + segment(bodega)),
     getStock: () => get("Inventario/getStock"),
     getStockBodega: bodega => get("Inventario/getStockBodega/" + segment(bodega)),

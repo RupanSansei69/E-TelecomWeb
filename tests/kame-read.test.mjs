@@ -47,3 +47,16 @@ test("invalid JSON and network errors are sanitized", async () => {
   const b = fixture(async()=>{throw Error("secret");});
   await assert.rejects(b.client.getStock(),{code:"KAME_READ_UNREACHABLE"});
 });
+
+test("description filter is encoded; empty description is rejected", async () => {
+  let calls = 0;
+  const {client} = fixture(async (url, init) => {
+    calls++;
+    assert.equal(url, "https://api.kameone.cl/api/Maestro/getListArticulo?descripcion=Cable+%26+parlante");
+    assert.equal(init.method, "GET");
+    return Response.json([]);
+  });
+  assert.deepEqual(await client.getArticuloByDescripcion("Cable & parlante"), []);
+  assert.throws(() => client.getArticuloByDescripcion(" "), {code:"KAME_INVALID_PARAMETER"});
+  assert.equal(calls, 1);
+});

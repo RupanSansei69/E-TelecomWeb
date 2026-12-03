@@ -89,3 +89,10 @@ a Factura Electrónica, Nota de Débito Electrónica y Boleta Electrónica. No i
 PEDIDO. Se requiere servicio KPAY y verificar cómo se confirma el pago, y qué ocurre
 si el cliente abandona o falla el pago. No emitir DTE antes de definir el flujo con finanzas.
 No se añaden operaciones de escritura ni de cobro en esta fase.
+
+### Diagnóstico inicial sin bodega
+Si el usuario del portal no puede consultar bodegas, se puede omitir ese argumento:
+`node --env-file=.env scripts/kame-probe.mjs "SKU_REAL"`
+Si no se conoce el SKU, la documentación de getListArticulo permite filtrar por descripción (parametro descrito como descripcion; comprobar con una consulta real):
+`node --env-file=.env scripts/kame-probe.mjs --descripcion "DESCRIPCION_REAL"`
+No asumir que el número de parte incluido en el nombre es el SKU del ERP. El script sigue mostrando solo la forma de la respuesta. No cargar artículos piloto ni precios internos al catálogo público hasta confirmar identificación y autorización comercial.
