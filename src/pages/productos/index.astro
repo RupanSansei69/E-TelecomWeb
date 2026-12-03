@@ -2134,7 +2134,12 @@ const categorias = [
         setCheckoutText("checkout-total", totals ? clp.format(totals.total) : "—");
         return totals;
       }
-      for (const id of ["checkout-type","checkout-document","checkout-delivery"]) field(id)?.addEventListener("change", updateCheckoutFields);
+      field("checkout-type")?.addEventListener("change", () => {
+        const documentField = field("checkout-document");
+        if (documentField) documentField.value = field("checkout-type")?.value === "empresa" ? "factura" : "boleta";
+        updateCheckoutFields();
+      });
+      for (const id of ["checkout-document","checkout-delivery"]) field(id)?.addEventListener("change", updateCheckoutFields);
       checkoutForm?.addEventListener("input", () => setCheckoutText("checkout-status", ""));
       document.getElementById("cart-checkout")?.addEventListener("click", () => {
         if (!checkoutDialog || checkoutDialog.open || !checkoutSummary()) return;
