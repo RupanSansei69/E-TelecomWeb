@@ -315,24 +315,21 @@ const esCatalogo = activePage === "productos";
     gap: 9px;
   }
 
-  /* Tactical Industrial v2: contorno técnico limpio, sin ornamentación.
-     El recorte se aplica al fondo para mantener visibles los contadores. */
+  /* Tactical Industrial v3: iluminación corporativa, borde energético y
+     barrido de luz al interactuar. Solo se recorta el fondo, no el contador. */
   .header-action {
     --action-accent: #159eff;
-    --action-highlight: #8bd5ff;
-    --action-frame: #28668c;
-    --action-hover-frame: #48b9ff;
-    --action-bg: #071d30;
-    --action-bg-hover: #0b2c45;
-    --action-glow: rgba(21, 158, 255, 0.13);
-    --action-bevel: 9px;
+    --action-highlight: #9cdeff;
+    --action-frame: #235578;
+    --action-rgb: 21, 158, 255;
+    --action-bevel: 11px;
     position: relative;
     isolation: isolate;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 9px;
-    height: 48px;
+    height: 50px;
     padding: 0 12px;
     background: transparent;
     border: 0;
@@ -346,7 +343,8 @@ const esCatalogo = activePage === "productos";
     white-space: nowrap;
     cursor: pointer;
     box-sizing: border-box;
-    transition: filter 0.2s ease;
+    filter: drop-shadow(0 0 5px rgba(var(--action-rgb), 0.22));
+    transition: filter 0.24s ease, transform 0.24s ease;
   }
 
   .header-action::before,
@@ -364,16 +362,26 @@ const esCatalogo = activePage === "productos";
   .header-action::before {
     inset: 0;
     z-index: -2;
-    background: var(--action-frame);
-    transition: background 0.2s ease;
+    background: linear-gradient(135deg,
+      var(--action-highlight) 0%, var(--action-accent) 18%,
+      var(--action-frame) 48%, var(--action-frame) 64%,
+      var(--action-accent) 88%, var(--action-highlight) 100%);
   }
 
   .header-action::after {
     inset: 1px;
     z-index: -1;
-    --action-bevel: 8px;
-    background: var(--action-bg);
-    transition: background 0.2s ease;
+    --action-bevel: 10px;
+    background-image:
+      linear-gradient(112deg, transparent 40%, rgba(var(--action-rgb), 0.19) 48%, rgba(255,255,255,0.17) 50%, transparent 60%),
+      radial-gradient(ellipse at 9% 50%, rgba(var(--action-rgb), 0.22), transparent 72%),
+      linear-gradient(90deg, transparent, var(--action-accent), transparent),
+      linear-gradient(155deg, #0b243a, #05121f 70%);
+    background-size: 250% 100%, 100% 100%, 68% 2px, 100% 100%;
+    background-position: 100% 0, 0 0, center bottom, 0 0;
+    background-repeat: no-repeat;
+    box-shadow: inset 0 0 15px rgba(var(--action-rgb), 0.08);
+    transition: background-position 0.65s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.24s ease;
   }
 
   .btn-solicitar {
@@ -389,54 +397,60 @@ const esCatalogo = activePage === "productos";
   .btn-carrito {
     width: 143px;
     flex: none;
-    --action-accent: #ff822f;
-    --action-highlight: #ffb47d;
-    --action-frame: #a15a31;
-    --action-hover-frame: #ff9148;
-    --action-bg: #171b23;
-    --action-bg-hover: #29221e;
-    --action-glow: rgba(255, 105, 0, 0.13);
+    --action-accent: #ff791c;
+    --action-highlight: #ffc28c;
+    --action-frame: #864421;
+    --action-rgb: 255, 105, 0;
   }
 
   .action-label {
     white-space: nowrap;
+    text-shadow: 0 1px 3px #020a12;
   }
 
   .action-icon {
     order: -1;
-    width: 22px;
-    height: 24px;
+    width: 30px;
+    height: 30px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--action-accent);
-    transition: color 0.2s ease;
+    border: 1px solid rgba(var(--action-rgb), 0.45);
+    border-radius: 7px;
+    background: rgba(var(--action-rgb), 0.09);
+    color: var(--action-highlight);
+    box-sizing: border-box;
+    box-shadow: inset 0 0 8px rgba(var(--action-rgb), 0.12);
+    transition: color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
   }
 
   .header-action:hover,
   .header-action:focus-visible {
-    filter: drop-shadow(0 0 6px var(--action-glow));
-  }
-
-  .header-action:hover::before,
-  .header-action:focus-visible::before {
-    background: var(--action-hover-frame);
+    filter: drop-shadow(0 0 9px rgba(var(--action-rgb), 0.48));
+    transform: translateY(-2px);
   }
 
   .header-action:hover::after,
   .header-action:focus-visible::after {
-    background: var(--action-bg-hover);
+    background-position: 0 0, 0 0, center bottom, 0 0;
+    box-shadow: inset 0 0 18px rgba(var(--action-rgb), 0.25);
   }
 
   .header-action:hover .action-icon,
   .header-action:focus-visible .action-icon {
-    color: var(--action-highlight);
+    background: rgba(var(--action-rgb), 0.24);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(var(--action-rgb), 0.34);
   }
 
   .header-action:focus-visible {
     outline: 2px solid var(--action-highlight);
     outline-offset: 3px;
+  }
+
+  .header-action:active {
+    transform: translateY(0);
   }
 
   .action-count {
@@ -509,8 +523,8 @@ const esCatalogo = activePage === "productos";
     }
 
     .action-icon {
-      width: 21px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
     }
   }
 
@@ -584,10 +598,12 @@ const esCatalogo = activePage === "productos";
     }
 
     .action-icon {
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
     }
-
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -598,5 +614,9 @@ const esCatalogo = activePage === "productos";
       transition: none;
     }
 
+    .header-action:hover,
+    .header-action:focus-visible {
+      transform: none;
+    }
   }
 </style>
