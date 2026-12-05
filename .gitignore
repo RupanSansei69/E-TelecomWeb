@@ -24,3 +24,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Hero V2 media cache (downloaded and integrity-checked by predev/prebuild)
+/public/videos/hero-connected.webm
+/public/videos/hero-connected.mp4
+/public/videos/*.download

@@ -1,0 +1,378 @@
+---
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
+import { HERO_MEDIA, HERO_POSTER, HERO_RATE, HERO_SECTORS, HERO_DURATION } from "../lib/hero-media.mjs";
+
+const localSources = HERO_MEDIA
+  .filter((asset) => existsSync(resolve(process.cwd(), "public", "videos", asset.filename)))
+  .map((asset) => ({ src: "/videos/" + asset.filename, type: asset.type }));
+const sources = [...localSources, ...HERO_MEDIA.map((asset) => ({ src: asset.url, type: asset.type }))];
+---
+
+<main id="inicio" class="cinematic-hero" data-hero-rate={HERO_RATE} data-hero-sectors={JSON.stringify(HERO_SECTORS)} data-hero-duration={HERO_DURATION}>
+  <div class="hero-media" aria-hidden="true" style={`background-image: url('${HERO_POSTER}')`}>
+    <video id="hero-connected-video" muted loop playsinline preload="none" poster={HERO_POSTER} data-sources={JSON.stringify(sources)} tabindex="-1"></video>
+  </div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-stage hero-shell">
+    <section class="hero-copy" aria-labelledby="hero-title">
+      <div class="hero-label"><span class="orange-dot"></span> SOLUCIONES EN TELECOMUNICACIONES</div>
+      <h1 id="hero-title">
+        <span class="hero-title-line">Comunicación</span>
+        <span class="hero-title-line"><span class="hero-accent"><span class="sr-only">profesional</span><span aria-hidden="true" class="hero-word">{Array.from("profesional").map((letter, i) => <span class="hero-letter" style={`--letter-index:${i}`}>{letter}</span>)}</span></span> para</span>
+        <span class="hero-title-line">operaciones críticas<span class="hero-period">.</span></span>
+      </h1>
+      <p class="hero-description">
+        Soluciones profesionales de radiocomunicación para minería, industria, construcción y logística que requieren <strong>comunicaciones confiables, robustas y eficientes.</strong>
+      </p>
+      <div class="hero-buttons">
+        <a href="#soluciones" class="hero-cta">
+          <span class="hero-cta-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="6" height="6" rx="1" /><rect x="3" y="15" width="6" height="6" rx="1" /><rect x="15" y="3" width="6" height="6" rx="1" /><path d="M14 17h7" /><path d="m18 14 3 3-3 3" />
+            </svg>
+          </span>
+          <span>Explorar Soluciones</span>
+          <svg class="hero-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="features">
+
+
+                    <!-- RADIOCOMUNICACIÓN -->
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+
+                            <svg
+                                viewBox="0 0 64 64"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="3.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <rect x="15" y="21" width="32" height="39" rx="5" />
+                                <path d="M21 21V5h5v16 M36 21v-7h7v7" />
+                                <rect x="21" y="28" width="20" height="10" rx="2" />
+                                <path d="M23 44h16 M23 49h16 M23 54h16" />
+                                <path d="M39 5a12 12 0 0 1 12 12 M43 1a17 17 0 0 1 15 15" stroke-width="2.5" />
+                            </svg>
+
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                RADIOCOMUNICACIÓN
+                            </h3>
+
+                            <p>
+                                Equipamiento profesional
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SOPORTE -->
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+
+                            <svg
+                                viewBox="0 0 64 64"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="4"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+
+                                <path
+                                    d="M32 5l22 9v16c0 14-9 24-22 30C19 54 10 44 10 30V14z"
+                                />
+
+                                <path
+                                    d="M22 32l7 7 14-16"
+                                />
+
+                            </svg>
+
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                SOPORTE TÉCNICO
+                            </h3>
+
+                            <p>
+                                Asesoría especializada
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- COBERTURA -->
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+
+                            <svg
+                                viewBox="0 0 64 64"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="3.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <circle cx="32" cy="15" r="4" />
+                                <path d="M32 19 15 60 M32 19l17 41 M21 46h22 M26 33l17 13-24 10 M38 33 21 46l24 10" />
+                                <path d="M22 6a13 13 0 0 0 0 18 M42 6a13 13 0 0 1 0 18 M13 2a22 22 0 0 0 0 26 M51 2a22 22 0 0 1 0 26" stroke-width="3" />
+                            </svg>
+
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                COBERTURA
+                            </h3>
+
+                            <p>
+                                Soluciones para terreno
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+    </section>
+    <aside class="hero-sector" aria-label="Sectores del video">
+      <div class="sector-caption"><span class="orange-dot"></span> CONNECTED OPERATIONS <span class="sector-count" data-sector-count>01 / 04</span></div>
+      <div class="sector-name" data-sector-name>Minería</div>
+      <div class="sector-progress" aria-hidden="true">
+        {HERO_SECTORS.map((sector, i) => <span class:list={["sector-track", { "is-active": i === 0 }]} data-sector-track title={sector.name}><span></span></span>)}
+      </div>
+      <button type="button" class="hero-playback" data-hero-playback aria-controls="hero-connected-video" hidden>
+        <svg class="play-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="pause-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+        <span data-playback-label>Reproducir video</span>
+      </button>
+    </aside>
+  </div>
+  <div class="hero-bottom hero-shell">
+    <div class="bottom-navigation">
+      <span>SOLUCIONES PROFESIONALES</span><span class="nav-dot"></span><span>RADIOCOMUNICACIÓN</span><span class="nav-dot"></span><span>SOPORTE TÉCNICO</span><span class="nav-dot"></span><span>COBERTURA EN TERRENO</span>
+    </div>
+    <a href="#soluciones" class="scroll-down"><span class="scroll-arrow" aria-hidden="true">↓</span> Desliza para descubrir más</a>
+  </div>
+</main>
+
+<style>
+  .cinematic-hero, .cinematic-hero * { box-sizing: border-box; }
+  .cinematic-hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: flex; flex-direction: column;
+    min-height: max(620px, calc(100vh - 142px));
+    min-height: max(620px, calc(100svh - 142px));
+    color: #fff; background: #031523;
+  }
+  .hero-shell { position: relative; z-index: 2; width: min(1450px, 92%); margin-inline: auto; }
+  .hero-media, .hero-overlay { position: absolute; inset: 0; pointer-events: none; }
+  .hero-media { z-index: 0; background-size: cover; background-position: 65% center; background-repeat: no-repeat; }
+  .hero-media video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 65% center; opacity: 0; transition: opacity .45s ease; }
+  .cinematic-hero[data-video-ready="true"] .hero-media video { opacity: 1; }
+  .hero-overlay {
+    z-index: 1;
+    background: linear-gradient(90deg, rgba(2,14,25,.98) 0%, rgba(2,17,30,.91) 22%, rgba(3,23,40,.69) 45%, rgba(3,24,41,.28) 69%, rgba(2,13,23,.09) 100%),
+      linear-gradient(0deg, #020b14 0%, rgba(2,11,20,.88) 8%, rgba(2,11,20,.20) 30%, transparent 58%, rgba(2,11,20,.15) 100%);
+  }
+  .hero-stage { flex: 1; display: grid; grid-template-columns: minmax(0,1fr) minmax(210px,.38fr); align-items: center; gap: 30px; padding-block: clamp(44px,6vh,82px) 30px; }
+  .hero-copy { min-width: 0; max-width: 840px; }
+  .hero-label {
+    display: inline-flex; align-items: center; gap: 12px; padding: 10px 17px;
+    border: 1px solid rgba(21,158,255,.45); border-radius: 100px;
+    background: rgba(2,20,35,.64); color: #6acaff; font-size: 12px; font-weight: 800; letter-spacing: 1.8px;
+    margin-bottom: clamp(18px,3vh,29px);
+  }
+  .orange-dot, .nav-dot { display: inline-block; width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: #ff6900; box-shadow: 0 0 8px rgba(255,105,0,.65); }
+  h1 { margin: 0 0 25px; font-size: clamp(47px,4.65vw,75px); font-weight: 800; line-height: 1.04; letter-spacing: -.043em; text-shadow: 0 2px 22px rgba(0,0,0,.24); }
+  .hero-title-line { display: block; }
+  .hero-accent { color: #159eff; }
+  .hero-word { white-space: nowrap; }
+  .hero-letter { display: inline-block; animation: hero-letter-reveal .45s both; animation-delay: calc(.25s + var(--letter-index) * .085s); }
+  @keyframes hero-letter-reveal { from { opacity: 0; transform: translateY(7px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+  .hero-period { color: #ff6900; }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  .hero-description { max-width: 625px; color: #b9cfe1; font-size: clamp(16px,1.3vw,18px); line-height: 1.65; margin: 0 0 30px; }
+  .hero-description strong { color: #edf7ff; }
+  .hero-buttons { display: flex; margin-bottom: 38px; }
+  .hero-cta {
+    --cut: 12px; position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 57px; padding: 10px 19px;
+    color: #f4f9ff; background: transparent; text-decoration: none; font-family: 'Oxanium', Inter, Arial, sans-serif; font-size: 15px; font-weight: 700;
+    filter: drop-shadow(0 0 3px rgba(21,158,255,.16)); transition: filter .24s ease, transform .24s ease;
+  }
+  .hero-cta::before,.hero-cta::after {
+    content:""; position:absolute; pointer-events:none;
+    clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));
+  }
+  .hero-cta::before { inset:0; z-index:-2; background:linear-gradient(135deg,#399bd4,#245578 35%,#245578 70%,#159eff); }
+  .hero-cta::after {
+    inset:1px; z-index:-1; --cut:11px;
+    background-image:linear-gradient(112deg,transparent 40%,rgba(21,158,255,.16) 48%,rgba(255,255,255,.12) 50%,transparent 56%),radial-gradient(ellipse at 8% 50%,rgba(21,158,255,.13),transparent 72%),linear-gradient(90deg,transparent,rgba(21,158,255,.50),transparent),linear-gradient(155deg,#0a314e,#061727 72%);
+    background-size:250% 100%,100% 100%,62% 1px,100% 100%;background-position:100% 0,0 0,center bottom,0 0;background-repeat:no-repeat;
+    transition:background-position .65s cubic-bezier(.2,.7,.2,1),box-shadow .24s ease;
+  }
+  .hero-cta-icon { display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border:1px solid rgba(21,158,255,.32);border-radius:7px;background:rgba(21,158,255,.07);color:#159eff;transition:color .24s,background .24s; }
+  .hero-arrow { color:#80ccff; transition:transform .24s ease; }
+  .hero-cta:hover,.hero-cta:focus-visible { filter:drop-shadow(0 0 6px rgba(21,158,255,.30));transform:translateY(-2px); }
+  .hero-cta:hover::after,.hero-cta:focus-visible::after { background-position:0 0,0 0,center bottom,0 0;box-shadow:inset 0 0 15px rgba(21,158,255,.14); }
+  .hero-cta:hover .hero-cta-icon,.hero-cta:focus-visible .hero-cta-icon { color:#fff;background:rgba(21,158,255,.17); }
+  .hero-cta:hover .hero-arrow { transform:translateX(3px); }
+  .hero-cta:focus-visible,.hero-playback:focus-visible { outline:2px solid #9cdeff;outline-offset:4px; }
+  .features { display:flex;align-items:center;gap:0;flex-wrap:wrap;row-gap:18px; }
+  .feature { display:flex;align-items:center;gap:12px;padding:0 22px;min-height:58px;border-right:1px solid rgba(94,161,207,.30); }
+  .feature:first-child { padding-left:0; }.feature:last-child { border:0;padding-right:0; }
+  .feature-icon { width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;color:#159eff;transition:color .25s,filter .25s; }
+  .feature-icon svg { display:block;width:100%;height:100%; }
+  .feature:hover .feature-icon { color:#61c6ff;filter:drop-shadow(0 0 7px rgba(21,158,255,.65)); }
+  .feature h3 { font-family:'Oxanium',Inter,Arial,sans-serif;font-size:12px;letter-spacing:.65px;font-weight:700;margin:0 0 6px; }
+  .feature p { font-size:12px;color:#a2c1d6;margin:0; }
+  .hero-sector { align-self:end;justify-self:end;width:min(100%,285px);margin-bottom:12px;text-shadow:0 2px 8px #020b14; }
+  .sector-caption { display:flex;align-items:center;gap:8px;white-space:nowrap;font-family:'Oxanium',Inter,Arial,sans-serif;color:#d2eaff;font-size:10px;font-weight:700;letter-spacing:.8px; }
+  .sector-count { margin-left:auto;color:#9dd2f4;font-variant-numeric:tabular-nums; }
+  .sector-name { margin:9px 0 12px;font-family:'Oxanium',Inter,Arial,sans-serif;color:#fff;font-size:clamp(22px,2vw,30px);font-weight:700;text-transform:uppercase;letter-spacing:1px; }
+  .sector-progress { display:grid;grid-template-columns:repeat(4,1fr);gap:6px; }
+  .sector-track { height:3px;background:rgba(178,208,231,.36);position:relative;overflow:hidden; }
+  .sector-track > span { display:block;width:var(--progress,0%);height:100%;background:#76caff; }
+  .sector-track.is-active { background:rgba(21,158,255,.36); }
+  .sector-track.is-active > span { min-width:6px;background:#159eff;box-shadow:0 0 6px #159eff; }
+  .hero-playback { margin-top:14px;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(151,197,228,.34);background:rgba(2,15,26,.70);color:#d0e6f7;font:600 12px Inter,Arial,sans-serif;padding:8px 11px;cursor:pointer;border-radius:5px; }
+  .hero-playback[hidden] { display:none; }
+  .hero-playback:hover { background:#0c2c43;border-color:#6cbcf2; }
+  .hero-playback .pause-icon { display:none; }
+  .hero-playback[data-playing="true"] .pause-icon { display:block; }
+  .hero-playback[data-playing="true"] .play-icon { display:none; }
+  .hero-bottom { padding-bottom:23px; }
+  .bottom-navigation { display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:18px;min-height:46px;color:#9cbcd3;font-size:10px;font-weight:700;letter-spacing:1.5px; }
+  .nav-dot { width:5px;height:5px;flex-basis:5px; }
+  .scroll-down { display:flex;flex-direction:column;align-items:center;gap:5px;color:#9bb7cb;text-decoration:none;font-size:11px; }
+  .scroll-arrow { color:#fff;font-size:20px;animation:scroll-bounce 2s ease-in-out infinite; }
+  @keyframes scroll-bounce { 0%,100% { transform:translateY(0); } 50% { transform:translateY(4px); } }
+  @media(max-width:1200px) { .feature { padding:0 12px;gap:9px; }.feature-icon { width:36px;height:36px;flex-basis:36px; }.feature h3 { font-size:11px; }.feature p { font-size:11px; } }
+  @media(max-width:1000px) { .hero-stage { grid-template-columns:minmax(0,1fr);gap:28px; }.hero-copy { max-width:760px; }.hero-sector { margin:0; }.hero-overlay { background:linear-gradient(90deg,rgba(2,14,25,.96),rgba(2,17,30,.76) 52%,rgba(2,13,23,.27)),linear-gradient(0deg,#020b14,transparent 45%); } }
+  @media(max-width:680px) { .cinematic-hero { min-height:0; }.hero-shell { width:calc(100% - 36px); }.hero-stage { padding-top:48px;padding-bottom:28px;gap:24px; }.hero-media,.hero-media video { background-position:68% center;object-position:68% center; }.hero-overlay { background:linear-gradient(90deg,rgba(2,14,25,.92),rgba(2,17,30,.72)),linear-gradient(0deg,#020b14,transparent 60%); }.hero-label { font-size:10px;letter-spacing:.9px;padding:9px 12px; }.hero-title-line { display:block; } h1 { font-size:clamp(36px,8.7vw,52px);line-height:1.07; }.hero-description { font-size:16px; }.hero-buttons { margin-bottom:28px; }.features { flex-direction:column;align-items:flex-start;gap:12px; }.feature { padding:0;border:0;min-height:42px; }.feature h3 { font-size:12px; }.feature p { font-size:12px; }.hero-sector { width:min(100%,285px);justify-self:start; }.bottom-navigation { gap:10px;font-size:9px;letter-spacing:.6px;min-height:0;padding-bottom:15px; }.hero-bottom { padding-bottom:20px; } }
+  @media(prefers-reduced-motion:reduce) { .hero-letter,.scroll-arrow { animation:none; }.hero-media video,.hero-cta,.hero-cta::after,.hero-cta-icon,.hero-arrow,.feature-icon { transition:none; }.hero-cta:hover { transform:none; } }
+</style>
+
+<script>
+  function setupCinematicHero() {
+    const hero = document.querySelector<HTMLElement>(".cinematic-hero");
+    const video = hero?.querySelector<HTMLVideoElement>("#hero-connected-video");
+    const button = hero?.querySelector<HTMLButtonElement>("[data-hero-playback]");
+    const label = hero?.querySelector<HTMLElement>("[data-playback-label]");
+    const name = hero?.querySelector<HTMLElement>("[data-sector-name]");
+    const count = hero?.querySelector<HTMLElement>("[data-sector-count]");
+    const tracks = hero ? Array.from(hero.querySelectorAll<HTMLElement>("[data-sector-track]")) : [];
+    if (!hero || !video || !button || !label || !name || !count || hero.dataset.initialized) return;
+    hero.dataset.initialized = "true";
+    const rate = Number(hero.dataset.heroRate) || .65;
+    const sectors: {name:string;start:number}[] = JSON.parse(hero.dataset.heroSectors || "[]");
+    const duration = Number(hero.dataset.heroDuration);
+    const sources: {src:string;type:string}[] = JSON.parse(video.dataset.sources || "[]");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobile = window.matchMedia("(max-width: 680px)");
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    let wantsPlay = !reduced.matches && !mobile.matches && !connection?.saveData;
+    let visible = true;
+    let loaded = false;
+    let pending = false;
+
+    function syncRate() { if (video) { video.defaultPlaybackRate = rate; video.playbackRate = rate; } }
+    function updatePlayback() {
+      if (!video || !button || !label) return;
+      const playing = !video.paused && !video.ended;
+      button.dataset.playing = String(playing);
+      label.textContent = playing ? "Pausar video" : "Reproducir video";
+    }
+    function updateSector() {
+      if (!video || !name || !count || !sectors.length) return;
+      const time = video.currentTime;
+      let active = 0;
+      for (let i=1; i<sectors.length; i++) if (time >= sectors[i].start) active = i;
+      name.textContent = sectors[active].name;
+      count.textContent = String(active + 1).padStart(2,"0") + " / " + String(sectors.length).padStart(2,"0");
+      tracks.forEach((track, i) => {
+        const end = sectors[i+1]?.start ?? duration;
+        const progress = Math.max(0,Math.min(1,(time - sectors[i].start)/(end - sectors[i].start)));
+        track.classList.toggle("is-active", i === active);
+        track.style.setProperty("--progress", String(progress * 100) + "%");
+      });
+    }
+    function start() {
+      if (!video || !hero || !wantsPlay || !visible || document.hidden || pending) return;
+      if (!loaded) {
+        video.muted = true;
+        video.defaultMuted = true;
+        for (const asset of sources) {
+          const source = document.createElement("source");
+          source.src = asset.src; source.type = asset.type;
+          video.appendChild(source);
+        }
+        loaded = true;
+        video.load();
+      } else if (video.error) {
+        video.load();
+      }
+      syncRate();
+      pending = true;
+      video.play().then(() => {
+        if (!wantsPlay || !visible || document.hidden) video.pause();
+      }).catch(() => {
+        wantsPlay = false;
+        updatePlayback();
+      }).finally(() => { pending = false; });
+    }
+    function reconcile() {
+      if (!video) return;
+      if (wantsPlay && visible && !document.hidden) start(); else video.pause();
+    }
+    video.addEventListener("loadedmetadata", () => { syncRate(); updateSector(); });
+    video.addEventListener("loadeddata", () => { hero.dataset.videoReady = "true"; });
+    video.addEventListener("timeupdate", updateSector);
+    video.addEventListener("play", updatePlayback);
+    video.addEventListener("pause", updatePlayback);
+    video.addEventListener("error", () => { delete hero.dataset.videoReady; wantsPlay = false; updatePlayback(); });
+    button.hidden = false;
+    button.addEventListener("click", () => { wantsPlay = video.paused; reconcile(); });
+    reduced.addEventListener("change", () => { if (reduced.matches) { wantsPlay = false; reconcile(); } });
+    document.addEventListener("visibilitychange", reconcile);
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; reconcile(); }, {threshold:.05});
+      observer.observe(hero);
+    }
+    updateSector();
+    updatePlayback();
+    reconcile();
+  }
+  setupCinematicHero();
+  document.addEventListener("astro:page-load", setupCinematicHero);
+</script>
