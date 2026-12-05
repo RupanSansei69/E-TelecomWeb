@@ -802,7 +802,7 @@ const direccionesUrl = (direccion: string) =>
   ====================================== */
 
   .contacto-heading {
-    margin-bottom: 58px;
+    margin-bottom: 44px;
   }
 
   .contacto-eyebrow {
@@ -834,13 +834,10 @@ const direccionesUrl = (direccion: string) =>
   }
 
   .heading-content {
-    display: grid;
-    grid-template-columns:
-      minmax(0,1.05fr)
-      minmax(0,.95fr);
-
-    align-items: end;
-    gap: 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
   }
 
   .contacto-heading h2 {
@@ -858,8 +855,8 @@ const direccionesUrl = (direccion: string) =>
   }
 
   .contacto-heading p {
-    max-width: 510px;
-    margin: 0 0 5px;
+    max-width: 700px;
+    margin: 0;
 
     color: #a8c0d3;
     font-size: 15px;
@@ -1790,23 +1787,11 @@ const direccionesUrl = (direccion: string) =>
       padding: 26px;
     }
 
-    .heading-content {
-      gap: 30px;
-    }
   }
 
   @media (max-width: 900px) {
     .contacto-section {
       padding: 90px 22px;
-    }
-
-    .heading-content {
-      grid-template-columns: 1fr;
-      gap: 22px;
-    }
-
-    .contacto-heading p {
-      max-width: 700px;
     }
 
     .contacto-layout {
