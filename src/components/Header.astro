@@ -315,27 +315,29 @@ const esCatalogo = activePage === "productos";
     gap: 9px;
   }
 
-  /* Tactical Industrial: panel biselado, acento lateral y división del icono.
-     Los pseudo-elementos recortan solo el fondo, nunca el contador ni el foco. */
+  /* Tactical Industrial v2: contorno técnico limpio, sin ornamentación.
+     El recorte se aplica al fondo para mantener visibles los contadores. */
   .header-action {
     --action-accent: #159eff;
-    --action-highlight: #72ccff;
-    --action-frame: #40596c;
-    --action-hover-frame: #429fd2;
-    --action-glow: rgba(21, 158, 255, 0.19);
-    --action-bevel: 7px;
+    --action-highlight: #8bd5ff;
+    --action-frame: #28668c;
+    --action-hover-frame: #48b9ff;
+    --action-bg: #071d30;
+    --action-bg-hover: #0b2c45;
+    --action-glow: rgba(21, 158, 255, 0.13);
+    --action-bevel: 9px;
     position: relative;
     isolation: isolate;
     display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    height: 58px;
-    padding: 10px 11px 10px 17px;
+    justify-content: center;
+    gap: 9px;
+    height: 48px;
+    padding: 0 12px;
     background: transparent;
     border: 0;
     border-radius: 0;
-    color: #fff;
+    color: #f3f8fd;
     text-decoration: none;
     font-family: Inter, Arial, Helvetica, sans-serif;
     font-size: 13px;
@@ -344,7 +346,7 @@ const esCatalogo = activePage === "productos";
     white-space: nowrap;
     cursor: pointer;
     box-sizing: border-box;
-    transition: transform 0.2s ease, filter 0.2s ease;
+    transition: filter 0.2s ease;
   }
 
   .header-action::before,
@@ -353,10 +355,9 @@ const esCatalogo = activePage === "productos";
     position: absolute;
     pointer-events: none;
     clip-path: polygon(
-      var(--action-bevel) 0, calc(100% - var(--action-bevel)) 0,
-      100% var(--action-bevel), 100% calc(100% - var(--action-bevel)),
-      calc(100% - var(--action-bevel)) 100%, var(--action-bevel) 100%,
-      0 calc(100% - var(--action-bevel)), 0 var(--action-bevel)
+      0 0, calc(100% - var(--action-bevel)) 0,
+      100% var(--action-bevel), 100% 100%,
+      var(--action-bevel) 100%, 0 calc(100% - var(--action-bevel))
     );
   }
 
@@ -370,60 +371,52 @@ const esCatalogo = activePage === "productos";
   .header-action::after {
     inset: 1px;
     z-index: -1;
-    --action-bevel: 6px;
-    background:
-      linear-gradient(var(--action-accent), var(--action-accent)) left 5px center / 3px 58% no-repeat,
-      linear-gradient(90deg, transparent, #7594a9, transparent) center top 4px / calc(100% - 24px) 1px no-repeat,
-      repeating-linear-gradient(130deg, transparent 0 3px, var(--action-accent) 3px 4px, transparent 4px 6px) left 16px bottom 6px / 18px 4px no-repeat,
-      linear-gradient(180deg, #253a4b 0%, #132c40 48%, #091b29 100%);
-    box-shadow: inset 0 0 0 3px rgba(2, 12, 21, 0.3);
+    --action-bevel: 8px;
+    background: var(--action-bg);
+    transition: background 0.2s ease;
   }
 
   .btn-solicitar {
-    width: 310px;
-    font-size: 15px;
-    justify-content: center;
-    gap: 15px;
+    width: 226px;
+    font-size: 14px;
   }
 
   .btn-cotizacion {
-    width: 175px;
+    width: 158px;
     flex: none;
   }
 
   .btn-carrito {
-    width: 126px;
+    width: 143px;
     flex: none;
-    --action-accent: #ff6900;
-    --action-highlight: #ffa05c;
-    --action-hover-frame: #c07b48;
-    --action-glow: rgba(255, 105, 0, 0.19);
-    padding-left: 15px;
-    padding-right: 8px;
-    gap: 5px;
+    --action-accent: #ff822f;
+    --action-highlight: #ffb47d;
+    --action-frame: #a15a31;
+    --action-hover-frame: #ff9148;
+    --action-bg: #171b23;
+    --action-bg-hover: #29221e;
+    --action-glow: rgba(255, 105, 0, 0.13);
   }
 
   .action-label {
-    position: relative;
     white-space: nowrap;
   }
 
   .action-icon {
-    width: 34px;
-    height: 36px;
+    order: -1;
+    width: 22px;
+    height: 24px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-left: 1px solid #3b5366;
     color: var(--action-accent);
-    transition: color 0.2s ease, filter 0.2s ease;
+    transition: color 0.2s ease;
   }
 
   .header-action:hover,
   .header-action:focus-visible {
-    filter: drop-shadow(0 0 7px var(--action-glow));
-    transform: translateY(-1px);
+    filter: drop-shadow(0 0 6px var(--action-glow));
   }
 
   .header-action:hover::before,
@@ -431,19 +424,19 @@ const esCatalogo = activePage === "productos";
     background: var(--action-hover-frame);
   }
 
+  .header-action:hover::after,
+  .header-action:focus-visible::after {
+    background: var(--action-bg-hover);
+  }
+
   .header-action:hover .action-icon,
   .header-action:focus-visible .action-icon {
     color: var(--action-highlight);
-    filter: drop-shadow(0 0 4px var(--action-glow));
   }
 
   .header-action:focus-visible {
     outline: 2px solid var(--action-highlight);
     outline-offset: 3px;
-  }
-
-  .header-action:active {
-    transform: translateY(0);
   }
 
   .action-count {
@@ -497,27 +490,27 @@ const esCatalogo = activePage === "productos";
     }
 
     .header-action {
-      padding: 9px 8px 9px 14px;
-      gap: 5px;
+      padding: 0 10px;
+      gap: 7px;
       font-size: 12px;
     }
 
     .btn-solicitar {
-      width: 290px;
+      width: 218px;
       font-size: 14px;
     }
 
     .btn-cotizacion {
-      width: 164px;
+      width: 150px;
     }
 
     .btn-carrito {
-      width: 117px;
+      width: 131px;
     }
 
     .action-icon {
-      width: 30px;
-      height: 30px;
+      width: 21px;
+      height: 24px;
     }
   }
 
@@ -541,15 +534,15 @@ const esCatalogo = activePage === "productos";
     }
 
     .btn-solicitar {
-      width: 310px;
+      width: 226px;
     }
 
     .btn-cotizacion {
-      width: 175px;
+      width: 158px;
     }
 
     .btn-carrito {
-      width: 126px;
+      width: 143px;
     }
   }
 
@@ -591,28 +584,19 @@ const esCatalogo = activePage === "productos";
     }
 
     .action-icon {
-      width: 29px;
-      height: 29px;
-      border-left: 0;
+      width: 24px;
+      height: 24px;
     }
 
-    .header-action::after {
-      background:
-        linear-gradient(var(--action-accent), var(--action-accent)) left 3px center / 2px 46% no-repeat,
-        linear-gradient(180deg, #253a4b, #091b29);
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .header-action,
     .header-action::before,
+    .header-action::after,
     .action-icon {
       transition: none;
     }
 
-    .header-action:hover,
-    .header-action:focus-visible {
-      transform: none;
-    }
   }
 </style>
