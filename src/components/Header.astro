@@ -318,8 +318,8 @@ const esCatalogo = activePage === "productos";
     gap: 9px;
   }
 
-  /* Tactical Industrial v3: iluminación corporativa, borde energético y
-     barrido de luz al interactuar. Solo se recorta el fondo, no el contador. */
+  /* Tactical Industrial v3 refinado: brillo discreto en reposo, énfasis al
+     interactuar. Solo se recorta el fondo, no el contador. */
   .header-action {
     --action-accent: #159eff;
     --action-highlight: #9cdeff;
@@ -347,7 +347,7 @@ const esCatalogo = activePage === "productos";
     white-space: nowrap;
     cursor: pointer;
     box-sizing: border-box;
-    filter: drop-shadow(0 0 5px rgba(var(--action-rgb), 0.22));
+    filter: drop-shadow(0 0 2px rgba(var(--action-rgb), 0.10));
     transition: filter 0.24s ease, transform 0.24s ease;
   }
 
@@ -367,9 +367,8 @@ const esCatalogo = activePage === "productos";
     inset: 0;
     z-index: -2;
     background: linear-gradient(135deg,
-      var(--action-highlight) 0%, var(--action-accent) 18%,
-      var(--action-frame) 48%, var(--action-frame) 64%,
-      var(--action-accent) 88%, var(--action-highlight) 100%);
+      rgba(var(--action-rgb), 0.72) 0%, var(--action-frame) 28%,
+      var(--action-frame) 72%, rgba(var(--action-rgb), 0.72) 100%);
   }
 
   .header-action::after {
@@ -377,14 +376,14 @@ const esCatalogo = activePage === "productos";
     z-index: -1;
     --action-bevel: 10px;
     background-image:
-      linear-gradient(112deg, transparent 40%, rgba(var(--action-rgb), 0.19) 48%, rgba(255,255,255,0.17) 50%, transparent 60%),
-      radial-gradient(ellipse at 9% 50%, rgba(var(--action-rgb), 0.22), transparent 72%),
-      linear-gradient(90deg, transparent, var(--action-accent), transparent),
-      linear-gradient(155deg, #0b243a, #05121f 70%);
-    background-size: 250% 100%, 100% 100%, 68% 2px, 100% 100%;
+      linear-gradient(112deg, transparent 40%, rgba(var(--action-rgb), 0.15) 48%, rgba(255,255,255,0.12) 50%, transparent 56%),
+      radial-gradient(ellipse at 9% 50%, rgba(var(--action-rgb), 0.10), transparent 72%),
+      linear-gradient(90deg, transparent, rgba(var(--action-rgb), 0.48), transparent),
+      linear-gradient(155deg, #091e30, #05121f 70%);
+    background-size: 250% 100%, 100% 100%, 58% 1px, 100% 100%;
     background-position: 100% 0, 0 0, center bottom, 0 0;
     background-repeat: no-repeat;
-    box-shadow: inset 0 0 15px rgba(var(--action-rgb), 0.08);
+    box-shadow: inset 0 0 12px rgba(var(--action-rgb), 0.035);
     transition: background-position 0.65s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.24s ease;
   }
 
@@ -420,32 +419,39 @@ const esCatalogo = activePage === "productos";
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(var(--action-rgb), 0.45);
+    border: 1px solid rgba(var(--action-rgb), 0.30);
     border-radius: 7px;
-    background: rgba(var(--action-rgb), 0.09);
-    color: var(--action-highlight);
+    background: rgba(var(--action-rgb), 0.055);
+    color: var(--action-accent);
     box-sizing: border-box;
-    box-shadow: inset 0 0 8px rgba(var(--action-rgb), 0.12);
+    box-shadow: inset 0 0 6px rgba(var(--action-rgb), 0.05);
     transition: color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
   }
 
   .header-action:hover,
   .header-action:focus-visible {
-    filter: drop-shadow(0 0 9px rgba(var(--action-rgb), 0.48));
+    filter: drop-shadow(0 0 6px rgba(var(--action-rgb), 0.32));
     transform: translateY(-2px);
+  }
+
+  .header-action:hover::before,
+  .header-action:focus-visible::before {
+    background: linear-gradient(135deg,
+      var(--action-highlight), var(--action-accent) 25%,
+      var(--action-frame) 55%, var(--action-accent));
   }
 
   .header-action:hover::after,
   .header-action:focus-visible::after {
     background-position: 0 0, 0 0, center bottom, 0 0;
-    box-shadow: inset 0 0 18px rgba(var(--action-rgb), 0.25);
+    box-shadow: inset 0 0 15px rgba(var(--action-rgb), 0.17);
   }
 
   .header-action:hover .action-icon,
   .header-action:focus-visible .action-icon {
-    background: rgba(var(--action-rgb), 0.24);
+    background: rgba(var(--action-rgb), 0.17);
     color: #fff;
-    box-shadow: 0 0 10px rgba(var(--action-rgb), 0.34);
+    box-shadow: 0 0 7px rgba(var(--action-rgb), 0.23);
   }
 
   .header-action:focus-visible {
