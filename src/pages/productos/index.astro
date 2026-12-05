@@ -3912,11 +3912,216 @@ const categorias = [
 .product-bottom {
   margin-top: 0;
 }
-.product-actions { display: flex; flex: 1; flex-direction: column; gap: 8px; min-width: 0; }
-.product-actions .add-quote, .product-actions .add-cart { width: 100%; flex: none; min-height: 38px; border-radius: 7px; font-size: 12px; font-weight: 700; }
-.add-cart { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 6px 8px; background: #ff6900; border: 1px solid #ff6900; color: white; transition: background .2s ease, transform .2s ease; }
-.add-cart:hover { background: #e65e00; transform: translateY(-1px); }
-.add-cart svg { flex-shrink: 0; }
+/* Tactical Commerce A — controles comerciales exclusivos de las tarjetas.
+   Mismo lenguaje angular del Header; naranja para compra, azul para cotizar. */
+.product-actions {
+  display: flex;
+  flex: 1 1 108px;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.product-bottom .product-actions :is(.add-cart, .add-quote) {
+  --commerce-accent: #159eff;
+  --commerce-highlight: #9cdeff;
+  --commerce-frame: #235578;
+  --commerce-rgb: 21, 158, 255;
+  --commerce-cut: 9px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  flex: none;
+  height: auto;
+  min-height: 44px;
+  padding: 8px 7px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #dceeff;
+  font-family: 'Oxanium', Inter, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  filter: drop-shadow(0 0 2px rgba(var(--commerce-rgb), .10));
+  transition: filter .24s ease, transform .24s ease, color .24s ease;
+}
+
+.product-bottom .product-actions .add-cart {
+  --commerce-accent: #ff791c;
+  --commerce-highlight: #ffc28c;
+  --commerce-frame: #864421;
+  --commerce-rgb: 255, 105, 0;
+  color: #f5f8fb;
+  min-height: 48px;
+}
+
+.product-bottom .product-actions :is(.add-cart, .add-quote)::before,
+.product-bottom .product-actions :is(.add-cart, .add-quote)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  clip-path: polygon(
+    0 0, calc(100% - var(--commerce-cut)) 0,
+    100% var(--commerce-cut), 100% 100%,
+    var(--commerce-cut) 100%, 0 calc(100% - var(--commerce-cut))
+  );
+}
+
+.product-bottom .product-actions :is(.add-cart, .add-quote)::before {
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(135deg,
+    rgba(var(--commerce-rgb), .78), var(--commerce-frame) 32%,
+    var(--commerce-frame) 68%, rgba(var(--commerce-rgb), .78));
+}
+
+.product-bottom .product-actions :is(.add-cart, .add-quote)::after {
+  --commerce-cut: 8px;
+  inset: 1px;
+  z-index: -1;
+  background-image:
+    linear-gradient(112deg, transparent 40%, rgba(var(--commerce-rgb), .12) 48%, rgba(255,255,255,.10) 50%, transparent 56%),
+    radial-gradient(ellipse at 8% 50%, rgba(var(--commerce-rgb), .10), transparent 72%),
+    linear-gradient(90deg, transparent, rgba(var(--commerce-rgb), .42), transparent),
+    linear-gradient(155deg, #0c2235, #061727 72%);
+  background-size: 250% 100%, 100% 100%, 60% 1px, 100% 100%;
+  background-position: 100% 0, 0 0, center bottom, 0 0;
+  background-repeat: no-repeat;
+  transition: background-position .6s cubic-bezier(.2,.7,.2,1), box-shadow .24s ease;
+}
+
+.product-bottom .product-actions .add-cart svg {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255,105,0,.30);
+  border-radius: 5px;
+  background: rgba(255,105,0,.065);
+  color: #ff8a3d;
+  transition: color .24s ease, background .24s ease;
+}
+
+.product-bottom .product-actions .add-cart span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.product-bottom .product-actions :is(.add-cart, .add-quote):is(:hover, :focus-visible) {
+  color: #fff;
+  filter: drop-shadow(0 0 5px rgba(var(--commerce-rgb), .28));
+  transform: translateY(-1px);
+}
+
+.product-bottom .product-actions :is(.add-cart, .add-quote):is(:hover, :focus-visible)::before {
+  background: linear-gradient(135deg, var(--commerce-highlight), var(--commerce-accent) 25%, var(--commerce-frame) 65%, var(--commerce-accent));
+}
+
+.product-bottom .product-actions :is(.add-cart, .add-quote):is(:hover, :focus-visible)::after {
+  background-position: 0 0, 0 0, center bottom, 0 0;
+  box-shadow: inset 0 0 13px rgba(var(--commerce-rgb), .13);
+}
+
+.product-bottom .product-actions .add-cart:is(:hover, :focus-visible) svg {
+  color: #fff;
+  background: rgba(255,105,0,.17);
+}
+
+.product-bottom .product-actions :is(.add-cart, .add-quote):active {
+  transform: translateY(0);
+}
+
+.product-bottom .product-actions :is(.add-cart, .add-quote):focus-visible {
+  outline: 2px solid var(--commerce-highlight);
+  outline-offset: 3px;
+}
+
+/* Selector: mismo acabado técnico, sin cambiar los límites ni los eventos. */
+.product-bottom .quantity-control {
+  display: flex;
+  flex: 0 0 auto;
+  height: 44px;
+  min-width: 86px;
+  padding: 2px;
+  border: 1px solid rgba(85,154,197,.40);
+  border-radius: 5px;
+  background: linear-gradient(155deg, #0b2234, #061727);
+  box-shadow: inset 0 0 8px rgba(21,158,255,.035);
+  transition: border-color .24s ease, box-shadow .24s ease;
+}
+
+.product-bottom .quantity-control button {
+  width: 25px;
+  flex: 0 0 25px;
+  border-radius: 3px;
+  color: #89bedf;
+  font-size: 15px;
+  cursor: pointer;
+  transition: color .2s ease, background .2s ease;
+}
+
+.product-bottom .quantity-control input {
+  width: 34px;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border-inline: 1px solid rgba(85,154,197,.18);
+  border-radius: 0;
+  font-family: 'Oxanium', Inter, Arial, sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.product-bottom .quantity-control:focus-within {
+  border-color: #159eff;
+  box-shadow: 0 0 9px rgba(21,158,255,.14);
+}
+
+.product-bottom .quantity-control button:is(:hover, :focus-visible) {
+  color: #fff;
+  background: rgba(21,158,255,.15);
+}
+
+.product-bottom .quantity-control :is(button, input):focus-visible {
+  outline: 2px solid #9cdeff;
+  outline-offset: -2px;
+}
+
+/* No comprimir el texto o los controles cuando una tarjeta sea estrecha. */
+.product-card .product-bottom {
+  flex-wrap: wrap;
+}
+
+.product-bottom .product-actions {
+  min-width: 104px;
+}
+
+@media (min-width: 431px) and (max-width: 760px) {
+  .product-bottom .quantity-control { width: 100%; }
+  .product-bottom .product-actions { flex-basis: auto; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-bottom .product-actions :is(.add-cart, .add-quote),
+  .product-bottom .product-actions :is(.add-cart, .add-quote)::after,
+  .product-bottom .product-actions .add-cart svg,
+  .product-bottom .quantity-control,
+  .product-bottom .quantity-control button {
+    transition: none;
+  }
+  .product-bottom .product-actions :is(.add-cart, .add-quote):is(:hover, :focus-visible) {
+    transform: none;
+  }
+}
 .cart-drawer { border-left-color: rgba(255,105,0,.4); }
 @media (max-width: 430px) { .product-bottom { flex-direction: row; align-items: center; } }
 
