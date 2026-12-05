@@ -1,3 +1,7 @@
+---
+import TacticalInfoPanel from "./TacticalInfoPanel.astro";
+---
+
 <section class="productos-destacados" id="productos-destacados">
 
     <div class="productos-container">
@@ -20,11 +24,11 @@
                     <span>comunicaciones críticas.</span>
                 </h2>
 
-                <p>
+                <TacticalInfoPanel label="SOLUCIONES PROFESIONALES">
                     Equipamiento de radiocomunicación profesional para
                     operaciones que requieren conectividad, coordinación
                     y continuidad en terreno.
-                </p>
+                </TacticalInfoPanel>
 
             </div>
 
@@ -351,10 +355,10 @@
 
 
     .productos-heading {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: clamp(28px, 4vw, 64px);
+        align-items: center;
     }
 
 
@@ -381,20 +385,8 @@
     }
 
 
-    .productos-heading p {
-        max-width: 700px;
 
-        margin: 0;
-
-        color: #829fb4;
-
-        font-size: 15px;
-
-        line-height: 1.7;
-    }
-
-
-    /* ==========================================
+/* ==========================================
        GRID
     ========================================== */
 
@@ -1415,5 +1407,13 @@
     opacity: 0.04;
   }
 }
+
+
+    @media (max-width: 950px) {
+        .productos-heading {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 22px;
+        }
+    }
 
 </style>

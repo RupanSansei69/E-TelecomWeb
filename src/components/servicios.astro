@@ -1,3 +1,7 @@
+---
+import TacticalInfoPanel from "./TacticalInfoPanel.astro";
+---
+
 <section class="servicios" id="servicios">
     <div class="servicios-container">
 
@@ -10,16 +14,18 @@
                 SERVICIOS ESPECIALIZADOS
             </span>
 
-            <h2>
+            <div class="servicios-heading">
+                <h2>
                 Acompañamos tu sistema{" "}
                 <span>en cada etapa.</span>
             </h2>
 
-            <p>
+            <TacticalInfoPanel label="ACOMPAÑAMIENTO TÉCNICO">
                 Desde la asesoría inicial hasta la instalación,
                 configuración y soporte técnico de tus equipos
                 de radiocomunicación.
-            </p>
+            </TacticalInfoPanel>
+            </div>
         </div>
 
 
@@ -226,6 +232,13 @@
 
 
 <style>
+    .servicios-heading {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: clamp(28px, 4vw, 64px);
+        align-items: center;
+    }
+
 
     /* ==========================================
        SECCIÓN
@@ -264,7 +277,6 @@
     ========================================== */
 
     .servicios-header {
-        max-width: 720px;
         margin-bottom: 105px;
     }
 
@@ -302,7 +314,7 @@
 
 
     .servicios-header h2 {
-        margin: 0 0 22px;
+        margin: 0;
 
         color: #ffffff;
 
@@ -318,18 +330,8 @@
     }
 
 
-    .servicios-header p {
-        max-width: 650px;
-        margin: 0;
 
-        color: #7896ad;
-
-        font-size: 16px;
-        line-height: 1.75;
-    }
-
-
-    /* ==========================================
+/* ==========================================
        TIMELINE
     ========================================== */
 
@@ -1131,6 +1133,14 @@
                 1px solid rgba(21, 158, 255, 0.20);
         }
 
+    }
+
+
+    @media (max-width: 950px) {
+        .servicios-heading {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 22px;
+        }
     }
 
 </style>

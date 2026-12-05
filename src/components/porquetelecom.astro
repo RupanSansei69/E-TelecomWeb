@@ -1,3 +1,7 @@
+---
+import TacticalInfoPanel from "./TacticalInfoPanel.astro";
+---
+
 <section class="porque-telecom" id="nosotros">
 
     <!-- FONDO DECORATIVO -->
@@ -17,16 +21,18 @@
                 POR QUÉ E-TELECOM
             </div>
 
-            <h2>
+            <div class="porque-heading">
+                <h2>
                 Tecnología y experiencia para
                 <span>mantener sus operaciones conectadas.</span>
             </h2>
 
-            <p>
+            <TacticalInfoPanel label="TRAYECTORIA Y RESPALDO">
                 Entregamos soluciones profesionales de radiocomunicación
                 orientadas a operaciones que requieren conectividad confiable,
                 continuidad operacional y soporte especializado.
-            </p>
+            </TacticalInfoPanel>
+            </div>
 
         </div>
 
@@ -396,6 +402,13 @@
 
 
 <style>
+    .porque-heading {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: clamp(28px, 4vw, 64px);
+        align-items: center;
+    }
+
 
     /* ==========================================
        SECCIÓN GENERAL
@@ -502,8 +515,6 @@
     ========================================== */
 
     .porque-header {
-        max-width: 820px;
-
         margin-bottom:
             70px;
     }
@@ -575,25 +586,8 @@
     }
 
 
-    .porque-header p {
-        max-width: 680px;
 
-        margin:
-            25px 0 0;
-
-        color:
-            #8ea9bd;
-
-        font-size:
-            17px;
-
-        line-height:
-            1.7;
-    }
-
-
-
-    /* ==========================================
+/* ==========================================
        CONTENIDO PRINCIPAL
     ========================================== */
 
@@ -1410,13 +1404,8 @@
         }
 
 
-        .porque-header p {
-            font-size:
-                15px;
-        }
 
-
-        .porque-visual {
+.porque-visual {
             min-height:
                 440px;
         }
@@ -1517,6 +1506,14 @@
                 none;
         }
 
+    }
+
+
+    @media (max-width: 950px) {
+        .porque-heading {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 22px;
+        }
     }
 
 </style>

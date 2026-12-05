@@ -1,4 +1,5 @@
 ---
+import TacticalInfoPanel from "./TacticalInfoPanel.astro";
 const correo = "contacto@e-telecom.cl";
 
 const whatsapp = "56992861434";
@@ -68,12 +69,12 @@ const direccionesUrl = (direccion: string) =>
           <span>próxima solución.</span>
         </h2>
 
-        <p>
+        <TacticalInfoPanel label="ATENCIÓN PERSONALIZADA" contact={true}>
           Cada operación tiene necesidades diferentes.
           Nuestro equipo está preparado para ayudarte
           a encontrar soluciones de radiocomunicación
           adaptadas a tu empresa.
-        </p>
+        </TacticalInfoPanel>
 
       </div>
 
@@ -834,11 +835,11 @@ const direccionesUrl = (direccion: string) =>
   }
 
   .heading-content {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: clamp(28px, 4vw, 64px);
+        align-items: center;
+    }
 
   .contacto-heading h2 {
     margin: 0;
@@ -854,16 +855,8 @@ const direccionesUrl = (direccion: string) =>
     color: var(--azul);
   }
 
-  .contacto-heading p {
-    max-width: 700px;
-    margin: 0;
 
-    color: #a8c0d3;
-    font-size: 15px;
-    line-height: 1.9;
-  }
-
-  /* ======================================
+/* ======================================
      COLUMNAS PRINCIPALES
   ====================================== */
 
@@ -1823,12 +1816,8 @@ const direccionesUrl = (direccion: string) =>
       letter-spacing: -1.5px;
     }
 
-    .contacto-heading p {
-      font-size: 14px;
-      line-height: 1.8;
-    }
 
-    .contacto-left,
+.contacto-left,
     .form-card {
       padding: 24px 19px;
       border-radius: 15px;
@@ -1935,6 +1924,14 @@ const direccionesUrl = (direccion: string) =>
       transition-duration: .01ms !important;
     }
   }
+
+    @media (max-width: 950px) {
+        .heading-content {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 22px;
+        }
+    }
+
 </style>
 
 <script>

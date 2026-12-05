@@ -1,3 +1,7 @@
+---
+import TacticalInfoPanel from "./TacticalInfoPanel.astro";
+---
+
 <section class="soluciones" id="soluciones">
 
     <div class="soluciones-container">
@@ -11,16 +15,18 @@
                 NUESTRAS SOLUCIONES
             </div>
 
-            <h2>
+            <div class="soluciones-heading">
+                <h2>
                 Tecnología profesional para
                 <span>comunicaciones críticas.</span>
             </h2>
 
-            <p>
+            <TacticalInfoPanel label="SOLUCIONES DE RADIOCOMUNICACIÓN">
                 Soluciones de radiocomunicación diseñadas para
                 operaciones que requieren conectividad confiable,
                 robusta y eficiente.
-            </p>
+            </TacticalInfoPanel>
+            </div>
 
         </div>
 
@@ -288,6 +294,13 @@
 
 
 <style>
+    .soluciones-heading {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: clamp(28px, 4vw, 64px);
+        align-items: center;
+    }
+
 
     /* ==========================================
        SECCIÓN SOLUCIONES
@@ -323,8 +336,6 @@
     ========================================== */
 
     .soluciones-header {
-        max-width: 760px;
-
         margin-bottom: 65px;
     }
 
@@ -381,20 +392,8 @@
     }
 
 
-    .soluciones-header p {
-        max-width: 650px;
 
-        margin: 25px 0 0;
-
-        color: #8ea9bd;
-
-        font-size: 17px;
-
-        line-height: 1.7;
-    }
-
-
-    /* ==========================================
+/* ==========================================
        GRID
     ========================================== */
 
@@ -724,6 +723,14 @@
                 320px;
         }
 
+    }
+
+
+    @media (max-width: 950px) {
+        .soluciones-heading {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 22px;
+        }
     }
 
 </style>

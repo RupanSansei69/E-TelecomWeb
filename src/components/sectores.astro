@@ -1,3 +1,7 @@
+---
+import TacticalInfoPanel from "./TacticalInfoPanel.astro";
+---
+
 <section class="sectores" id="sectores">
 
     <div class="sectores-container">
@@ -20,11 +24,11 @@
                     <span>operaciones exigentes.</span>
                 </h2>
 
-                <p>
+                <TacticalInfoPanel label="CONECTIVIDAD EN TERRENO">
                     Soluciones de radiocomunicación diseñadas para mantener
                     conectados equipos de trabajo en entornos industriales,
                     operacionales y de alta exigencia.
-                </p>
+                </TacticalInfoPanel>
 
             </div>
 
@@ -293,14 +297,9 @@
 
     .sectores-heading {
         display: grid;
-
-        grid-template-columns:
-            minmax(0, 1.15fr)
-            minmax(300px, 0.7fr);
-
-        gap: 80px;
-
-        align-items: end;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: clamp(28px, 4vw, 64px);
+        align-items: center;
     }
 
 
@@ -327,21 +326,8 @@
     }
 
 
-    .sectores-heading p {
-        max-width: 470px;
 
-        margin: 0;
-
-        color: #829fb4;
-
-        font-size: 15px;
-
-        line-height: 1.7;
-    }
-
-
-
-    /* ==========================================
+/* ==========================================
        GRID PRINCIPAL
     ========================================== */
 
@@ -880,6 +866,14 @@
             transition: none;
         }
 
+    }
+
+
+    @media (max-width: 950px) {
+        .sectores-heading {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 22px;
+        }
     }
 
 </style>
