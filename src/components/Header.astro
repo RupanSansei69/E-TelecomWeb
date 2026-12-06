@@ -185,13 +185,17 @@ const esCatalogo = activePage === "productos";
     margin: 0 auto;
   }
 
+  /* La franja comercial debe verse igual en todas las páginas, sin
+     depender de la tipografía o del reset CSS del contenido de cada ruta. */
   .topbar {
     height: 42px;
+    box-sizing: border-box;
     background: #020a12;
     border-bottom: 1px solid rgba(34, 155, 255, 0.22);
     display: flex;
     align-items: center;
-    font-size: 13px;
+    font: normal 400 13px/18px Arial, Helvetica, sans-serif;
+    letter-spacing: normal;
     color: #a8c2db;
   }
 
