@@ -1,4 +1,5 @@
 import productos from "../../../data/productos.json";
+import { createDemoCommercialCatalog } from "../../../lib/ecommerce/demo-commercial.mjs";
 import { validateCart, priceCart } from "../../../lib/kame/cart-pricing.mjs";
 import { createDemoOrderPreview } from "../../../lib/kame/order-preview.mjs";
 
@@ -30,11 +31,8 @@ export async function POST({ request }) {
     raw += decoder.decode();
     const input = JSON.parse(raw);
     const items = validateCart(input, productos);
-    // Valores arbitrarios: solamente para comprobar el flujo visual y cálculos.
-    const sample = new Map(productos.map((p, i) => [p.id, {
-      moneda: "CLP", precioNeto: 100000 + i * 10000, ivaBps: 1900,
-      stockDisponible: i % 5 === 0 ? 0 : 5 + i % 10, habilitado: true
-    }]));
+    // Mismos datos ficticios que las tarjetas del catálogo.
+    const sample = createDemoCommercialCatalog(productos);
     const pricing = await priceCart(items, id => sample.get(id), "demo");
     if (input.preview !== undefined) {
       if (!pricing.validado) return json(pricing, 409);

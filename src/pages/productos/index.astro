@@ -3,6 +3,14 @@ import Header from "../../components/Header.astro";
 
 import ProductoModal from "../../components/ProductoModal.astro";
 import productos from "../../data/productos.json";
+import { createDemoCommercialCatalog } from "../../lib/ecommerce/demo-commercial.mjs";
+
+// Los importes y existencias de prueba se muestran solo en desarrollo.
+const comercialDemo = import.meta.env.DEV;
+const comercial = comercialDemo ? createDemoCommercialCatalog(productos) : new Map();
+const formatoCLP = new Intl.NumberFormat("es-CL", {
+  style: "currency", currency: "CLP", maximumFractionDigits: 0,
+});
 
 const nombresCategorias: Record<string, string> = {
   portatiles: "Radios Portátiles",
@@ -333,9 +341,16 @@ const categorias = [
 
             </div>
 
+            {comercialDemo && <div class="commercial-demo-notice">Vista de prueba: precios y stock ficticios. Los códigos de modelo se incorporarán tras su verificación.</div>}
+
             <div class="products-grid" id="products-grid">
 
-              {productos.map((producto) => (
+              {productos.map((producto) => {
+                const datos = comercial.get(producto.id);
+                const disponible = Boolean(datos?.habilitado && datos.stockDisponible > 0);
+                const precioNeto = datos?.precioNeto;
+                const precioFinal = datos ? datos.precioNeto + Math.round(datos.precioNeto * datos.ivaBps / 10000) : null;
+                return (
 
                 <article
 
@@ -344,6 +359,8 @@ const categorias = [
                   data-id={producto.id}
 
                   data-name={producto.nombre}
+                  data-model-code={datos?.sku ?? ""}
+                  data-model-name={producto.modelo ?? ""}
 
                   data-category={producto.categoria}
 
@@ -397,6 +414,35 @@ const categorias = [
                     <h3>{producto.nombre}</h3>
 
                     <p>{producto.descripcion}</p>
+
+                    <div class="product-commercial">
+                      <div class="commercial-availability">
+                        <span class:list={["commercial-status", { "is-in-stock": disponible }]}>
+                          <span class="commercial-dot" aria-hidden="true"></span>
+                          {disponible ? "Disponible" : "Consultar disponibilidad"}
+                        </span>
+                        {comercialDemo && <span class="commercial-demo">DEMO</span>}
+                      </div>
+                      <div class="commercial-price">
+                        <span class="commercial-kicker">Precio unitario · IVA incluido</span>
+                        <strong>{precioFinal !== null ? formatoCLP.format(precioFinal) : "Consultar precio"}</strong>
+                        {precioNeto != null && <span class="commercial-net">{formatoCLP.format(precioNeto)} neto</span>}
+                      </div>
+                      <div class="commercial-meta">
+                        <div class="commercial-meta-row">
+                          <span>SKU / modelo</span>
+                          <span class="commercial-code">{datos?.sku ?? "XXX.XXX"}</span>
+                        </div>
+                        <div class="commercial-meta-row">
+                          <span>Stock</span>
+                          <span class:list={["commercial-stock", { "is-in-stock": disponible }]}>{disponible ? `${datos.stockDisponible} unidades` : "Por confirmar"}</span>
+                        </div>
+                        <div class="commercial-delivery">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="13" height="12" rx="1"/><path d="M15 9h4l3 4v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+                          <span>{disponible ? datos.plazoEntrega : "Plazo por confirmar"}</span>
+                        </div>
+                      </div>
+                    </div>
 
                     {(
 
@@ -470,9 +516,9 @@ const categorias = [
 
                       </div>
                       <div class="product-actions">
-                        <button class="add-cart" type="button" aria-label={`Agregar ${producto.nombre} al carrito`}>
+                        <button class="add-cart" type="button" disabled={!disponible} aria-label={disponible ? `Agregar ${producto.nombre} al carrito` : "Compra directa sin confirmar"}>
                           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
-                          <span>Agregar al carrito</span>
+                          <span>{disponible ? "Agregar al carrito" : "Compra sin confirmar"}</span>
                         </button>
                         <button class="add-quote" type="button">+ Cotizar</button>
                       </div>
@@ -483,7 +529,8 @@ const categorias = [
 
                 </article>
 
-              ))}
+                );
+              })}
 
             </div>
 
@@ -1237,6 +1284,8 @@ const categorias = [
             ${product.tecnologia}
 
             ${product.descripcion}
+            ${card.dataset.modelCode || ""}
+            ${card.dataset.modelName || ""}
 
           `.toLocaleLowerCase("es");
 
@@ -4306,4 +4355,49 @@ const categorias = [
 .checkout-demo .continue-btn { width: 100%; min-height: 44px; }
 @media(max-width: 540px) { .checkout-demo { padding: 16px; } .checkout-grid { grid-template-columns: 1fr; } }
 @media(max-height: 650px) { .cart-drawer .drawer-header { padding: 12px 18px; } .cart-drawer .cart-summary { padding: 8px 14px; } }
+
+/* Información comercial: tarjetas Tactical Matte, sin modificar fichas ni carrito. */
+.commercial-demo-notice {
+  margin: 0 0 15px; padding: 10px 13px; border: 1px solid rgba(255,105,0,.30);
+  border-radius: 6px; background: rgba(255,105,0,.05); color: #e0b99b;
+  font-size: 12px; line-height: 1.5;
+}
+.product-card .product-commercial {
+  margin-top: auto; margin-bottom: 12px; padding-top: 14px;
+  border-top: 1px solid rgba(85,154,197,.18);
+  display: grid; gap: 12px; min-width: 0;
+}
+.product-card .commercial-availability { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; }
+.product-card .commercial-status {
+  display:inline-flex; align-items:center; gap:6px; color:#adbdca; font-size:11px; font-weight:700;
+}
+.product-card .commercial-dot { width:6px; height:6px; border-radius:50%; background:currentColor; flex:none; }
+.product-card .commercial-status.is-in-stock, .product-card .commercial-stock.is-in-stock { color:#72d4a6; }
+.product-card .commercial-demo {
+  color:#9aafbd; border:1px solid #365369; border-radius:3px; padding:2px 5px;
+  font:600 9px 'Oxanium',Inter,Arial,sans-serif; letter-spacing:.7px;
+}
+.product-card .commercial-price { display:grid; gap:4px; }
+.product-card .commercial-kicker { color:#9cbace; font-size:10px; line-height:1.35; }
+.product-card .commercial-price strong {
+  color:#f2f8fe; font-family:'Oxanium',Inter,Arial,sans-serif; font-weight:700;
+  font-size:clamp(19px,1.6vw,25px); line-height:1.18; overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+}
+.product-card .commercial-net { color:#a6c0d2; font-size:12px; }
+.product-card .commercial-meta { display:grid; gap:8px; }
+.product-card .commercial-meta-row {
+  display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:3px 9px;
+  font-size:11px; color:#92afc3; line-height:1.4;
+}
+.product-card .commercial-meta-row > :last-child { color:#d7e9f6; font-weight:600; overflow-wrap:anywhere; }
+.product-card .commercial-meta-row > .commercial-stock.is-in-stock { color:#72d4a6; }
+.product-card .commercial-code { font-family:'Oxanium',Inter,Arial,sans-serif; }
+.product-card .commercial-delivery { display:flex; align-items:center; gap:7px; color:#b2cbdd; font-size:11px; line-height:1.45; }
+.product-card .commercial-delivery svg { color:#72b9e7; flex:none; }
+.product-card .product-details-btn { margin-top:0; }
+.product-bottom .product-actions .add-cart:disabled { cursor:not-allowed; opacity:.6; filter:none; transform:none; }
+.product-bottom .product-actions .add-cart:disabled::before { background:var(--commerce-frame); }
+.product-bottom .product-actions .add-cart:disabled::after { background:#071b2b; }
+
 </style>
