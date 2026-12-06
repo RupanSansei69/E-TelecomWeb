@@ -11,7 +11,7 @@ export function createDemoOrderPreview(pricing, catalog, options, makeId = rando
     throw new Error("INVALID_ORDER_OPTIONS");
   }
   if (pricing?.fuente !== "demo" || !pricing.validado || !pricing.totales ||
-      !pricing.lineas?.length || !pricing.lineas.every(l => l.estado === "disponible")) {
+      !pricing.lineas?.length || !pricing.lineas.every(l => l.estado === "disponible") || pricing.cupon?.estado === "rechazado") {
     throw new Error("ORDER_NOT_VALIDATED");
   }
   const products = new Map(catalog.map(p => [p.id,p]));
@@ -19,7 +19,7 @@ export function createDemoOrderPreview(pricing, catalog, options, makeId = rando
     const product = products.get(line.id);
     if (!product) throw new Error("INVALID_ORDER_PRODUCT");
     return { idLocal: line.id, Descripcion: product.nombre, Cantidad: line.cantidad,
-      PrecioUnitario: line.precioNeto, Total: line.subtotal, IVA: line.iva };
+      PrecioUnitario: line.precioNeto, Total: line.subtotal, IVA: line.iva, ...(line.descuento ? { Descuento: line.descuento } : {}) };
   });
   // El proveedor demo aplica IVA 19% a todos los artículos. No inferir afecto/exento del redondeo.
   const Afecto = pricing.totales.neto;
@@ -31,7 +31,7 @@ export function createDemoOrderPreview(pricing, catalog, options, makeId = rando
     datosPedido: {
       TipoDocumento: "PEDIDO",
       Documento: options.documento === "factura" ? "Factura Electrónica" : "Boleta Electrónica",
-      Afecto, Exento, Descuento: 0, TipoImpto1: "IVA",
+      Afecto, Exento, Descuento: pricing.totales.descuento ?? 0, TipoImpto1: "IVA",
       ValorImpto1: pricing.totales.iva, total: pricing.totales.total, Detalle: detalle
     },
     pendientes: ["Usuario ERP", "Ficha cliente", "Folio", "Sucursal ERP", "Bodega", "SKU confirmado", "UnidadMedida", "UnidadNegocio", "Vendedor", "FormaPago", "Costo de despacho"]

@@ -349,7 +349,6 @@ const categorias = [
                 const datos = comercial.get(producto.id);
                 const disponible = Boolean(datos?.habilitado && datos.stockDisponible > 0);
                 const precioNeto = datos?.precioNeto;
-                const precioFinal = datos ? datos.precioNeto + Math.round(datos.precioNeto * datos.ivaBps / 10000) : null;
                 return (
 
                 <article
@@ -424,9 +423,8 @@ const categorias = [
                         {comercialDemo && <span class="commercial-demo">DEMO</span>}
                       </div>
                       <div class="commercial-price">
-                        <span class="commercial-kicker">Precio unitario · IVA incluido</span>
-                        <strong>{precioFinal !== null ? formatoCLP.format(precioFinal) : "Consultar precio"}</strong>
-                        {precioNeto != null && <span class="commercial-net">{formatoCLP.format(precioNeto)} neto</span>}
+                        <span class="commercial-kicker">Precio unitario neto</span>
+                        <strong>{precioNeto != null ? formatoCLP.format(precioNeto) : "Consultar precio"}{precioNeto != null && <small class="commercial-tax-label"> + IVA</small>}</strong>
                       </div>
                       <div class="commercial-meta">
                         <div class="commercial-meta-row">
@@ -734,8 +732,19 @@ const categorias = [
     <span>Total de unidades</span>
     <strong id="cart-units-total">0</strong>
   </div>
-  <div class="cart-summary-row"><span>Neto</span><strong id="cart-net">—</strong></div>
-  <div class="cart-summary-row"><span>IVA</span><strong id="cart-tax">—</strong></div>
+  <div class="cart-coupon">
+    <label for="cart-coupon-code">Cupón de descuento</label>
+    <div class="cart-coupon-controls">
+      <input id="cart-coupon-code" type="text" maxlength="64" autocomplete="off" placeholder="Ingresa tu código" />
+      <button id="cart-coupon-apply" type="button" disabled>Aplicar</button>
+      <button id="cart-coupon-remove" type="button" hidden>Quitar</button>
+    </div>
+    <span id="cart-coupon-status" role="status" aria-live="polite"></span>
+  </div>
+  <div class="cart-summary-row"><span>Subtotal neto</span><strong id="cart-subtotal">—</strong></div>
+  <div class="cart-summary-row cart-discount-row"><span>Descuento cupón</span><strong id="cart-discount">—</strong></div>
+  <div class="cart-summary-row"><span>Neto después de descuento</span><strong id="cart-net">—</strong></div>
+  <div class="cart-summary-row"><span>IVA (19%)</span><strong id="cart-tax">—</strong></div>
   <div class="cart-summary-row"><span>Total productos</span><strong id="cart-grand-total">—</strong></div>
   <p id="cart-pricing-status" role="status" aria-live="polite">Valida el carrito para consultar precios y disponibilidad.</p>
 </div>
@@ -783,7 +792,7 @@ const categorias = [
         </fieldset>
         <fieldset><legend id="checkout-summary-legend">3. Resumen de prueba</legend>
           <p id="checkout-items-summary"></p>
-          <div class="checkout-totals"><span>Neto</span><strong id="checkout-net">—</strong><span>IVA</span><strong id="checkout-tax">—</strong><span>Total productos</span><strong id="checkout-total">—</strong></div>
+          <div class="checkout-totals"><span>Subtotal neto</span><strong id="checkout-subtotal">—</strong><span>Descuento cupón</span><strong id="checkout-discount">—</strong><span>Neto después de descuento</span><strong id="checkout-net">—</strong><span>IVA (19%)</span><strong id="checkout-tax">—</strong><span>Total productos</span><strong id="checkout-total">—</strong></div>
         </fieldset>
         <p id="checkout-status" role="status" aria-live="polite"></p>
         <button type="submit" id="checkout-submit" class="continue-btn">Generar borrador de pedido de prueba</button>
@@ -1947,9 +1956,15 @@ const categorias = [
         } catch { return []; }
       }
       let cart: CartItem[] = readCart();
-      type PricedLine = { id: string; cantidad: number; estado: string; precioNeto?: number; stockDisponible?: number; subtotal?: number };
-      type PricingResult = { fuente: string; lineas: PricedLine[]; validado: boolean; totales: { neto: number; iva: number; total: number } | null; borrador?: { referencia: string; estado: string; enviadoERP: boolean; persistido: boolean } };
+      type PricedLine = { id: string; cantidad: number; estado: string; precioNeto?: number; stockDisponible?: number; subtotal?: number; descuento?: number };
+      type PricingResult = { fuente: string; lineas: PricedLine[]; validado: boolean; totales: { neto: number; iva: number; total: number; subtotalNeto?: number; descuento?: number } | null; cupon?: { estado: "aplicado" | "rechazado"; mensaje: string }; borrador?: { referencia: string; estado: string; enviadoERP: boolean; persistido: boolean } };
       let cartPricing: PricingResult | null = null;
+      // Solo el servidor decide si corresponde aplicar un cupón.
+      let activeCoupon = "";
+      const couponInput = document.getElementById("cart-coupon-code") as HTMLInputElement | null;
+      const couponApply = document.getElementById("cart-coupon-apply") as HTMLButtonElement | null;
+      const couponRemove = document.getElementById("cart-coupon-remove") as HTMLButtonElement | null;
+      const couponStatus = document.getElementById("cart-coupon-status");
       let validationVersion = 0;
       let validationController: AbortController | null = null;
       let cartValidationTimer: number | undefined;
@@ -1985,7 +2000,7 @@ const categorias = [
         try {
           const response = await fetch("/api/kame/validar-carrito", {
             method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ items: cart.map(({ id, cantidad }) => ({ id, cantidad })), ...(preview ? { preview } : {}) }),
+            body: JSON.stringify({ items: cart.map(({ id, cantidad }) => ({ id, cantidad })), ...(activeCoupon ? { cupon: activeCoupon } : {}), ...(preview ? { preview } : {}) }),
             signal: controller.signal
           });
           if (version !== validationVersion) return;
@@ -2007,7 +2022,23 @@ const categorias = [
         }
       }
       document.getElementById("cart-validate")?.addEventListener("click", () => { void validateCommercialCart(); });
+      function applyCoupon() {
+        const code = couponInput?.value.trim().toUpperCase() || "";
+        if (!cart.length || !code) return;
+        activeCoupon = code;
+        if (couponInput) couponInput.value = code;
+        void validateCommercialCart();
+      }
+      couponApply?.addEventListener("click", applyCoupon);
+      couponInput?.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); applyCoupon(); } });
+      couponInput?.addEventListener("input", () => { if (couponApply) couponApply.disabled = !cart.length || !couponInput.value.trim() || validationController !== null; });
+      couponRemove?.addEventListener("click", () => {
+        activeCoupon = "";
+        if (couponInput) couponInput.value = "";
+        if (cart.length) void validateCommercialCart(); else { resetPricing(); renderCart(); }
+      });
       function saveCart() {
+        if (!cart.length) { activeCoupon = ""; if (couponInput) couponInput.value = ""; }
         try { localStorage.setItem(cartKey, JSON.stringify(cart)); } catch {}
         resetPricing();
         renderCart();
@@ -2041,8 +2072,16 @@ const categorias = [
         const validateButton = document.getElementById("cart-validate") as HTMLButtonElement | null;
         if (validateButton) validateButton.disabled = !cart.length || validationController !== null;
         const checkoutButton = document.getElementById("cart-checkout") as HTMLButtonElement | null;
-        if (checkoutButton) checkoutButton.disabled = !(cartPricing?.fuente === "demo" && cartPricing.validado && cartPricing.totales) || validationController !== null;
-        const amounts = [["cart-net", cartPricing?.totales?.neto], ["cart-tax", cartPricing?.totales?.iva], ["cart-grand-total", cartPricing?.totales?.total]] as const;
+        if (checkoutButton) checkoutButton.disabled = !(cartPricing?.fuente === "demo" && cartPricing.validado && cartPricing.totales && (!activeCoupon || cartPricing.cupon?.estado === "aplicado")) || validationController !== null;
+        if (couponInput) couponInput.disabled = !cart.length || validationController !== null;
+        if (couponApply) couponApply.disabled = !cart.length || !couponInput?.value.trim() || validationController !== null;
+        if (couponRemove) { couponRemove.hidden = !activeCoupon; couponRemove.disabled = validationController !== null; }
+        if (couponStatus) {
+          couponStatus.textContent = activeCoupon ? (validationController ? "Validando cupón…" : cartPricing?.cupon?.mensaje || "Cupón pendiente de validación.") : "";
+          couponStatus.dataset.state = cartPricing?.cupon?.estado || "";
+        }
+        const totals = cartPricing?.totales;
+        const amounts = [["cart-subtotal", totals ? totals.subtotalNeto ?? totals.neto : undefined], ["cart-discount", totals ? -(totals.descuento ?? 0) : undefined], ["cart-net", totals?.neto], ["cart-tax", totals?.iva], ["cart-grand-total", totals?.total]] as const;
         for (const [id, value] of amounts) {
           const el = document.getElementById(id);
           if (el) el.textContent = typeof value === "number" ? clp.format(value) : "—";
@@ -2077,6 +2116,12 @@ const categorias = [
             stock.className = "cart-line-stock " + (line.estado === "disponible" ? "cart-stock-ok" : "cart-stock-error");
             stock.textContent = line.estado === "sin_datos" ? "Disponibilidad sin confirmar" : line.estado === "disponible" ? `Disponible: ${line.stockDisponible} unidad(es)` : `Stock insuficiente: ${line.stockDisponible} unidad(es)`;
             details.append(price, stock);
+            if (line.descuento && line.descuento > 0) {
+              const discount = document.createElement("span");
+              discount.className = "cart-line-stock cart-stock-ok";
+              discount.textContent = "Descuento: −" + clp.format(line.descuento);
+              details.append(discount);
+            }
           }
           const actions = document.createElement("div"); actions.className = "quote-actions";
           const makeButton = (symbol: string, label: string, fn: () => void) => {
@@ -2178,8 +2223,10 @@ const categorias = [
         toggleCheckoutFields("checkout-branch-wrap", !shipping, ["checkout-branch"]);
       }
       function checkoutSummary() {
-        const totals = cartPricing?.fuente === "demo" && cartPricing.validado ? cartPricing.totales : null;
+        const totals = cartPricing?.fuente === "demo" && cartPricing.validado && (!activeCoupon || cartPricing.cupon?.estado === "aplicado") ? cartPricing.totales : null;
         setCheckoutText("checkout-items-summary", `${cart.length} producto(s) · ${cart.reduce((sum, i) => sum+i.cantidad, 0)} unidad(es)`);
+        setCheckoutText("checkout-subtotal", totals ? clp.format(totals.subtotalNeto ?? totals.neto) : "—");
+        setCheckoutText("checkout-discount", totals ? clp.format(-(totals.descuento ?? 0)) : "—");
         setCheckoutText("checkout-net", totals ? clp.format(totals.neto) : "—");
         setCheckoutText("checkout-tax", totals ? clp.format(totals.iva) : "—");
         setCheckoutText("checkout-total", totals ? clp.format(totals.total) : "—");
@@ -2231,7 +2278,7 @@ const categorias = [
           if (!checkoutDialog?.open) return;
           const after = checkoutSummary();
           if (!after) setCheckoutText("checkout-status", "No se pudo validar el carrito. Regresa al carrito y revisa disponibilidad.");
-          else if (!before || before.total !== after.total || before.neto !== after.neto || before.iva !== after.iva) setCheckoutText("checkout-status", "Los totales cambiaron. Revísalos y vuelve a validar.");
+          else if (!before || before.total !== after.total || before.neto !== after.neto || before.iva !== after.iva || (before.descuento ?? 0) !== (after.descuento ?? 0)) setCheckoutText("checkout-status", "Los totales cambiaron. Revísalos y vuelve a validar.");
           else if (cartPricing?.borrador?.estado === "BORRADOR_SIMULADO" && cartPricing.borrador.enviadoERP === false && cartPricing.borrador.persistido === false) setCheckoutText("checkout-status", `Borrador simulado generado: ${cartPricing.borrador.referencia}. No se guardó ni se envió al ERP. Sin cobro ni documento tributario.`);
           else setCheckoutText("checkout-status", "No se pudo generar el borrador de prueba.");
         } finally { submit.disabled = false; }
@@ -3975,7 +4022,8 @@ const categorias = [
   --commerce-accent: #159eff;
   --commerce-highlight: #9cdeff;
   --commerce-frame: #285e82;
-  --commerce-hover: #102b3e;
+  --commerce-fill: #0d2c44;
+  --commerce-hover: #123d5b;
   --commerce-rgb: 21, 158, 255;
   --commerce-cut: 9px;
   position: relative;
@@ -3994,9 +4042,9 @@ const categorias = [
   border-radius: 0;
   background: transparent;
   color: #dceeff;
-  font-family: 'Oxanium', Inter, Arial, sans-serif;
+  font-family: inherit;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.25;
   text-align: center;
   cursor: pointer;
@@ -4008,7 +4056,8 @@ const categorias = [
   --commerce-accent: #ff791c;
   --commerce-highlight: #ffc28c;
   --commerce-frame: #ac602c;
-  --commerce-hover: #28231f;
+  --commerce-fill: #172f41;
+  --commerce-hover: #263c4c;
   --commerce-rgb: 255, 105, 0;
   color: #f5f8fb;
   min-height: 48px;
@@ -4037,7 +4086,7 @@ const categorias = [
   --commerce-cut: 8px;
   inset: 1px;
   z-index: -1;
-  background: #071b2b;
+  background: var(--commerce-fill);
   transition: background-color .24s ease;
 }
 
@@ -4384,7 +4433,7 @@ const categorias = [
   font-size:clamp(19px,1.6vw,25px); line-height:1.18; overflow-wrap:anywhere;
   font-variant-numeric:tabular-nums;
 }
-.product-card .commercial-net { color:#a6c0d2; font-size:12px; }
+.product-card .commercial-tax-label { color:#a6c0d2; font-size:12px; font-weight:600; white-space:nowrap; font-family:inherit; }
 .product-card .commercial-meta { display:grid; gap:8px; }
 .product-card .commercial-meta-row {
   display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:3px 9px;
@@ -4398,6 +4447,20 @@ const categorias = [
 .product-card .product-details-btn { margin-top:0; }
 .product-bottom .product-actions .add-cart:disabled { cursor:not-allowed; opacity:.6; filter:none; transform:none; }
 .product-bottom .product-actions .add-cart:disabled::before { background:var(--commerce-frame); }
-.product-bottom .product-actions .add-cart:disabled::after { background:#071b2b; }
+.product-bottom .product-actions .add-cart:disabled::after { background:var(--commerce-fill); }
 
+/* Cupón compacto dentro del resumen comercial. */
+.cart-coupon { display:grid; gap:5px; margin:7px 0; }
+.cart-coupon label { font-size:11px; color:#b9d2e3; font-weight:600; }
+.cart-coupon-controls { display:flex; align-items:center; gap:5px; }
+.cart-coupon-controls input { flex:1; min-width:0; width:100%; padding:7px 8px; border:1px solid #31516b; border-radius:5px; background:#0d2c44; color:#fff; font:inherit; font-size:12px; }
+.cart-coupon-controls button { min-height:32px; padding:5px 8px; background:#0d2c44; border:1px solid #38739a; border-radius:5px; color:#bde3ff; font-size:11px; font-weight:600; }
+.cart-coupon-controls button[hidden] { display:none; }
+.cart-coupon-controls button:disabled { opacity:.5; cursor:not-allowed; }
+.cart-coupon-controls button:not(:disabled):hover { background:#123d5b; }
+.cart-coupon-controls :is(input,button):focus-visible { outline:2px solid #9cdeff; outline-offset:2px; }
+#cart-coupon-status { color:#a6c0d2; font-size:11px; line-height:1.35; }
+#cart-coupon-status:empty { display:none; }
+#cart-coupon-status[data-state="aplicado"], .cart-discount-row strong, #checkout-discount { color:#72d4a6; }
+#cart-coupon-status[data-state="rechazado"] { color:#ffc18a; }
 </style>

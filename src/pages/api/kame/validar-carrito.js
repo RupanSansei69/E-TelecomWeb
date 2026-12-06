@@ -1,5 +1,6 @@
 import productos from "../../../data/productos.json";
 import { createDemoCommercialCatalog } from "../../../lib/ecommerce/demo-commercial.mjs";
+import { evaluateVolumeCoupon } from "../../../lib/ecommerce/volume-coupon.mjs";
 import { validateCart, priceCart } from "../../../lib/kame/cart-pricing.mjs";
 import { createDemoOrderPreview } from "../../../lib/kame/order-preview.mjs";
 
@@ -33,9 +34,14 @@ export async function POST({ request }) {
     const items = validateCart(input, productos);
     // Mismos datos ficticios que las tarjetas del catálogo.
     const sample = createDemoCommercialCatalog(productos);
-    const pricing = await priceCart(items, id => sample.get(id), "demo");
+    const coupon = evaluateVolumeCoupon(input.cupon, items, {
+      code: import.meta.env.KAME_DEMO_COUPON_CODE,
+      expiresAt: import.meta.env.KAME_DEMO_COUPON_EXPIRES_AT,
+      productIds: (import.meta.env.KAME_DEMO_COUPON_PRODUCT_IDS || "").split(",").map(id => id.trim()).filter(Boolean)
+    });
+    const pricing = await priceCart(items, id => sample.get(id), "demo", coupon);
     if (input.preview !== undefined) {
-      if (!pricing.validado) return json(pricing, 409);
+      if (!pricing.validado || pricing.cupon?.estado === "rechazado") return json(pricing, 409);
       return json({ ...pricing, borrador: createDemoOrderPreview(pricing, productos, input.preview) });
     }
     return json(pricing);

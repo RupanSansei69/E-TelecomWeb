@@ -22,9 +22,9 @@ export function validateCart(input, catalog) {
 // Proveedor normalizado: precioNeto en CLP entero, ivaBps (1900 = 19%),
 // stockDisponible entero, habilitado booleano. Null significa sin datos.
 // El proveedor real se agregará después de verificar el contrato del ERP.
-export async function priceCart(items, lookup, source) {
+export async function priceCart(items, lookup, source, coupon = null) {
   const lines = [];
-  let neto = 0, iva = 0;
+  let neto = 0, iva = 0, subtotalNeto = 0, descuento = 0;
   for (const item of items) {
     const p = await lookup(item.id);
     if (!p || p.habilitado !== true) {
@@ -37,15 +37,21 @@ export async function priceCart(items, lookup, source) {
       lines.push({ ...item, estado: "sin_datos" });
       continue;
     }
-    const subtotal = p.precioNeto * item.cantidad;
+    const subtotalOriginal = p.precioNeto * item.cantidad;
+    const percent = coupon?.estado === "aplicado" ? coupon.discounts.get(item.id) ?? 0 : 0;
+    const descuentoLinea = Math.round(subtotalOriginal * percent / 100);
+    const subtotal = subtotalOriginal - descuentoLinea;
     const impuesto = Math.round(subtotal * p.ivaBps / 10000);
+    subtotalNeto += subtotalOriginal;
+    descuento += descuentoLinea;
     neto += subtotal;
     iva += impuesto;
     lines.push({ ...item, estado: p.stockDisponible >= item.cantidad ? "disponible" : "stock_insuficiente",
-      precioNeto: p.precioNeto, stockDisponible: p.stockDisponible, subtotal, iva: impuesto });
+      precioNeto: p.precioNeto, stockDisponible: p.stockDisponible, subtotal, iva: impuesto, ...(descuentoLinea > 0 ? { descuento: descuentoLinea, descuentoPct: percent } : {}) });
   }
   const complete = lines.every(l => l.estado === "disponible");
   return { fuente: source, moneda: "CLP", validado: complete,
     compraHabilitada: false, lineas: lines,
-    totales: complete ? { neto, iva, total: neto + iva } : null };
+    totales: complete ? { neto, iva, total: neto + iva, ...(coupon ? { subtotalNeto, descuento } : {}) } : null,
+    ...(coupon ? { cupon: { estado: coupon.estado, mensaje: coupon.mensaje } } : {}) };
 }
