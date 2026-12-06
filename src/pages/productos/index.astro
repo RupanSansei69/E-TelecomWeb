@@ -2263,8 +2263,10 @@ const categorias = [
       });
       for (const id of ["checkout-document","checkout-delivery"]) field(id)?.addEventListener("change", updateCheckoutFields);
       checkoutForm?.addEventListener("input", () => setCheckoutText("checkout-status", ""));
-      document.getElementById("cart-checkout")?.addEventListener("click", () => {
-        if (!checkoutDialog || checkoutDialog.open) return;
+      document.getElementById("cart-checkout")?.addEventListener("click", async () => {
+        if (!checkoutDialog || checkoutDialog.open || !cart.length || validationController) return;
+        await validateCommercialCart();
+        if (!cartDrawer?.classList.contains("open") || !cart.length || checkoutDialog.open) return;
         checkoutForm?.reset();
         if (!checkoutSummary()) return;
         updateCheckoutFields();
