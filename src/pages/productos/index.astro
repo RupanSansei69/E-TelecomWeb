@@ -750,7 +750,7 @@ const categorias = [
         <details class="cart-coupon" id="cart-coupon-panel">
           <summary>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4V8z"/><path d="M14 8v2m0 3v2m0 3v0"/></svg>
-            <span>¿Tienes un cupón de descuento?</span><span class="cart-coupon-chevron" aria-hidden="true">⌄</span>
+            <span id="cart-coupon-summary-label">¿Tienes un cupón de descuento?</span><span class="cart-coupon-chevron" aria-hidden="true">⌄</span>
           </summary>
           <div class="cart-coupon-body">
             <label for="cart-coupon-email" class="coupon-field-label">Correo electrónico autorizado</label>
@@ -2103,7 +2103,9 @@ const categorias = [
         if (clearButton) clearButton.disabled = cart.length === 0;
         const checkoutButton = document.getElementById("cart-checkout") as HTMLButtonElement | null;
         if (checkoutButton) checkoutButton.disabled = !(cartPricing?.fuente === "demo" && cartPricing.validado && cartPricing.totales && (!activeCoupon || cartPricing.cupon?.estado === "aplicado")) || validationController !== null;
-        if (couponPanel) { couponPanel.hidden = !cart.length; }
+        if (couponPanel) { couponPanel.hidden = !cart.length; if (activeCoupon && cartPricing?.cupon?.estado === "rechazado") couponPanel.open = true; }
+        const couponSummary = document.getElementById("cart-coupon-summary-label");
+        if (couponSummary) couponSummary.textContent = activeCoupon ? (cartPricing?.cupon?.estado === "aplicado" ? "Cupón aplicado" : cartPricing?.cupon?.estado === "rechazado" ? "Revisa tu cupón de descuento" : "Cupón pendiente de validación") : "¿Tienes un cupón de descuento?";
         if (couponInput) couponInput.disabled = !cart.length || Boolean(activeCoupon) || validationController !== null;
         if (couponEmail) couponEmail.disabled = !cart.length || Boolean(activeCoupon) || validationController !== null;
         if (couponApply) couponApply.hidden = Boolean(activeCoupon);
@@ -2307,6 +2309,7 @@ const categorias = [
         if (!cartDrawer?.classList.contains("open") || !cart.length || checkoutDialog.open) return;
         checkoutForm?.reset();
         const checkoutEmail = field("checkout-email");
+        checkoutEmail?.setCustomValidity("");
         if (checkoutEmail && activeCoupon) checkoutEmail.value = activeCouponEmail;
         if (!checkoutSummary()) return;
         updateCheckoutFields();
