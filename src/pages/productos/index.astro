@@ -790,47 +790,6 @@ const categorias = [
         </div>
       </div>
     </aside>
-    <dialog id="checkout-demo" class="checkout-demo" aria-labelledby="checkout-title">
-      <header><div><span class="section-kicker">E-TELECOM · SIMULACIÓN</span><h2 id="checkout-title">Finalizar compra</h2></div><button type="button" id="checkout-close" aria-label="Cerrar checkout">×</button></header>
-      <p class="checkout-warning">Prueba local. Usa datos ficticios. Solo el correo de prueba asociado a un cupón se consulta en el servidor para validarlo; no se guarda un pedido, no se reserva stock y no se realiza ningún pago.</p>
-      <form id="checkout-form" method="dialog" autocomplete="off">
-        <fieldset><legend>1. Datos del comprador</legend>
-          <div class="checkout-grid">
-            <label>Tipo de comprador<select id="checkout-type"><option value="persona">Persona natural</option><option value="empresa">Empresa</option></select></label>
-            <label>Documento tributario<select id="checkout-document"><option value="boleta">Boleta electrónica</option><option value="factura">Factura electrónica</option></select></label>
-            <label>RUT<input id="checkout-rut" required maxlength="15" placeholder="12.345.678-5" /></label>
-            <label><span id="checkout-name-label">Nombre completo</span><input id="checkout-name" required maxlength="120" /></label>
-            <label id="checkout-giro-wrap" hidden>Giro comercial<input id="checkout-giro" maxlength="120" disabled /></label>
-            <label>Correo de contacto<input id="checkout-email" type="email" required maxlength="150" placeholder="prueba@example.com" /></label>
-            <label>Teléfono<input id="checkout-phone" type="tel" required maxlength="25" /></label>
-          </div>
-        </fieldset>
-        <fieldset id="checkout-billing" hidden><legend>2. Dirección de facturación</legend><div class="checkout-grid">
-          <label>Dirección<input id="checkout-bill-address" maxlength="180" /></label>
-          <label>Comuna<input id="checkout-bill-comuna" maxlength="80" /></label>
-          <label>Ciudad<input id="checkout-bill-city" maxlength="80" /></label>
-        </div></fieldset>
-        <fieldset><legend id="checkout-delivery-legend">2. Entrega</legend>
-          <div class="checkout-grid">
-            <label>Método<select id="checkout-delivery"><option value="retiro">Retiro en sucursal</option><option value="despacho">Despacho a domicilio</option></select></label>
-            <label id="checkout-branch-wrap">Sucursal de referencia<select id="checkout-branch"><option value="calama">Calama</option><option value="santiago">Santiago</option></select></label>
-          </div>
-          <div id="checkout-shipping" class="checkout-grid" hidden>
-            <label>Dirección de entrega<input id="checkout-address" maxlength="180" /></label>
-            <label>Comuna<input id="checkout-comuna" maxlength="80" /></label>
-            <label>Ciudad<input id="checkout-city" maxlength="80" /></label>
-          </div>
-          <p class="checkout-small" id="checkout-shipping-note">Retiro en sucursal sin costo. Disponibilidad de sucursal sujeta a confirmación.</p>
-        </fieldset>
-        <fieldset><legend id="checkout-summary-legend">3. Resumen de prueba</legend>
-          <p id="checkout-items-summary"></p>
-          <div class="checkout-totals"><span>Subtotal neto</span><strong id="checkout-subtotal">—</strong><span>Descuento cupón</span><strong id="checkout-discount">—</strong><span>Neto después de descuento</span><strong id="checkout-net">—</strong><span>IVA (19%)</span><strong id="checkout-tax">—</strong><span>Entrega</span><strong id="checkout-shipping-value">—</strong><span>Total a pagar</span><strong id="checkout-total">—</strong></div>
-        </fieldset>
-        <p id="checkout-status" role="status" aria-live="polite"></p>
-        <button type="submit" id="checkout-submit" class="continue-btn">Generar borrador de pedido de prueba</button>
-        <p class="checkout-small">Se genera una referencia temporal de simulación sin datos personales. No se guarda un pedido ni se envía a Kame.</p>
-      </form>
-    </dialog>
     <dialog id="cart-clear-dialog" class="cart-confirm-dialog" aria-labelledby="cart-confirm-title" aria-describedby="cart-confirm-description">
       <div class="cart-confirm-icon" aria-hidden="true">!</div>
       <span class="cart-confirm-kicker">CONFIRMACIÓN DE COMPRA</span>
@@ -856,6 +815,7 @@ const categorias = [
     />
 
     <script>
+      import { CART_KEY, readCouponSession, writeCouponSession, clearCouponSession } from "../../lib/ecommerce/checkout-state.mjs";
 
       type Product = {
 
@@ -1973,7 +1933,7 @@ const categorias = [
 
       // CARRITO DE COMPRAS: independiente de las cotizaciones
       type CartItem = { id: string; cantidad: number };
-      const cartKey = "etelecom-carrito-v1";
+      const cartKey = CART_KEY;
       function readCart(): CartItem[] {
         try {
           const parsed: unknown = JSON.parse(localStorage.getItem(cartKey) || "[]");
@@ -1990,14 +1950,18 @@ const categorias = [
       type PricingResult = { fuente: string; lineas: PricedLine[]; validado: boolean; totales: { neto: number; iva: number; total: number; subtotalNeto?: number; descuento?: number } | null; cupon?: { estado: "aplicado" | "rechazado"; mensaje: string }; despacho?: { estado: "gratis" | "por_confirmar"; costo: number | null }; borrador?: { referencia: string; estado: string; enviadoERP: boolean; persistido: boolean } };
       let cartPricing: PricingResult | null = null;
       // Solo el servidor decide si corresponde aplicar un cupón.
-      let activeCoupon = "";
-      let activeCouponEmail = "";
+      const restoredCoupon = cart.length ? readCouponSession() : null;
+      let activeCoupon = restoredCoupon?.codigo ?? "";
+      let activeCouponEmail = restoredCoupon?.correo ?? "";
       const couponEmail = document.getElementById("cart-coupon-email") as HTMLInputElement | null;
       const couponInput = document.getElementById("cart-coupon-code") as HTMLInputElement | null;
       const couponApply = document.getElementById("cart-coupon-apply") as HTMLButtonElement | null;
       const couponRemove = document.getElementById("cart-coupon-remove") as HTMLButtonElement | null;
       const couponStatus = document.getElementById("cart-coupon-status");
       const couponPanel = document.getElementById("cart-coupon-panel") as HTMLDetailsElement | null;
+      if (!cart.length) clearCouponSession();
+      if (couponInput) couponInput.value = activeCoupon;
+      if (couponEmail) couponEmail.value = activeCouponEmail;
       const cartDrawer = document.getElementById("cart-drawer");
       const cardsById = new Map(Array.from(document.querySelectorAll<HTMLElement>(".product-card")).map(card => [card.dataset.id, card]));
       let validationVersion = 0;
@@ -2022,7 +1986,7 @@ const categorias = [
         if (!cart.length || !document.getElementById("cart-drawer")?.classList.contains("open")) return;
         cartValidationTimer = window.setTimeout(() => { cartValidationTimer = undefined; void validateCommercialCart(); }, 450);
       }
-      async function validateCommercialCart(preview?: { tipo: string; documento: string; entrega: string; sucursal: string | null; correoCupon?: string }) {
+      async function validateCommercialCart() {
         if (!cart.length) return;
         resetPricing();
         const version = validationVersion;
@@ -2033,7 +1997,7 @@ const categorias = [
         try {
           const response = await fetch("/api/kame/validar-carrito", {
             method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ items: cart.map(({ id, cantidad }) => ({ id, cantidad })), ...(activeCoupon ? { cupon: { codigo: activeCoupon, correo: activeCouponEmail } } : {}), ...(preview ? { preview } : {}) }),
+            body: JSON.stringify({ items: cart.map(({ id, cantidad }) => ({ id, cantidad })), ...(activeCoupon ? { cupon: { codigo: activeCoupon, correo: activeCouponEmail } } : {}) }),
             signal: controller.signal
           });
           if (version !== validationVersion) return;
@@ -2062,6 +2026,7 @@ const categorias = [
         if (!cart.length || activeCoupon || validationController || !code || !email || !couponEmail?.validity.valid) return;
         activeCoupon = code;
         activeCouponEmail = email;
+        writeCouponSession({ codigo: code, correo: email });
         if (couponInput) couponInput.value = code;
         if (couponEmail) couponEmail.value = email;
         void validateCommercialCart();
@@ -2074,12 +2039,13 @@ const categorias = [
       couponRemove?.addEventListener("click", () => {
         activeCoupon = "";
         activeCouponEmail = "";
+        clearCouponSession();
         if (couponInput) couponInput.value = "";
         if (couponEmail) couponEmail.value = "";
         if (cart.length) void validateCommercialCart(); else { resetPricing(); renderCart(); }
       });
       function saveCart() {
-        if (!cart.length) { activeCoupon = ""; activeCouponEmail = ""; if (couponInput) couponInput.value = ""; if (couponEmail) couponEmail.value = ""; if (couponPanel) couponPanel.open = false; }
+        if (!cart.length) { clearCouponSession(); activeCoupon = ""; activeCouponEmail = ""; if (couponInput) couponInput.value = ""; if (couponEmail) couponEmail.value = ""; if (couponPanel) couponPanel.open = false; }
         try { localStorage.setItem(cartKey, JSON.stringify(cart)); } catch {}
         resetPricing();
         renderCart();
@@ -2259,109 +2225,27 @@ const categorias = [
           }
         });
       });
-      const checkoutDialog = document.getElementById("checkout-demo") as HTMLDialogElement | null;
-      const checkoutForm = document.getElementById("checkout-form") as HTMLFormElement | null;
-      const field = (id: string) => document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null;
-      const setCheckoutText = (id: string, text: string) => { const el = document.getElementById(id); if (el) el.textContent = text; };
-      function toggleCheckoutFields(id: string, enabled: boolean, fields: string[]) {
-        const el = document.getElementById(id);
-        if (el) el.hidden = !enabled;
-        for (const key of fields) { const input = field(key); if (input) { input.disabled = !enabled; input.required = enabled; } }
-      }
-      function updateCheckoutFields() {
-        const company = field("checkout-type")?.value === "empresa";
-        const documentField = field("checkout-document");
-        if (documentField) { if (company) documentField.value = "factura"; documentField.disabled = company; }
-        const invoice = documentField?.value === "factura";
-        setCheckoutText("checkout-delivery-legend", invoice ? "3. Entrega" : "2. Entrega");
-        setCheckoutText("checkout-summary-legend", invoice ? "4. Resumen de prueba" : "3. Resumen de prueba");
-        setCheckoutText("checkout-name-label", company || invoice ? "Razón social / nombre tributario" : "Nombre completo");
-        toggleCheckoutFields("checkout-giro-wrap", !!invoice, ["checkout-giro"]);
-        toggleCheckoutFields("checkout-billing", !!invoice, ["checkout-bill-address","checkout-bill-comuna","checkout-bill-city"]);
-        const shipping = field("checkout-delivery")?.value === "despacho";
-        toggleCheckoutFields("checkout-shipping", shipping, ["checkout-address","checkout-comuna","checkout-city"]);
-        toggleCheckoutFields("checkout-branch-wrap", !shipping, ["checkout-branch"]);
-        checkoutSummary();
-      }
-      function checkoutSummary() {
-        const totals = cartPricing?.fuente === "demo" && cartPricing.validado && (!activeCoupon || cartPricing.cupon?.estado === "aplicado") ? cartPricing.totales : null;
-        setCheckoutText("checkout-items-summary", `${cart.length} producto(s) · ${cart.reduce((sum, i) => sum+i.cantidad, 0)} unidad(es)`);
-        setCheckoutText("checkout-subtotal", totals ? clp.format(totals.subtotalNeto ?? totals.neto) : "—");
-        setCheckoutText("checkout-discount", totals ? clp.format(-(totals.descuento ?? 0)) : "—");
-        setCheckoutText("checkout-net", totals ? clp.format(totals.neto) : "—");
-        setCheckoutText("checkout-tax", totals ? clp.format(totals.iva) : "—");
-        const shipping = field("checkout-delivery")?.value === "despacho";
-        const free = !shipping || (cartPricing?.despacho ? cartPricing.despacho.estado === "gratis" : cartDrawer?.dataset.freeShipping === "true");
-        setCheckoutText("checkout-shipping-value", free ? "Sin costo" : "Por confirmar");
-        setCheckoutText("checkout-shipping-note", shipping ? (free ? "Despacho sin costo de tus productos. Cobertura sujeta a confirmación." : "Tarifa de despacho por confirmar; elige retiro para continuar esta prueba.") : "Retiro en sucursal sin costo. Disponibilidad de sucursal sujeta a confirmación.");
-        setCheckoutText("checkout-total", totals && free ? clp.format(totals.total) : "—");
-        return totals && free ? totals : null;
-      }
-      field("checkout-type")?.addEventListener("change", () => {
-        const documentField = field("checkout-document");
-        if (documentField) documentField.value = field("checkout-type")?.value === "empresa" ? "factura" : "boleta";
-        updateCheckoutFields();
-      });
-      for (const id of ["checkout-document","checkout-delivery"]) field(id)?.addEventListener("change", updateCheckoutFields);
-      checkoutForm?.addEventListener("input", () => setCheckoutText("checkout-status", ""));
+      let navigatingToCheckout = false;
       document.getElementById("cart-checkout")?.addEventListener("click", async () => {
-        if (!checkoutDialog || checkoutDialog.open || !cart.length || validationController) return;
-        await validateCommercialCart();
-        if (!cartDrawer?.classList.contains("open") || !cart.length || checkoutDialog.open) return;
-        checkoutForm?.reset();
-        const checkoutEmail = field("checkout-email");
-        checkoutEmail?.setCustomValidity("");
-        if (checkoutEmail && activeCoupon) checkoutEmail.value = activeCouponEmail;
-        if (!checkoutSummary()) return;
-        updateCheckoutFields();
-        setCheckoutText("checkout-status", "");
-        checkoutDialog.showModal();
-      });
-      document.getElementById("checkout-close")?.addEventListener("click", () => checkoutDialog?.close());
-      checkoutDialog?.addEventListener("close", () => { checkoutForm?.reset(); setCheckoutText("checkout-status", ""); });
-      function validRut(value: string) {
-        const normalized = value.replace(/[.\s-]/g, "").toUpperCase();
-        if (!/^[0-9]{7,8}[0-9K]$/.test(normalized) || Number(normalized.slice(0,-1)) === 0) return false;
-        let sum = 0, factor = 2;
-        for (const digit of normalized.slice(0,-1).split("").reverse()) { sum += Number(digit)*factor; factor = factor === 7 ? 2 : factor+1; }
-        const verifier = 11 - sum%11;
-        return normalized.slice(-1) === (verifier === 11 ? "0" : verifier === 10 ? "K" : String(verifier));
-      }
-      field("checkout-rut")?.addEventListener("input", () => field("checkout-rut")?.setCustomValidity(""));
-      field("checkout-email")?.addEventListener("input", () => field("checkout-email")?.setCustomValidity(""));
-      checkoutForm?.addEventListener("submit", async event => {
-        event.preventDefault();
-        const rut = field("checkout-rut");
-        if (!rut || !validRut(rut.value)) { rut?.setCustomValidity("Ingresa un RUT de prueba con dígito verificador válido."); rut?.reportValidity(); return; }
-        for (const el of Array.from(checkoutForm.querySelectorAll<HTMLInputElement>("input[required]:not(:disabled)"))) {
-          if (!el.value.trim()) { el.focus(); setCheckoutText("checkout-status", "Completa todos los campos requeridos."); return; }
-        }
-        const checkoutEmail = field("checkout-email");
-        if (activeCoupon && checkoutEmail?.value.trim().toLowerCase() !== activeCouponEmail) {
-          checkoutEmail?.setCustomValidity("Utiliza el mismo correo autorizado para el cupón.");
-          checkoutEmail?.reportValidity();
-          return;
-        }
-        const submit = document.getElementById("checkout-submit") as HTMLButtonElement | null;
-        if (!submit || submit.disabled) return;
-        submit.disabled = true;
-        const before = checkoutSummary();
-        if (!before) { submit.disabled = false; setCheckoutText("checkout-status", "Revisa la disponibilidad y el método de entrega."); return; }
-        setCheckoutText("checkout-status", "Revalidando precios y stock de prueba…");
+        if (navigatingToCheckout || !cart.length || validationController) return;
+        navigatingToCheckout = true;
         try {
-          const tipo = field("checkout-type")?.value ?? "";
-          const documento = field("checkout-document")?.value ?? "";
-          const entrega = field("checkout-delivery")?.value ?? "";
-          const sucursal = entrega === "retiro" ? field("checkout-branch")?.value ?? "" : null;
-          await validateCommercialCart({ tipo, documento, entrega, sucursal, ...(activeCoupon ? { correoCupon: checkoutEmail?.value.trim().toLowerCase() ?? "" } : {}) });
-          if (!checkoutDialog?.open) return;
-          const after = checkoutSummary();
-          if (!after) setCheckoutText("checkout-status", cartPricing?.cupon?.estado === "rechazado" ? cartPricing.cupon.mensaje + " Regresa al carrito para revisar el cupón." : "No se pudo validar el carrito. Regresa al carrito y revisa disponibilidad.");
-          else if (!before || before.total !== after.total || before.neto !== after.neto || before.iva !== after.iva || (before.descuento ?? 0) !== (after.descuento ?? 0)) setCheckoutText("checkout-status", "Los totales cambiaron. Revísalos y vuelve a validar.");
-          else if (cartPricing?.borrador?.estado === "BORRADOR_SIMULADO" && cartPricing.borrador.enviadoERP === false && cartPricing.borrador.persistido === false) setCheckoutText("checkout-status", `Borrador simulado generado: ${cartPricing.borrador.referencia}. No se guardó ni se envió al ERP. Sin cobro ni documento tributario.`);
-          else setCheckoutText("checkout-status", "No se pudo generar el borrador de prueba.");
-        } finally { submit.disabled = false; }
+          await validateCommercialCart();
+          if (!cartDrawer?.classList.contains("open") || !cart.length ||
+              cartPricing?.fuente !== "demo" || !cartPricing.validado || !cartPricing.totales ||
+              (activeCoupon && cartPricing.cupon?.estado !== "aplicado")) return;
+          if (activeCoupon && !writeCouponSession({ codigo: activeCoupon, correo: activeCouponEmail })) {
+            setPricingStatus("No se pudo conservar el cupón. Revisa los permisos de almacenamiento."); return;
+          }
+          if (!activeCoupon && !clearCouponSession()) {
+            setPricingStatus("No se pudo actualizar el estado del cupón."); return;
+          }
+          try { localStorage.setItem(cartKey, JSON.stringify(cart)); }
+          catch { setPricingStatus("No se pudo conservar el carrito. Revisa los permisos de almacenamiento."); return; }
+          window.location.assign("/checkout");
+        } finally { navigatingToCheckout = false; }
       });
+      window.addEventListener("pageshow", event => { if (event.persisted) window.location.reload(); });
       renderCart();
 
       renderQuote();
@@ -4442,25 +4326,6 @@ const categorias = [
 .cart-drawer :global(.cart-stock-error) { color: #ff9b93; }
 .cart-drawer #cart-grand-total { font-size: 21px; color: #55baff; }
 #cart-pricing-status { margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: #c6dce9; }
-.checkout-demo { width: min(760px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); overflow: auto; padding: 24px; border: 1px solid #25516e; border-radius: 18px; color: #eaf5ff; background: #082238; box-shadow: 0 24px 80px #0009; }
-.checkout-demo::backdrop { background: #000b; }
-.checkout-demo header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.checkout-demo h2 { font-size: 26px; margin: 8px 0; }
-#checkout-close { background: transparent; border: 0; color: #eaf5ff; font-size: 28px; cursor: pointer; }
-.checkout-warning { color: #ffc18a; font-size: 13px; line-height: 1.5; }
-.checkout-demo fieldset { border: 1px solid #31536b; padding: 16px; border-radius: 12px; margin: 16px 0; min-width: 0; }
-.checkout-demo legend { font-weight: 700; padding: 0 6px; }
-.checkout-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-.checkout-demo label { display: grid; gap: 6px; font-size: 13px; color: #c0d8e9; }
-.checkout-demo input, .checkout-demo select { width: 100%; min-width: 0; border: 1px solid #45657e; border-radius: 8px; background: #061b2e; color: #fff; padding: 10px; font: inherit; }
-.checkout-demo [hidden] { display: none !important; }
-.checkout-demo :is(input,select,button):focus-visible { outline: 2px solid #159eff; outline-offset: 2px; }
-.checkout-totals { display: grid; grid-template-columns: 1fr auto; gap: 9px; }
-.checkout-totals strong { text-align: right; }
-#checkout-total { color: #55baff; font-size: 22px; }
-.checkout-small, #checkout-status { font-size: 13px; line-height: 1.5; color: #c0d8e9; }
-.checkout-demo .continue-btn { width: 100%; min-height: 44px; }
-@media(max-width: 540px) { .checkout-demo { padding: 16px; } .checkout-grid { grid-template-columns: 1fr; } }
 @media(max-height: 650px) { .cart-drawer .drawer-header { padding: 12px 18px; } .cart-drawer .cart-summary { padding: 8px 14px; } }
 
 /* Información comercial: tarjetas Tactical Matte, sin modificar fichas ni carrito. */
@@ -4517,7 +4382,7 @@ const categorias = [
 .cart-coupon-controls :is(input,button):focus-visible { outline:2px solid #9cdeff; outline-offset:2px; }
 #cart-coupon-status { color:#a6c0d2; font-size:11px; line-height:1.35; }
 #cart-coupon-status:empty { display:none; }
-#cart-coupon-status[data-state="aplicado"], .cart-discount-row strong, #checkout-discount { color:#72d4a6; }
+#cart-coupon-status[data-state="aplicado"], .cart-discount-row strong { color:#72d4a6; }
 #cart-coupon-status[data-state="rechazado"] { color:#ffc18a; }
 /* Tactical Checkout Fase 1 — solo carrito, no panel de cotización. */
 .cart-drawer { width:min(490px,100%); font-family:Inter,"Segoe UI",Arial,sans-serif; overflow-y:auto; overscroll-behavior:contain; }
@@ -4568,7 +4433,6 @@ const categorias = [
 .cart-drawer .cart-utility-actions .cart-keep-shopping { color:#a4d7ff; }
 .cart-drawer .cart-utility-actions .cart-clear-button { color:#bba69b; }
 .cart-drawer .cart-utility-actions button:hover:not(:disabled) { background:transparent; text-decoration:underline; }
-.checkout-demo { font-family:Inter,"Segoe UI",Arial,sans-serif; }
 @media(max-width:430px) {
   .cart-drawer .drawer-header,.cart-drawer .cart-summary,.cart-drawer .drawer-footer { padding-inline:15px; }
   .cart-drawer .cart-product-list { padding-inline:15px; }
