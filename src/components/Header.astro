@@ -318,16 +318,12 @@ const esCatalogo = activePage === "productos";
     gap: 9px;
   }
 
-  /* Tactical Industrial v3 refinado: brillo discreto en reposo, énfasis al
-     interactuar. Solo se recorta el fondo, no el contador. */
-  /* Glossy Capsule — propuesta 03, cuerpo brillante y círculo blanco a la derecha. */
+  /* Glossy Capsule — integrado al fondo del Header, con acentos discretos. */
   .header-action {
     --action-accent: #159eff;
     --action-highlight: #9bdeff;
-    --action-dark: #075b9f;
-    --action-fill-top: #082c47;
-    --action-fill-bottom: #126093;
-    --action-rim: #287bb1;
+    --action-icon-color: #78bce9;
+    --action-rim: #284b66;
     --action-rgb: 21, 158, 255;
     position: relative;
     isolation: isolate;
@@ -337,10 +333,10 @@ const esCatalogo = activePage === "productos";
     gap: 0;
     height: 45px;
     padding: 0 44px 0 13px;
-    background: linear-gradient(180deg, var(--action-fill-top) 0%, var(--action-fill-top) 20%, var(--action-fill-bottom) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .035), transparent 55%, rgba(var(--action-rgb), .035));
     border: 2px solid var(--action-rim);
     border-radius: 30px;
-    color: #fff;
+    color: #d8e5f1;
     text-decoration: none;
     font-family: 'Oxanium', Inter, Arial, Helvetica, sans-serif;
     font-size: 13px;
@@ -349,8 +345,8 @@ const esCatalogo = activePage === "productos";
     white-space: nowrap;
     cursor: pointer;
     box-sizing: border-box;
-    box-shadow: inset 0 2px 3px #ffffff32, inset 0 -2px 3px #ffffff16, 0 4px 5px #0007;
-    transition: transform .2s ease, filter .2s ease;
+    box-shadow: inset 0 1px 2px #ffffff0b;
+    transition: border-color .2s ease, background-color .2s ease, color .2s ease, transform .2s ease;
   }
 
   .btn-solicitar {
@@ -368,10 +364,8 @@ const esCatalogo = activePage === "productos";
     flex: none;
     --action-accent: #ff6900;
     --action-highlight: #ffbf8c;
-    --action-dark: #b83c00;
-    --action-fill-top: #48200e;
-    --action-fill-bottom: #a44713;
-    --action-rim: #b45a25;
+    --action-icon-color: #e58c52;
+    --action-rim: #60402b;
     --action-rgb: 255, 105, 0;
   }
 
@@ -390,17 +384,18 @@ const esCatalogo = activePage === "productos";
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 0;
+    border: 1px solid rgba(var(--action-rgb), .22);
     border-radius: 50%;
-    background: #fff;
-    color: var(--action-dark);
+    background: rgba(var(--action-rgb), .065);
+    color: var(--action-icon-color);
     box-sizing: border-box;
-    box-shadow: 0 1px 3px #0005;
+    box-shadow: inset 0 1px 2px #ffffff09;
   }
 
   .header-action:hover {
-    filter: brightness(1.16);
-    transform: translateY(-2px);
+    background-color: rgba(var(--action-rgb), .07);
+    border-color: var(--action-accent);
+    color: #fff;
   }
 
   .header-action:focus-visible {
@@ -424,16 +419,19 @@ const esCatalogo = activePage === "productos";
     align-items: center;
     justify-content: center;
     border-radius: 20px;
-    background: #159eff;
-    color: #fff;
+    background: #10334d;
+    border: 1px solid #38739a;
+    color: #dcefff;
     font-size: 10px;
     font-weight: 700;
     box-sizing: border-box;
-    box-shadow: 0 0 6px rgba(var(--action-rgb), .45);
+    box-shadow: none;
   }
 
   .btn-carrito .action-count {
-    background: #ff6900;
+    background: #422718;
+    border-color: #a45d31;
+    color: #ffd6b7;
   }
 
   .action-count[hidden] {
