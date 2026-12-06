@@ -1,4 +1,6 @@
 ---
+import Header from "../../components/Header.astro";
+import Footer from "../../components/footer.astro";
 import productos from "../../data/productos.json";
 import { getShippingPolicy } from "../../lib/ecommerce/shipping-policy.mjs";
 const policy = getShippingPolicy(import.meta.env.WEB_FREE_SHIPPING);
@@ -16,11 +18,8 @@ const demo = import.meta.env.DEV && import.meta.env.KAME_DEMO_MODE === "true";
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 </head>
-<body>
-  <header class="checkout-header"><div class="header-inner">
-    <a href="/" aria-label="Inicio E-TELECOM"><img src="/images/headertelecom.png" alt="E-TELECOM"/></a>
-    <a href="/productos" class="back-link">← Volver al catálogo</a>
-  </div></header>
+<body id="checkout-top">
+  <Header activePage="checkout" />
   <main id="checkout-root" data-demo={String(demo)} data-free-shipping={String(policy.freeShipping)}>
     <div class="page-heading"><div><span class="eyebrow">TIENDA ONLINE / CHECKOUT</span><h1>Finalizar compra</h1></div><span class="demo-label">Vista de prueba</span></div>
     <p class="demo-notice">Simulación local. Usa datos ficticios. No se guarda un pedido, no se reserva stock ni se realiza ningún pago. Si utilizas un cupón, su código y correo autorizado se consultan en el servidor.</p>
@@ -54,6 +53,7 @@ const demo = import.meta.env.DEV && import.meta.env.KAME_DEMO_MODE === "true";
                 <label class="wide">Región *<select id="bill-region" disabled><option value="">Selecciona una región</option>{regions.map(region=><option>{region}</option>)}</select></label>
               </div></div>
               <button type="button" class="action primary next" id="to-delivery">Continuar a entrega <span class="action-icon" aria-hidden="true">→</span></button>
+              <div class="step-back"><a class="action back-action" href="/productos"><span class="action-icon" aria-hidden="true">←</span> Volver al catálogo</a></div>
             </div>
             <div data-step="1" hidden>
               <h2 tabindex="-1">Método de entrega</h2><p class="muted">Selecciona cómo deseas recibir tus productos.</p>
@@ -77,7 +77,7 @@ const demo = import.meta.env.DEV && import.meta.env.KAME_DEMO_MODE === "true";
               </div><p class="muted small">El equipo comercial confirmará la sucursal y horario de retiro en una compra real.</p></div>
               <label class="observations">Observaciones (opcional)<textarea id="notes" rows="3" maxlength="500" placeholder="Referencias o instrucciones de entrega"></textarea></label>
               <button type="button" class="action primary next" id="to-review">Revisar mi compra <span class="action-icon" aria-hidden="true">→</span></button>
-              <button type="button" class="text-button" data-back="0">← Volver a mis datos</button>
+              <div class="step-back"><button type="button" class="action back-action" data-back="0"><span class="action-icon" aria-hidden="true">←</span> Volver a mis datos</button></div>
             </div>
             <div data-step="2" hidden>
               <h2 tabindex="-1">Confirma tu compra</h2><p class="muted">Revisa tus datos y los importes antes de finalizar.</p>
@@ -85,7 +85,7 @@ const demo = import.meta.env.DEV && import.meta.env.KAME_DEMO_MODE === "true";
               <div class="review-card"><div class="review-heading"><h3>Entrega</h3><button type="button" class="text-button" data-back="1">Editar</button></div><div id="review-delivery" class="review-copy"></div></div>
               <div class="review-card"><h3>Método de pago</h3><p class="muted">Pasarela de pagos pendiente de integración. No se realizará ningún cargo.</p></div>
               <button type="submit" id="confirm" class="action primary next" disabled>Simular confirmación <span class="action-icon" aria-hidden="true">✓</span></button>
-              <button type="button" class="text-button" data-back="1">← Volver a entrega</button>
+              <div class="step-back"><button type="button" class="action back-action" data-back="1"><span class="action-icon" aria-hidden="true">←</span> Volver a entrega</button></div>
             </div>
           </form>
           <p id="form-status" role="status" aria-live="polite" class="status" hidden></p>
@@ -113,21 +113,64 @@ const demo = import.meta.env.DEV && import.meta.env.KAME_DEMO_MODE === "true";
     </div>
     <noscript>Activa JavaScript para utilizar el checkout de prueba.</noscript>
   </main>
-  <footer>E-TELECOM · Soluciones de radiocomunicación <span>· Simulación de compra</span></footer>
+  <Footer fromCheckout={true} />
   <script type="application/json" id="checkout-catalog" set:html={JSON.stringify(productos.map(p=>({id:p.id,nombre:p.nombre,imagen:p.imagen,categoria:p.categoria})))}/>
   <script>import "../../lib/ecommerce/checkout-client.mjs";</script>
 </body>
 </html>
 <style is:global>
-  *{box-sizing:border-box}body{margin:0;background:#061b2b;color:#eaf5ff;font:14px/1.55 Inter,"Segoe UI",Arial,sans-serif}a{color:#93d0ff;text-decoration:none}a:hover{text-decoration:underline}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}[hidden]{display:none!important}:is(a,button,input,select,textarea):focus-visible{outline:2px solid #8bd3ff;outline-offset:3px}
-  .checkout-header{background:#020d18;border-bottom:1px solid #24465e}.header-inner{max-width:1160px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.header-inner img{width:190px;max-width:100%;display:block}.back-link{font-size:13px;font-weight:600;text-align:right}
-  #checkout-root{max-width:1160px;margin:0 auto;padding:32px 24px 55px}.page-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:700;color:#ff9147}h1{font-size:clamp(26px,4vw,38px);margin:5px 0 12px;line-height:1.2}h2{font-size:22px;line-height:1.3;margin:0 0 9px}h3{font-size:15px;margin:19px 0 10px}.demo-label{font-size:11px;border:1px solid #45647b;color:#a8c7de;border-radius:5px;padding:5px 8px;white-space:nowrap}.demo-notice{color:#dfbd9c;font-size:12px;margin:0 0 22px}
+  *{box-sizing:border-box}body{margin:0;background:#061b2b;color:#fff;font-family:Inter,"Segoe UI",Arial,sans-serif}#checkout-root{color:#eaf5ff;font-size:14px;line-height:1.55}#checkout-root a{color:#93d0ff;text-decoration:none}#checkout-root a:hover{text-decoration:underline}#checkout-root :is(button,input,select,textarea){font:inherit}#checkout-root button{cursor:pointer}#checkout-root button:disabled{cursor:not-allowed;opacity:.5}#checkout-root [hidden]{display:none!important}#checkout-root :is(a,button,input,select,textarea):focus-visible{outline:2px solid #8bd3ff;outline-offset:3px}
+  #checkout-root{max-width:1160px;margin:0 auto;padding:32px 24px 55px}.page-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:700;color:#ff9147}#checkout-root h1{font-size:clamp(26px,4vw,38px);margin:5px 0 12px;line-height:1.2}#checkout-root h2{font-size:22px;line-height:1.3;margin:0 0 9px}#checkout-root h3{font-size:15px;margin:19px 0 10px}.demo-label{font-size:11px;border:1px solid #45647b;color:#a8c7de;border-radius:5px;padding:5px 8px;white-space:nowrap}.demo-notice{color:#dfbd9c;font-size:12px;margin:0 0 22px}
   .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:20px;padding:12px;border:1px solid #29465e;background:#0a2437;border-radius:12px}.steps button{display:flex;align-items:center;justify-content:center;gap:9px;padding:8px 5px;background:none;border:0;color:#9ab6ca;font-size:13px;text-align:left}.steps button:disabled{opacity:.75}.step-number{width:32px;height:32px;border-radius:50%;background:#18364d;display:grid;place-items:center;flex:none;font-weight:700;color:#b7d7eb}.steps button[aria-current=step]{color:white;font-weight:600}.steps button[aria-current=step] .step-number{border:1px solid #4385b1;background:#153c58;color:white}.steps button.is-done .step-number{background:#17493e;color:#72d4a6}
   .layout{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);align-items:start;gap:22px}.panel{background:#0b263b;border:1px solid #29465e;border-radius:12px;padding:24px;min-width:0}.summary{position:sticky;top:16px}.muted{color:#a1bdd1;margin:0 0 15px}.small{font-size:12px}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.choices.vertical{grid-template-columns:1fr}.choice{display:flex;align-items:center;gap:10px;padding:13px;border:1px solid #31516b;border-radius:12px;background:#0a2134;cursor:pointer;min-width:0}.choice:has(input:checked){border-color:#498bb6;background:#10354e}.choice input{accent-color:#159eff;flex:none;width:18px;height:18px}.choice span{display:grid;gap:3px;min-width:0}.choice small{color:#a0bed4;font-size:11px}.document{display:grid;gap:4px;background:#12364f;border-radius:8px;padding:12px;margin:12px 0 18px}.document span{font-size:11px;color:#a5c4db}.document strong{font-size:13px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fields .wide{grid-column:1/-1}.fields label,.observations{display:grid;gap:6px;min-width:0;font-size:13px;color:#c6ddec}.fields :is(input,select),textarea{width:100%;min-width:0;background:#061b2e;color:#f4faff;border:1px solid #41627b;border-radius:8px;padding:11px 12px}.fields input::placeholder,textarea::placeholder{color:#7796ae}select{color-scheme:dark}.observations{margin-top:16px}textarea{resize:vertical}#email-hint{color:#a8c9e1;font-size:11px}
   /* Integrated Commerce: fondo integrado, esquinas suaves y círculo de acción. */
-  .action{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;border-radius:12px;font-weight:600;min-height:44px;padding:7px 8px 7px 14px;background:rgba(21,158,255,.025);border:1px solid #355773;color:#d8e5f1;box-shadow:inset 0 1px 2px #ffffff08;transition:border-color .2s,background-color .2s,color .2s}.action.primary{background:rgba(21,158,255,.09);border-color:#3979a3;color:#f1f7fc}.action:hover:not(:disabled){border-color:#159eff;background-color:rgba(21,158,255,.15);color:white;text-decoration:none}.action-icon{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border:1px solid #159eff38;background:#159eff10;border-radius:50%;color:#9bcff0;font-size:15px;line-height:1}.next{width:100%;margin-top:23px}.text-button{display:inline-flex;align-items:center;border:0;background:transparent;color:#91c9f0;padding:9px 0;min-height:32px;font-size:12px;font-weight:600}.text-button:hover:not(:disabled){text-decoration:underline}.copy-address{margin-bottom:14px;font-size:12px}.review-card{border:1px solid #31516b;border-radius:12px;background:#0a2134;padding:15px;margin-top:13px}.review-card h3{margin:0}.review-heading{display:flex;justify-content:space-between;align-items:center}.review-copy{white-space:pre-line;overflow-wrap:anywhere;color:#c1d9e9;font-size:13px;margin-top:7px}.review-card .muted{margin:7px 0 0}.status{font-size:12px;color:#b9d0e1;margin:12px 0 0;overflow-wrap:anywhere}.status.error{color:#ffb59e}.success{overflow-wrap:anywhere}.success strong,.success h2{color:#72d4a6}.success p{color:#a8c6da}
-  .summary-products{max-height:310px;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}.summary-line{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid #29465e}.summary-thumb{width:54px;height:66px;background:#12364f;border:1px solid #29465e;border-radius:8px;object-fit:contain}.summary-line strong{font-size:12px;line-height:1.4;display:block;overflow-wrap:anywhere}.summary-line small{display:block;color:#a1bdd1;font-size:11px;margin-top:4px}.summary-line .stock-ok{color:#72d4a6}.summary-line .stock-error{color:#ffb59e}.coupon-summary{display:flex;align-items:start;justify-content:space-between;gap:8px;border-block:1px solid #31516b;padding:10px 0}.coupon-summary strong{font-size:13px;color:#72d4a6}.coupon-summary small{display:block;font-size:11px;color:#a1bdd1;overflow-wrap:anywhere}.coupon-summary.rejected strong{color:#ffb59e}.totals{margin:12px 0 0}.totals div{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0}.totals dt{color:#b0c8db}.totals dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}.totals #discount,.totals .free{color:#72d4a6}.totals .total{border-top:1px solid #31516b;margin-top:7px;padding-top:12px;flex-wrap:wrap;align-items:baseline}.total dt{font-weight:700;color:#f1f7fc}.total dd{font-size:24px;color:#55baff;font-variant-numeric:tabular-nums}.shipping-benefit{display:flex;gap:10px;align-items:center;margin:15px 0 0;padding:12px 0;border-top:1px solid #31516b;color:#72d4a6}.shipping-benefit svg{flex:none}.shipping-benefit strong{display:block;font-size:12px}.shipping-benefit small{display:block;color:#a9c4d7;font-size:11px}.support{border-top:1px solid #31516b;padding-top:12px;margin-top:12px;display:grid;gap:4px;font-size:12px;color:#a1bdd1}.empty{text-align:center;padding:36px}.empty p{color:#a1bdd1}footer{max-width:1160px;margin:0 auto;border-top:1px solid #24465e;padding:18px 24px;color:#91afc4;font-size:12px}#retry{margin-top:8px;width:100%}
+  .action{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;border-radius:12px;font-weight:600;min-height:44px;padding:7px 8px 7px 14px;background:rgba(21,158,255,.025);border:1px solid #355773;color:#d8e5f1;box-shadow:inset 0 1px 2px #ffffff08;transition:border-color .2s,background-color .2s,color .2s}.action.primary{background:rgba(21,158,255,.09);border-color:#3979a3;color:#f1f7fc}.action:hover:not(:disabled){border-color:#159eff;background-color:rgba(21,158,255,.15);color:white;text-decoration:none}#checkout-root .action-icon{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border:1px solid #159eff38;background:#159eff10;border-radius:50%;color:#9bcff0;font-size:15px;line-height:1}.next{width:100%;margin-top:23px}.text-button{display:inline-flex;align-items:center;border:0;background:transparent;color:#91c9f0;padding:9px 0;min-height:32px;font-size:12px;font-weight:600}.text-button:hover:not(:disabled){text-decoration:underline}.copy-address{margin-bottom:14px;font-size:12px}.review-card{border:1px solid #31516b;border-radius:12px;background:#0a2134;padding:15px;margin-top:13px}#checkout-root .review-card h3{margin:0}.review-heading{display:flex;justify-content:space-between;align-items:center}.review-copy{white-space:pre-line;overflow-wrap:anywhere;color:#c1d9e9;font-size:13px;margin-top:7px}.review-card .muted{margin:7px 0 0}.status{font-size:12px;color:#b9d0e1;margin:12px 0 0;overflow-wrap:anywhere}.status.error{color:#ffb59e}.success{overflow-wrap:anywhere}.success strong,#checkout-root .success h2{color:#72d4a6}.success p{color:#a8c6da}
+  .summary-products{max-height:310px;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}.summary-line{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid #29465e}.summary-thumb{width:54px;height:66px;background:#12364f;border:1px solid #29465e;border-radius:8px;object-fit:contain}.summary-line strong{font-size:12px;line-height:1.4;display:block;overflow-wrap:anywhere}.summary-line small{display:block;color:#a1bdd1;font-size:11px;margin-top:4px}.summary-line .stock-ok{color:#72d4a6}.summary-line .stock-error{color:#ffb59e}.coupon-summary{display:flex;align-items:start;justify-content:space-between;gap:8px;border-block:1px solid #31516b;padding:10px 0}.coupon-summary strong{font-size:13px;color:#72d4a6}.coupon-summary small{display:block;font-size:11px;color:#a1bdd1;overflow-wrap:anywhere}.coupon-summary.rejected strong{color:#ffb59e}.totals{margin:12px 0 0}.totals div{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0}.totals dt{color:#b0c8db}.totals dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}.totals #discount,.totals .free{color:#72d4a6}.totals .total{border-top:1px solid #31516b;margin-top:7px;padding-top:12px;flex-wrap:wrap;align-items:baseline}.total dt{font-weight:700;color:#f1f7fc}.total dd{font-size:24px;color:#55baff;font-variant-numeric:tabular-nums}.shipping-benefit{display:flex;gap:10px;align-items:center;margin:15px 0 0;padding:12px 0;border-top:1px solid #31516b;color:#72d4a6}.shipping-benefit svg{flex:none}.shipping-benefit strong{display:block;font-size:12px}.shipping-benefit small{display:block;color:#a9c4d7;font-size:11px}.support{border-top:1px solid #31516b;padding-top:12px;margin-top:12px;display:grid;gap:4px;font-size:12px;color:#a1bdd1}.empty{text-align:center;padding:36px}.empty p{color:#a1bdd1}#retry{margin-top:8px;width:100%}
   @media(max-width:800px){.layout{grid-template-columns:1fr}.summary{position:static}.summary-products{max-height:250px}.panel{padding:20px}.steps button{font-size:12px;flex-direction:column;text-align:center;gap:5px}}
-  @media(max-width:480px){#checkout-root{padding:24px 14px 35px}.header-inner{padding:15px 14px}.header-inner img{width:145px}.back-link{font-size:11px}.panel{padding:16px}.fields,.choices{grid-template-columns:1fr}.steps{padding:8px 3px;gap:3px}.steps button{font-size:11px}.total dd{font-size:21px}}
+  @media(max-width:480px){#checkout-root{padding:24px 14px 35px}.panel{padding:16px}.fields,.choices{grid-template-columns:1fr}.steps{padding:8px 3px;gap:3px}.steps button{font-size:11px}.total dd{font-size:21px}}
+  /* Acciones del flujo: naranja comercial, regreso azul y separación clara. */
+  #checkout-root .action { font-weight:600; }
+  #checkout-root a.action { color:#d8e5f1; }
+  #checkout-root .action.next {
+    min-height:48px;
+    background:#b74608;
+    border-color:#df641c;
+    color:#fff;
+  }
+  #checkout-root .action.next .action-icon {
+    background:rgba(255,255,255,.12);
+    border-color:rgba(255,255,255,.32);
+    color:#fff;
+  }
+  #checkout-root .action.next:hover:not(:disabled) {
+    background:#9e3906;
+    border-color:#ff8c45;
+  }
+  #checkout-root .action.next:focus-visible { outline-color:#ffb17a; }
+  #checkout-root .step-back {
+    display:flex;
+    justify-content:flex-start;
+    margin-top:18px;
+    padding-top:14px;
+    border-top:1px solid #29465e;
+  }
+  #checkout-root .back-action {
+    justify-content:flex-start;
+    gap:9px;
+    min-height:42px;
+    padding:6px 14px 6px 8px;
+    background:#0a2134;
+    border-color:#355773;
+    color:#b9d9ed;
+    font-size:13px;
+  }
+  #checkout-root .back-action:hover:not(:disabled) {
+    background:#10354e;
+    border-color:#159eff;
+    color:#fff;
+    text-decoration:none;
+  }
+  #checkout-root .back-action .action-icon { flex-basis:26px;width:26px;height:26px; }
+  @media(max-width:480px){#checkout-root .back-action{width:100%;justify-content:center}}
   @media(prefers-reduced-motion:reduce){.action{transition:none}}
 </style>

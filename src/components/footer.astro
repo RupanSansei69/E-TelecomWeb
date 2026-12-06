@@ -1,5 +1,10 @@
 ---
+interface Props {
+  fromCheckout?: boolean;
+}
+const { fromCheckout = false } = Astro.props;
 const year = new Date().getFullYear();
+const homeLink = (href: string) => fromCheckout ? "/" + href : href;
 
 const navegacion = [
   { nombre: "Inicio", href: "#inicio" },
@@ -50,7 +55,7 @@ const ubicaciones = [
 
         <nav aria-label="Navegación del pie de página">
           {navegacion.map((item) => (
-            <a href={item.href} class="footer-link">
+            <a href={fromCheckout && item.href === "#productos" ? "/productos" : homeLink(item.href)} class="footer-link">
               <svg
                 class="footer-radio-icon"
                 viewBox="0 0 24 24"
@@ -91,7 +96,7 @@ const ubicaciones = [
           ))}
         </div>
 
-        <a href="#contacto" class="footer-accent-link">
+        <a href={homeLink("#contacto")} class="footer-accent-link">
           Ver ubicaciones
           <svg
             viewBox="0 0 24 24"
@@ -120,7 +125,7 @@ const ubicaciones = [
           en soluciones de radiocomunicación.
         </p>
 
-        <a href="#contacto" class="footer-contact-button">
+        <a href={homeLink("#contacto")} class="footer-contact-button">
           Solicitar Cotización
           <svg
             viewBox="0 0 24 24"
@@ -148,7 +153,7 @@ const ubicaciones = [
         CONECTIVIDAD PARA OPERACIONES EXIGENTES
       </span>
 
-      <a href="#inicio" class="footer-back-top">
+      <a href={fromCheckout ? "#checkout-top" : "#inicio"} class="footer-back-top">
         Volver Arriba
         <svg
           viewBox="0 0 24 24"
