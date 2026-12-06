@@ -538,7 +538,10 @@ const categorias = [
                           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
                           <span>{disponible ? "Agregar al carrito" : "Compra sin confirmar"}</span>
                         </button>
-                        <button class="add-quote" type="button">+ Cotizar</button>
+                        <button class="add-quote" type="button">
+                          <span>Cotizar</span>
+                          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></svg>
+                        </button>
                       </div>
 
                     </div>
@@ -1661,13 +1664,11 @@ const categorias = [
 
               event.currentTarget as HTMLButtonElement;
 
-            button.textContent = "✓ Agregado";
-
-            setTimeout(() => {
-
-              button.textContent = "+ Cotizar";
-
-            }, 1200);
+            const label = button.querySelector("span");
+            if (label) {
+              label.textContent = "✓ Agregado";
+              setTimeout(() => { label.textContent = "Cotizar"; }, 1200);
+            }
 
           });
 
@@ -4086,8 +4087,8 @@ const categorias = [
 .product-bottom {
   margin-top: 0;
 }
-/* Tactical Matte — acabado sólido de los controles comerciales.
-   Conserva el lenguaje angular, naranja para compra y azul para cotizar. */
+/* Integrated Commerce — variante compacta de Glossy Capsule Integrated.
+   Misma familia visual del Header, adaptada al ancho y al fondo de las tarjetas. */
 .product-actions {
   display: flex;
   flex: 1 1 108px;
@@ -4096,119 +4097,99 @@ const categorias = [
   min-width: 0;
 }
 
+.product-card .product-details-btn,
 .product-bottom .product-actions :is(.add-cart, .add-quote) {
   --commerce-accent: #159eff;
-  --commerce-highlight: #9cdeff;
-  --commerce-frame: #285e82;
-  --commerce-fill: #0d2c44;
-  --commerce-hover: #123d5b;
+  --commerce-highlight: #9bdeff;
+  --commerce-frame: #355773;
+  --commerce-icon: #78bce9;
   --commerce-rgb: 21, 158, 255;
-  --commerce-cut: 9px;
   position: relative;
-  isolation: isolate;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 8px;
   width: 100%;
   min-width: 0;
   flex: none;
   height: auto;
   min-height: 44px;
-  padding: 8px 7px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: #dceeff;
+  padding: 7px 8px 7px 12px;
+  border: 1px solid var(--commerce-frame);
+  border-radius: 12px;
+  background: rgba(var(--commerce-rgb), .025);
+  color: #d8e5f1;
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
-  line-height: 1.25;
-  text-align: center;
+  line-height: 1.35;
+  text-align: left;
   cursor: pointer;
-  filter: none;
-  transition: filter .24s ease, transform .24s ease, color .24s ease;
+  box-shadow: inset 0 1px 2px #ffffff08;
+  transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+}
+
+.product-card .product-details-btn {
+  --commerce-frame: #304d63;
+  --commerce-icon: #8fb9d6;
+  color: #a8c9e1;
+  background: transparent;
+  min-height: 42px;
 }
 
 .product-bottom .product-actions .add-cart {
-  --commerce-accent: #ff791c;
-  --commerce-highlight: #ffc28c;
-  --commerce-frame: #ac602c;
-  --commerce-fill: #172f41;
-  --commerce-hover: #263c4c;
+  --commerce-accent: #ff6900;
+  --commerce-highlight: #ffbf8c;
+  --commerce-frame: #765138;
+  --commerce-icon: #e58c52;
   --commerce-rgb: 255, 105, 0;
-  color: #f5f8fb;
-  min-height: 48px;
+  min-height: 44px;
+  background: rgba(var(--commerce-rgb), .035);
 }
 
-.product-bottom .product-actions :is(.add-cart, .add-quote)::before,
-.product-bottom .product-actions :is(.add-cart, .add-quote)::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  clip-path: polygon(
-    0 0, calc(100% - var(--commerce-cut)) 0,
-    100% var(--commerce-cut), 100% 100%,
-    var(--commerce-cut) 100%, 0 calc(100% - var(--commerce-cut))
-  );
+.product-bottom .product-actions :is(.add-cart, .add-quote) > span {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: break-word;
 }
 
-.product-bottom .product-actions :is(.add-cart, .add-quote)::before {
-  inset: 0;
-  z-index: -2;
-  background: var(--commerce-frame);
-  transition: background-color .24s ease;
-}
-
-.product-bottom .product-actions :is(.add-cart, .add-quote)::after {
-  --commerce-cut: 8px;
-  inset: 1px;
-  z-index: -1;
-  background: var(--commerce-fill);
-  transition: background-color .24s ease;
-}
-
-.product-bottom .product-actions .add-cart svg {
-  flex: 0 0 24px;
-  width: 24px;
-  height: 24px;
-  padding: 4px;
-  box-sizing: border-box;
-  border: 1px solid rgba(255,105,0,.30);
-  border-radius: 5px;
-  background: rgba(255,105,0,.065);
-  color: #ff8a3d;
-  transition: color .24s ease, background .24s ease;
-}
-
-.product-bottom .product-actions .add-cart span {
+.product-card .product-details-btn > span:first-child {
   min-width: 0;
   overflow-wrap: break-word;
 }
 
-.product-bottom .product-actions :is(.add-cart, .add-quote):is(:hover, :focus-visible) {
+.product-card .product-details-btn > span:last-child,
+.product-bottom .product-actions :is(.add-cart, .add-quote) > svg {
+  order: 2;
+  flex: 0 0 27px;
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border: 1px solid rgba(var(--commerce-rgb), .22);
+  border-radius: 50%;
+  background: rgba(var(--commerce-rgb), .065);
+  color: var(--commerce-icon);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.product-bottom .product-actions :is(.add-cart, .add-quote) > svg {
+  padding: 5px;
+}
+
+.product-card .product-details-btn:is(:hover, :focus-visible),
+.product-bottom .product-actions :is(.add-cart, .add-quote):not(:disabled):is(:hover, :focus-visible) {
   color: #fff;
-  filter: drop-shadow(0 0 3px rgba(var(--commerce-rgb), .24));
-  transform: translateY(-1px);
+  border-color: var(--commerce-accent);
+  background-color: rgba(var(--commerce-rgb), .09);
+  transform: none;
+  filter: none;
 }
 
-.product-bottom .product-actions :is(.add-cart, .add-quote):is(:hover, :focus-visible)::before {
-  background: var(--commerce-accent);
-}
-
-.product-bottom .product-actions :is(.add-cart, .add-quote):is(:hover, :focus-visible)::after {
-  background: var(--commerce-hover);
-}
-
-.product-bottom .product-actions .add-cart:is(:hover, :focus-visible) svg {
-  color: #fff;
-  background: rgba(255,105,0,.17);
-}
-
-.product-bottom .product-actions :is(.add-cart, .add-quote):active {
-  transform: translateY(0);
-}
-
+.product-card .product-details-btn:focus-visible,
 .product-bottom .product-actions :is(.add-cart, .add-quote):focus-visible {
   outline: 2px solid var(--commerce-highlight);
   outline-offset: 3px;
@@ -4222,7 +4203,7 @@ const categorias = [
   min-width: 86px;
   padding: 2px;
   border: 1px solid rgba(85,154,197,.40);
-  border-radius: 5px;
+  border-radius: 12px;
   background: #071b2b;
   box-shadow: none;
   transition: border-color .24s ease, box-shadow .24s ease;
@@ -4286,16 +4267,11 @@ const categorias = [
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .product-card .product-details-btn,
   .product-bottom .product-actions :is(.add-cart, .add-quote),
-  .product-bottom .product-actions :is(.add-cart, .add-quote)::before,
-  .product-bottom .product-actions :is(.add-cart, .add-quote)::after,
-  .product-bottom .product-actions .add-cart svg,
   .product-bottom .quantity-control,
   .product-bottom .quantity-control button {
     transition: none;
-  }
-  .product-bottom .product-actions :is(.add-cart, .add-quote):is(:hover, :focus-visible) {
-    transform: none;
   }
 }
 .cart-drawer { border-left-color: rgba(255,105,0,.4); }
@@ -4524,8 +4500,6 @@ const categorias = [
 .product-card .commercial-delivery svg { color:#72b9e7; flex:none; }
 .product-card .product-details-btn { margin-top:0; }
 .product-bottom .product-actions .add-cart:disabled { cursor:not-allowed; opacity:.6; filter:none; transform:none; }
-.product-bottom .product-actions .add-cart:disabled::before { background:var(--commerce-frame); }
-.product-bottom .product-actions .add-cart:disabled::after { background:var(--commerce-fill); }
 
 /* Cupón compacto dentro del resumen comercial. */
 .cart-coupon { display:grid; gap:5px; margin:7px 0; }
