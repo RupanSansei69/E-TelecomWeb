@@ -37,9 +37,10 @@ export async function POST({ request }) {
     const sample = createDemoCommercialCatalog(productos);
     const coupon = evaluateVolumeCoupon(input.cupon, items, {
       code: import.meta.env.KAME_DEMO_COUPON_CODE,
+      email: import.meta.env.KAME_DEMO_COUPON_EMAIL,
       expiresAt: import.meta.env.KAME_DEMO_COUPON_EXPIRES_AT,
       productIds: (import.meta.env.KAME_DEMO_COUPON_PRODUCT_IDS || "").split(",").map(id => id.trim()).filter(Boolean)
-    });
+    }, Date.now(), input.preview !== undefined ? { correo: input.preview?.correoCupon } : null);
     const policy = getShippingPolicy(import.meta.env.WEB_FREE_SHIPPING);
     const pricing = { ...await priceCart(items, id => sample.get(id), "demo", coupon),
       despacho: { estado: policy.estado, costo: policy.costo } };
