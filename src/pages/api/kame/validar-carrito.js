@@ -1,6 +1,7 @@
 import productos from "../../../data/productos.json";
 import { createDemoCommercialCatalog } from "../../../lib/ecommerce/demo-commercial.mjs";
 import { evaluateVolumeCoupon } from "../../../lib/ecommerce/volume-coupon.mjs";
+import { getShippingPolicy, resolveDelivery } from "../../../lib/ecommerce/shipping-policy.mjs";
 import { validateCart, priceCart } from "../../../lib/kame/cart-pricing.mjs";
 import { createDemoOrderPreview } from "../../../lib/kame/order-preview.mjs";
 
@@ -39,10 +40,16 @@ export async function POST({ request }) {
       expiresAt: import.meta.env.KAME_DEMO_COUPON_EXPIRES_AT,
       productIds: (import.meta.env.KAME_DEMO_COUPON_PRODUCT_IDS || "").split(",").map(id => id.trim()).filter(Boolean)
     });
-    const pricing = await priceCart(items, id => sample.get(id), "demo", coupon);
+    const policy = getShippingPolicy(import.meta.env.WEB_FREE_SHIPPING);
+    const pricing = { ...await priceCart(items, id => sample.get(id), "demo", coupon),
+      despacho: { estado: policy.estado, costo: policy.costo } };
     if (input.preview !== undefined) {
       if (!pricing.validado || pricing.cupon?.estado === "rechazado") return json(pricing, 409);
-      return json({ ...pricing, borrador: createDemoOrderPreview(pricing, productos, input.preview) });
+      const delivery = resolveDelivery(policy, input.preview?.entrega);
+      if (delivery.costo !== 0) return json({ ...pricing, error: "DESPACHO_POR_CONFIRMAR" }, 409);
+      const borrador = createDemoOrderPreview(pricing, productos, input.preview);
+      return json({ ...pricing, borrador: { ...borrador, costoEntrega: delivery.costo,
+        pendientes: borrador.pendientes.filter(p => p !== "Costo de despacho") } });
     }
     return json(pricing);
   } catch {

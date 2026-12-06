@@ -4,6 +4,8 @@ import Header from "../../components/Header.astro";
 import ProductoModal from "../../components/ProductoModal.astro";
 import productos from "../../data/productos.json";
 import { createDemoCommercialCatalog } from "../../lib/ecommerce/demo-commercial.mjs";
+import { getShippingPolicy, isPhysicalProduct } from "../../lib/ecommerce/shipping-policy.mjs";
+const shippingPolicy = getShippingPolicy(import.meta.env.WEB_FREE_SHIPPING);
 
 // Los importes y existencias de prueba se muestran solo en desarrollo.
 const comercialDemo = import.meta.env.DEV;
@@ -360,6 +362,7 @@ const categorias = [
                   data-name={producto.nombre}
                   data-model-code={datos?.sku ?? ""}
                   data-model-name={producto.modelo ?? ""}
+                  data-price-net={precioNeto ?? ""}
 
                   data-category={producto.categoria}
 
@@ -439,6 +442,7 @@ const categorias = [
                           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="13" height="12" rx="1"/><path d="M15 9h4l3 4v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
                           <span>{disponible ? datos.plazoEntrega : "Plazo por confirmar"}</span>
                         </div>
+                        {disponible && shippingPolicy.freeShipping && isPhysicalProduct(producto) && <span class="commercial-free-shipping">Despacho gratuito</span>}
                       </div>
                     </div>
 
@@ -715,47 +719,48 @@ const categorias = [
     </aside>
 
 
-    <!-- CARRITO DE COMPRAS INDEPENDIENTE -->
-    <aside class="quote-drawer cart-drawer" id="cart-drawer" aria-label="Mi carrito de compras" aria-hidden="true" inert>
+    <!-- TACTICAL CHECKOUT — FASE 1: productos primero -->
+    <aside class="quote-drawer cart-drawer" id="cart-drawer" aria-label="Mi carrito de compras" aria-hidden="true" inert data-free-shipping={String(shippingPolicy.freeShipping)}>
       <div class="drawer-header">
-        <div><span class="section-kicker">SELECCIÓN DE COMPRA</span><h2>Mi carrito</h2></div>
+        <div>
+          <span class="section-kicker">SELECCIÓN DE COMPRA</span>
+          <h2>Mi carrito</h2>
+          <p id="cart-count-summary" class="cart-count-summary">0 productos</p>
+        </div>
         <button id="close-cart" class="close-drawer" type="button" aria-label="Cerrar carrito">×</button>
       </div>
-      <div id="cart-items" class="quote-items" aria-live="polite"></div>
-      <div class="cart-summary" aria-live="polite">
-  <div class="cart-summary-row">
-    <span>Productos diferentes</span>
-    <strong id="cart-products-total">0</strong>
-  </div>
-
-  <div class="cart-summary-row">
-    <span>Total de unidades</span>
-    <strong id="cart-units-total">0</strong>
-  </div>
-  <div class="cart-coupon">
-    <label for="cart-coupon-code">Cupón de descuento</label>
-    <div class="cart-coupon-controls">
-      <input id="cart-coupon-code" type="text" maxlength="64" autocomplete="off" placeholder="Ingresa tu código" />
-      <button id="cart-coupon-apply" type="button" disabled>Aplicar</button>
-      <button id="cart-coupon-remove" type="button" hidden>Quitar</button>
-    </div>
-    <span id="cart-coupon-status" role="status" aria-live="polite"></span>
-  </div>
-  <div class="cart-summary-row"><span>Subtotal neto</span><strong id="cart-subtotal">—</strong></div>
-  <div class="cart-summary-row cart-discount-row"><span>Descuento cupón</span><strong id="cart-discount">—</strong></div>
-  <div class="cart-summary-row"><span>Neto después de descuento</span><strong id="cart-net">—</strong></div>
-  <div class="cart-summary-row"><span>IVA (19%)</span><strong id="cart-tax">—</strong></div>
-  <div class="cart-summary-row"><span>Total productos</span><strong id="cart-grand-total">—</strong></div>
-  <p id="cart-pricing-status" role="status" aria-live="polite">Valida el carrito para consultar precios y disponibilidad.</p>
-</div>
+      <div id="cart-items" class="quote-items cart-product-list" aria-label="Productos seleccionados"></div>
+      <div class="cart-summary">
+        <details class="cart-coupon" id="cart-coupon-panel">
+          <summary>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4V8z"/><path d="M14 8v2m0 3v2m0 3v0"/></svg>
+            <span>¿Tienes un cupón de descuento?</span><span class="cart-coupon-chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="cart-coupon-body">
+            <label class="cart-sr-only" for="cart-coupon-code">Código de descuento</label>
+            <div class="cart-coupon-controls">
+              <input id="cart-coupon-code" type="text" maxlength="64" autocomplete="off" placeholder="Ingresa tu código" />
+              <button id="cart-coupon-apply" type="button" disabled>Aplicar</button>
+              <button id="cart-coupon-remove" type="button" hidden>Quitar</button>
+            </div>
+            <span id="cart-coupon-status" role="status" aria-live="polite"></span>
+          </div>
+        </details>
+        <div class="cart-summary-row"><span>Subtotal neto</span><strong id="cart-subtotal">—</strong></div>
+        <div class="cart-summary-row cart-discount-row" id="cart-discount-row" hidden><span>Descuento cupón</span><strong id="cart-discount">—</strong></div>
+        <div class="cart-summary-row" id="cart-net-row" hidden><span>Neto con descuento</span><strong id="cart-net">—</strong></div>
+        <div class="cart-summary-row"><span>IVA (19%)</span><strong id="cart-tax">—</strong></div>
+        <div class="cart-summary-row cart-shipping-row"><span>Despacho</span><strong id="cart-shipping-value">{shippingPolicy.freeShipping ? "Sin costo" : "Por confirmar"}</strong></div>
+        <div class="cart-summary-row cart-total-row"><span id="cart-total-label">{shippingPolicy.freeShipping ? "Total a pagar" : "Total productos"}</span><strong id="cart-grand-total">—</strong></div>
+        <p id="cart-pricing-status" role="status" aria-live="polite" hidden></p>
+        {comercialDemo && <p class="cart-demo-note">Simulación · precios y stock ficticios · sin cobros.</p>}
+      </div>
       <div class="drawer-footer">
+        <button type="button" id="cart-checkout" class="continue-btn" disabled>Continuar con la compra →</button>
         <div class="cart-utility-actions">
           <button type="button" id="cart-continue-shopping" class="cart-keep-shopping">Seguir comprando</button>
           <button type="button" id="cart-clear" class="cart-clear-button" disabled>Vaciar carrito</button>
         </div>
-        <p>Los totales no incluyen despacho. Las compras reales aún no están habilitadas.</p>
-        <button type="button" id="cart-validate" class="continue-btn" disabled>Validar precios y stock</button>
-        <button type="button" id="cart-checkout" class="continue-btn" disabled>Continuar al checkout de prueba →</button>
       </div>
     </aside>
     <dialog id="checkout-demo" class="checkout-demo" aria-labelledby="checkout-title">
@@ -788,11 +793,11 @@ const categorias = [
             <label>Comuna<input id="checkout-comuna" maxlength="80" /></label>
             <label>Ciudad<input id="checkout-city" maxlength="80" /></label>
           </div>
-          <p class="checkout-small">Sucursales y despacho pendientes de confirmación operativa. No se calcula el costo de envío.</p>
+          <p class="checkout-small" id="checkout-shipping-note">Retiro en sucursal sin costo. Disponibilidad de sucursal sujeta a confirmación.</p>
         </fieldset>
         <fieldset><legend id="checkout-summary-legend">3. Resumen de prueba</legend>
           <p id="checkout-items-summary"></p>
-          <div class="checkout-totals"><span>Subtotal neto</span><strong id="checkout-subtotal">—</strong><span>Descuento cupón</span><strong id="checkout-discount">—</strong><span>Neto después de descuento</span><strong id="checkout-net">—</strong><span>IVA (19%)</span><strong id="checkout-tax">—</strong><span>Total productos</span><strong id="checkout-total">—</strong></div>
+          <div class="checkout-totals"><span>Subtotal neto</span><strong id="checkout-subtotal">—</strong><span>Descuento cupón</span><strong id="checkout-discount">—</strong><span>Neto después de descuento</span><strong id="checkout-net">—</strong><span>IVA (19%)</span><strong id="checkout-tax">—</strong><span>Entrega</span><strong id="checkout-shipping-value">—</strong><span>Total a pagar</span><strong id="checkout-total">—</strong></div>
         </fieldset>
         <p id="checkout-status" role="status" aria-live="polite"></p>
         <button type="submit" id="checkout-submit" class="continue-btn">Generar borrador de pedido de prueba</button>
@@ -1956,8 +1961,8 @@ const categorias = [
         } catch { return []; }
       }
       let cart: CartItem[] = readCart();
-      type PricedLine = { id: string; cantidad: number; estado: string; precioNeto?: number; stockDisponible?: number; subtotal?: number; descuento?: number };
-      type PricingResult = { fuente: string; lineas: PricedLine[]; validado: boolean; totales: { neto: number; iva: number; total: number; subtotalNeto?: number; descuento?: number } | null; cupon?: { estado: "aplicado" | "rechazado"; mensaje: string }; borrador?: { referencia: string; estado: string; enviadoERP: boolean; persistido: boolean } };
+      type PricedLine = { id: string; cantidad: number; estado: string; precioNeto?: number; stockDisponible?: number; subtotal?: number; descuento?: number; sku?: string | null };
+      type PricingResult = { fuente: string; lineas: PricedLine[]; validado: boolean; totales: { neto: number; iva: number; total: number; subtotalNeto?: number; descuento?: number } | null; cupon?: { estado: "aplicado" | "rechazado"; mensaje: string }; despacho?: { estado: "gratis" | "por_confirmar"; costo: number | null }; borrador?: { referencia: string; estado: string; enviadoERP: boolean; persistido: boolean } };
       let cartPricing: PricingResult | null = null;
       // Solo el servidor decide si corresponde aplicar un cupón.
       let activeCoupon = "";
@@ -1965,13 +1970,16 @@ const categorias = [
       const couponApply = document.getElementById("cart-coupon-apply") as HTMLButtonElement | null;
       const couponRemove = document.getElementById("cart-coupon-remove") as HTMLButtonElement | null;
       const couponStatus = document.getElementById("cart-coupon-status");
+      const couponPanel = document.getElementById("cart-coupon-panel") as HTMLDetailsElement | null;
+      const cartDrawer = document.getElementById("cart-drawer");
+      const cardsById = new Map(Array.from(document.querySelectorAll<HTMLElement>(".product-card")).map(card => [card.dataset.id, card]));
       let validationVersion = 0;
       let validationController: AbortController | null = null;
       let cartValidationTimer: number | undefined;
       const clp = new Intl.NumberFormat("es-CL", { style: "currency", currency: "CLP", maximumFractionDigits: 0 });
       function setPricingStatus(message: string) {
         const status = document.getElementById("cart-pricing-status");
-        if (status) status.textContent = message;
+        if (status) { status.textContent = message; status.hidden = !message; }
       }
       function resetPricing() {
         if (cartValidationTimer !== undefined) window.clearTimeout(cartValidationTimer);
@@ -1980,7 +1988,7 @@ const categorias = [
         validationController?.abort();
         validationController = null;
         cartPricing = null;
-        setPricingStatus("Valida el carrito para consultar precios y disponibilidad.");
+        setPricingStatus(cart.length ? "Actualizando compra…" : "");
       }
       function scheduleCartValidation() {
         if (cartValidationTimer !== undefined) window.clearTimeout(cartValidationTimer);
@@ -1993,10 +2001,8 @@ const categorias = [
         const version = validationVersion;
         const controller = new AbortController();
         validationController = controller;
-        const button = document.getElementById("cart-validate") as HTMLButtonElement | null;
         renderCart();
-        if (button) button.disabled = true;
-        setPricingStatus("Consultando precios y disponibilidad…");
+        setPricingStatus("Actualizando precios y stock…");
         try {
           const response = await fetch("/api/kame/validar-carrito", {
             method: "POST", headers: { "Content-Type": "application/json" },
@@ -2009,11 +2015,10 @@ const categorias = [
           if (version !== validationVersion) return;
           if (!Array.isArray(data.lineas) || !["demo", "erp"].includes(data.fuente)) throw new Error("INVALID_RESPONSE");
           cartPricing = data;
-          const prefix = data.fuente === "demo" ? "SIMULACIÓN — precios y stock ficticios. " : "";
-          setPricingStatus(prefix + (data.validado ? "Carrito validado; no reserva existencias." : "Revisa los artículos sin datos o con stock insuficiente."));
+          setPricingStatus(data.validado ? "" : "Revisa la disponibilidad de tus productos.");
         } catch {
           if (version !== validationVersion) return;
-          setPricingStatus("Consulta comercial no disponible. No se puede confirmar la compra.");
+          setPricingStatus("No pudimos actualizar tu compra. Intenta abrir el carrito nuevamente.");
         } finally {
           if (version === validationVersion) {
             validationController = null;
@@ -2021,7 +2026,6 @@ const categorias = [
           }
         }
       }
-      document.getElementById("cart-validate")?.addEventListener("click", () => { void validateCommercialCart(); });
       function applyCoupon() {
         const code = couponInput?.value.trim().toUpperCase() || "";
         if (!cart.length || !code) return;
@@ -2038,7 +2042,7 @@ const categorias = [
         if (cart.length) void validateCommercialCart(); else { resetPricing(); renderCart(); }
       });
       function saveCart() {
-        if (!cart.length) { activeCoupon = ""; if (couponInput) couponInput.value = ""; }
+        if (!cart.length) { activeCoupon = ""; if (couponInput) couponInput.value = ""; if (couponPanel) couponPanel.open = false; }
         try { localStorage.setItem(cartKey, JSON.stringify(cart)); } catch {}
         resetPricing();
         renderCart();
@@ -2056,23 +2060,14 @@ const categorias = [
         const container = document.getElementById("cart-items");
         const counter = document.getElementById("header-cart-count");
         const total = cart.reduce((sum, item) => sum + item.cantidad, 0);
-        const productsTotal = document.getElementById("cart-products-total");
-        const unitsTotal = document.getElementById("cart-units-total");
-
-        if (productsTotal) {
-          productsTotal.textContent = String(cart.length);
-        }
-
-        if (unitsTotal) {
-          unitsTotal.textContent = String(total);
-        }
+        const countSummary = document.getElementById("cart-count-summary");
+        if (countSummary) countSummary.textContent = cart.length + (cart.length === 1 ? " producto" : " productos") + " · " + total + (total === 1 ? " unidad" : " unidades");
         if (counter) { counter.textContent = String(total); counter.hidden = total === 0; }
         const clearButton = document.getElementById("cart-clear") as HTMLButtonElement | null;
         if (clearButton) clearButton.disabled = cart.length === 0;
-        const validateButton = document.getElementById("cart-validate") as HTMLButtonElement | null;
-        if (validateButton) validateButton.disabled = !cart.length || validationController !== null;
         const checkoutButton = document.getElementById("cart-checkout") as HTMLButtonElement | null;
         if (checkoutButton) checkoutButton.disabled = !(cartPricing?.fuente === "demo" && cartPricing.validado && cartPricing.totales && (!activeCoupon || cartPricing.cupon?.estado === "aplicado")) || validationController !== null;
+        if (couponPanel) { couponPanel.hidden = !cart.length; if (activeCoupon) couponPanel.open = true; }
         if (couponInput) couponInput.disabled = !cart.length || validationController !== null;
         if (couponApply) couponApply.disabled = !cart.length || !couponInput?.value.trim() || validationController !== null;
         if (couponRemove) { couponRemove.hidden = !activeCoupon; couponRemove.disabled = validationController !== null; }
@@ -2081,12 +2076,21 @@ const categorias = [
           couponStatus.dataset.state = cartPricing?.cupon?.estado || "";
         }
         const totals = cartPricing?.totales;
+        const hasDiscount = (totals?.descuento ?? 0) > 0;
+        for (const id of ["cart-discount-row", "cart-net-row"]) { const row = document.getElementById(id); if (row) row.hidden = !hasDiscount; }
+        const freeShipping = cartPricing?.despacho ? cartPricing.despacho.estado === "gratis" : cartDrawer?.dataset.freeShipping === "true";
+        const shippingValue = document.getElementById("cart-shipping-value");
+        if (shippingValue) { shippingValue.textContent = freeShipping ? "Sin costo" : "Por confirmar"; shippingValue.classList.toggle("is-free", freeShipping); }
+        const totalLabel = document.getElementById("cart-total-label");
+        if (totalLabel) totalLabel.textContent = freeShipping ? "Total a pagar" : "Total productos";
         const amounts = [["cart-subtotal", totals ? totals.subtotalNeto ?? totals.neto : undefined], ["cart-discount", totals ? -(totals.descuento ?? 0) : undefined], ["cart-net", totals?.neto], ["cart-tax", totals?.iva], ["cart-grand-total", totals?.total]] as const;
         for (const [id, value] of amounts) {
           const el = document.getElementById(id);
           if (el) el.textContent = typeof value === "number" ? clp.format(value) : "—";
         }
         if (!container) return;
+        const scroll = container.scrollTop;
+        const focused = container.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.cartControl : undefined;
         container.replaceChildren();
         if (!cart.length) {
           const empty = document.createElement("p");
@@ -2098,43 +2102,58 @@ const categorias = [
         cart.forEach(item => {
           const product = catalog.find(p => p.id === item.id);
           if (!product) return;
-          const row = document.createElement("div"); row.className = "quote-row";
-          const thumb = document.createElement("div"); thumb.className = "quote-thumbnail";
+          const row = document.createElement("article"); row.className = "cart-product-row";
+          const thumb = document.createElement("div"); thumb.className = "cart-product-thumb";
           const img = document.createElement("img"); img.src = product.imagen; img.alt = product.nombre; img.loading = "lazy";
           img.addEventListener("error", () => { img.style.display = "none"; });
           thumb.append(img);
-          const details = document.createElement("div"); details.className = "quote-details";
-          const name = document.createElement("strong"); name.className = "quote-product-name"; name.textContent = product.nombre;
-          const qty = document.createElement("span"); qty.className = "quote-product-quantity"; qty.textContent = `${item.cantidad} unidad(es)`;
-          details.append(name, qty);
+          const details = document.createElement("div"); details.className = "cart-product-details";
+          const name = document.createElement("strong"); name.className = "cart-product-name"; name.textContent = product.nombre;
           const line = cartPricing?.lineas.find(l => l.id === item.id);
-          if (line) {
-            const price = document.createElement("span"); price.className = "quote-product-quantity";
-            price.classList.add("cart-line-price");
-            price.textContent = line.estado === "sin_datos" ? "Precio no disponible" : `${cartPricing?.fuente === "demo" ? "Demo: " : ""}${clp.format(line.precioNeto ?? 0)} neto/u · Subtotal: ${clp.format(line.subtotal ?? 0)}`;
-            const stock = document.createElement("span");
-            stock.className = "cart-line-stock " + (line.estado === "disponible" ? "cart-stock-ok" : "cart-stock-error");
-            stock.textContent = line.estado === "sin_datos" ? "Disponibilidad sin confirmar" : line.estado === "disponible" ? `Disponible: ${line.stockDisponible} unidad(es)` : `Stock insuficiente: ${line.stockDisponible} unidad(es)`;
-            details.append(price, stock);
-            if (line.descuento && line.descuento > 0) {
-              const discount = document.createElement("span");
-              discount.className = "cart-line-stock cart-stock-ok";
-              discount.textContent = "Descuento: −" + clp.format(line.descuento);
-              details.append(discount);
-            }
-          }
-          const actions = document.createElement("div"); actions.className = "quote-actions";
-          const makeButton = (symbol: string, label: string, fn: () => void) => {
+          const sku = document.createElement("span"); sku.className = "cart-product-sku";
+          sku.textContent = "SKU: " + (line?.sku || cardsById.get(item.id)?.dataset.modelCode || "XXX.XXX");
+          const price = document.createElement("span"); price.className = "cart-product-price";
+          const rawPrice = cardsById.get(item.id)?.dataset.priceNet;
+          const provisional = rawPrice ? Number(rawPrice) : NaN;
+          const unitPrice = line?.estado !== "sin_datos" && typeof line?.precioNeto === "number" ? line.precioNeto : !line && Number.isSafeInteger(provisional) && provisional > 0 ? provisional : null;
+          price.textContent = unitPrice !== null ? clp.format(unitPrice) + " + IVA / unidad" : "Precio por confirmar";
+          const stock = document.createElement("span");
+          stock.className = "cart-line-stock " + (line?.estado === "disponible" ? "cart-stock-ok" : line && line.estado !== "disponible" ? "cart-stock-error" : "cart-stock-pending");
+          stock.textContent = !line ? "Disponibilidad por confirmar" : line.estado === "disponible" ? "● Disponible · " + line.stockDisponible + " u." : line.estado === "stock_insuficiente" ? "Stock insuficiente · " + line.stockDisponible + " u." : "Disponibilidad por confirmar";
+          details.append(name, sku, stock, price);
+          const actions = document.createElement("div"); actions.className = "cart-product-actions";
+          const quantity = document.createElement("div"); quantity.className = "cart-quantity";
+          const makeButton = (symbol: string, action: string, fn: () => void) => {
             const btn = document.createElement("button"); btn.type = "button"; btn.textContent = symbol;
-            btn.setAttribute("aria-label", `${label}: ${product.nombre}`); btn.addEventListener("click", fn); return btn;
+            btn.dataset.cartControl = item.id + ":" + action;
+            btn.setAttribute("aria-label", action + ": " + product.nombre);
+            btn.addEventListener("click", fn); return btn;
           };
-          actions.append(
-            makeButton("−", "Reducir", () => { item.cantidad--; if (item.cantidad === 0) cart = cart.filter(i => i.id !== item.id); saveCart(); }),
-            makeButton("+", "Aumentar", () => { item.cantidad = Math.min(999, item.cantidad + 1); saveCart(); }),
-            makeButton("×", "Eliminar", () => { cart = cart.filter(i => i.id !== item.id); saveCart(); })
-          );
-          row.append(thumb, details, actions); container.append(row);
+          const count = document.createElement("span"); count.className = "cart-quantity-value"; count.textContent = String(item.cantidad);
+          count.setAttribute("aria-label", "Cantidad: " + item.cantidad);
+          const minus = makeButton("−", "Reducir cantidad", () => { if (item.cantidad > 1) { item.cantidad--; saveCart(); } });
+          minus.disabled = item.cantidad <= 1;
+          const plus = makeButton("+", "Aumentar cantidad", () => { item.cantidad = Math.min(999, item.cantidad + 1); saveCart(); });
+          plus.disabled = item.cantidad >= 999;
+          quantity.append(minus, count, plus);
+          const lineTotal = document.createElement("strong"); lineTotal.className = "cart-product-subtotal";
+          lineTotal.textContent = typeof line?.subtotal === "number" ? clp.format(line.subtotal) : unitPrice !== null ? clp.format(unitPrice * item.cantidad) : "—";
+          lineTotal.title = "Subtotal neto" + (line?.descuento ? " con descuento" : "");
+          if (line?.descuento) {
+            const discount = document.createElement("span"); discount.className = "cart-product-discount";
+            discount.textContent = "Cupón: −" + clp.format(line.descuento);
+            details.append(discount);
+          }
+          actions.append(quantity, lineTotal); details.append(actions);
+          const remove = makeButton("×", "Eliminar producto", () => { cart = cart.filter(i => i.id !== item.id); saveCart(); });
+          remove.className = "cart-remove-product"; remove.title = "Eliminar producto";
+          row.append(thumb, details, remove); container.append(row);
         });
+        container.scrollTop = scroll;
+        if (focused) {
+          const next = Array.from(container.querySelectorAll<HTMLButtonElement>("[data-cart-control]")).find(button => button.dataset.cartControl === focused && !button.disabled);
+          next?.focus({ preventScroll: true });
+        }
       }
       function toggleCart(open: boolean) {
         const drawer = document.getElementById("cart-drawer");
@@ -2148,7 +2167,7 @@ const categorias = [
         button?.setAttribute("aria-expanded", String(open));
         if (overlay) overlay.hidden = !open;
         document.body.classList.toggle("drawer-open", open);
-        if (open) { resetPricing(); renderCart(); scheduleCartValidation(); }
+        if (open) { if (couponPanel && !activeCoupon) couponPanel.open = false; resetPricing(); renderCart(); scheduleCartValidation(); }
         else if (cartValidationTimer !== undefined) { window.clearTimeout(cartValidationTimer); cartValidationTimer = undefined; }
       }
       document.getElementById("header-open-cart")?.addEventListener("click", () => toggleCart(true));
@@ -2221,6 +2240,7 @@ const categorias = [
         const shipping = field("checkout-delivery")?.value === "despacho";
         toggleCheckoutFields("checkout-shipping", shipping, ["checkout-address","checkout-comuna","checkout-city"]);
         toggleCheckoutFields("checkout-branch-wrap", !shipping, ["checkout-branch"]);
+        checkoutSummary();
       }
       function checkoutSummary() {
         const totals = cartPricing?.fuente === "demo" && cartPricing.validado && (!activeCoupon || cartPricing.cupon?.estado === "aplicado") ? cartPricing.totales : null;
@@ -2229,8 +2249,12 @@ const categorias = [
         setCheckoutText("checkout-discount", totals ? clp.format(-(totals.descuento ?? 0)) : "—");
         setCheckoutText("checkout-net", totals ? clp.format(totals.neto) : "—");
         setCheckoutText("checkout-tax", totals ? clp.format(totals.iva) : "—");
-        setCheckoutText("checkout-total", totals ? clp.format(totals.total) : "—");
-        return totals;
+        const shipping = field("checkout-delivery")?.value === "despacho";
+        const free = !shipping || (cartPricing?.despacho ? cartPricing.despacho.estado === "gratis" : cartDrawer?.dataset.freeShipping === "true");
+        setCheckoutText("checkout-shipping-value", free ? "Sin costo" : "Por confirmar");
+        setCheckoutText("checkout-shipping-note", shipping ? (free ? "Despacho sin costo de tus productos. Cobertura sujeta a confirmación." : "Tarifa de despacho por confirmar; elige retiro para continuar esta prueba.") : "Retiro en sucursal sin costo. Disponibilidad de sucursal sujeta a confirmación.");
+        setCheckoutText("checkout-total", totals && free ? clp.format(totals.total) : "—");
+        return totals && free ? totals : null;
       }
       field("checkout-type")?.addEventListener("change", () => {
         const documentField = field("checkout-document");
@@ -2240,8 +2264,9 @@ const categorias = [
       for (const id of ["checkout-document","checkout-delivery"]) field(id)?.addEventListener("change", updateCheckoutFields);
       checkoutForm?.addEventListener("input", () => setCheckoutText("checkout-status", ""));
       document.getElementById("cart-checkout")?.addEventListener("click", () => {
-        if (!checkoutDialog || checkoutDialog.open || !checkoutSummary()) return;
+        if (!checkoutDialog || checkoutDialog.open) return;
         checkoutForm?.reset();
+        if (!checkoutSummary()) return;
         updateCheckoutFields();
         setCheckoutText("checkout-status", "");
         checkoutDialog.showModal();
@@ -2268,6 +2293,7 @@ const categorias = [
         if (!submit || submit.disabled) return;
         submit.disabled = true;
         const before = checkoutSummary();
+        if (!before) { submit.disabled = false; setCheckoutText("checkout-status", "Revisa la disponibilidad y el método de entrega."); return; }
         setCheckoutText("checkout-status", "Revalidando precios y stock de prueba…");
         try {
           const tipo = field("checkout-type")?.value ?? "";
@@ -4167,7 +4193,7 @@ const categorias = [
   padding: 0;
   border-inline: 1px solid rgba(85,154,197,.18);
   border-radius: 0;
-  font-family: 'Oxanium', Inter, Arial, sans-serif;
+  font-family: inherit;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -4424,7 +4450,7 @@ const categorias = [
 .product-card .commercial-status.is-in-stock, .product-card .commercial-stock.is-in-stock { color:#72d4a6; }
 .product-card .commercial-demo {
   color:#9aafbd; border:1px solid #365369; border-radius:3px; padding:2px 5px;
-  font:600 9px 'Oxanium',Inter,Arial,sans-serif; letter-spacing:.7px;
+  font:600 9px Inter,'Segoe UI',Arial,sans-serif; letter-spacing:.7px;
 }
 .product-card .commercial-price { display:grid; gap:4px; }
 .product-card .commercial-kicker { color:#9cbace; font-size:10px; line-height:1.35; }
@@ -4441,7 +4467,7 @@ const categorias = [
 }
 .product-card .commercial-meta-row > :last-child { color:#d7e9f6; font-weight:600; overflow-wrap:anywhere; }
 .product-card .commercial-meta-row > .commercial-stock.is-in-stock { color:#72d4a6; }
-.product-card .commercial-code { font-family:'Oxanium',Inter,Arial,sans-serif; }
+.product-card .commercial-code { font-family:inherit; }
 .product-card .commercial-delivery { display:flex; align-items:center; gap:7px; color:#b2cbdd; font-size:11px; line-height:1.45; }
 .product-card .commercial-delivery svg { color:#72b9e7; flex:none; }
 .product-card .product-details-btn { margin-top:0; }
@@ -4463,4 +4489,63 @@ const categorias = [
 #cart-coupon-status:empty { display:none; }
 #cart-coupon-status[data-state="aplicado"], .cart-discount-row strong, #checkout-discount { color:#72d4a6; }
 #cart-coupon-status[data-state="rechazado"] { color:#ffc18a; }
+/* Tactical Checkout Fase 1 — solo carrito, no panel de cotización. */
+.cart-drawer { width:min(490px,100%); font-family:Inter,"Segoe UI",Arial,sans-serif; overflow-y:auto; overscroll-behavior:contain; }
+.cart-drawer .drawer-header { flex:0 0 auto; padding:16px 20px 12px; gap:12px; }
+.cart-drawer .drawer-header h2 { margin:5px 0 0; font-size:23px; }
+.cart-count-summary { margin:5px 0 0; font-size:12px; color:#9fbcd0; }
+.cart-drawer .cart-product-list { flex:1 0 190px; min-height:190px; overflow-y:auto; overscroll-behavior:contain; padding:4px 20px 12px; }
+.cart-drawer :global(.cart-product-row) { display:grid; grid-template-columns:68px minmax(0,1fr) 28px; align-items:start; gap:10px; padding:14px 0; border-bottom:1px solid #24465c; }
+.cart-drawer :global(.cart-product-thumb) { display:grid; place-items:center; height:84px; border:1px solid #284c64; background:#0c2a40; border-radius:7px; overflow:hidden; }
+.cart-drawer :global(.cart-product-thumb img) { display:block; width:92%; height:92%; object-fit:contain; }
+.cart-drawer :global(.cart-product-details) { display:grid; gap:5px; min-width:0; }
+.cart-drawer :global(.cart-product-name) { color:#f5f9fc; font-size:13px; font-weight:650; line-height:1.4; overflow-wrap:anywhere; }
+.cart-drawer :global(.cart-product-sku) { color:#96b1c6; font-size:11px; overflow-wrap:anywhere; }
+.cart-drawer :global(.cart-product-price) { color:#c4e0f4; font-size:12px; font-weight:600; line-height:1.4; }
+.cart-drawer :global(.cart-stock-pending) { color:#a8bfd0; }
+.cart-drawer :global(.cart-product-discount) { color:#72d4a6; font-size:11px; }
+.cart-drawer :global(.cart-product-actions) { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:7px; margin-top:3px; }
+.cart-drawer :global(.cart-quantity) { display:flex; align-items:center; min-height:32px; border:1px solid #365773; border-radius:5px; background:#0d2c44; }
+.cart-drawer :global(.cart-quantity button) { width:30px; min-height:32px; border:0; background:transparent; color:#a4d2f1; font-size:17px; cursor:pointer; }
+.cart-drawer :global(.cart-quantity button:disabled) { opacity:.35; cursor:not-allowed; }
+.cart-drawer :global(.cart-quantity button:not(:disabled):hover) { background:#164366; color:white; }
+.cart-drawer :global(.cart-quantity-value) { min-width:30px; padding:0 4px; text-align:center; font-size:12px; color:#fff; font-weight:600; font-variant-numeric:tabular-nums; }
+.cart-drawer :global(.cart-product-subtotal) { color:#f1f7fc; font-size:14px; font-weight:700; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.cart-drawer :global(.cart-remove-product) { width:28px; height:32px; color:#99b6ca; border:0; background:transparent; font-size:23px; cursor:pointer; }
+.cart-drawer :global(.cart-remove-product:hover) { color:#ffad8a; }
+.cart-drawer :global(button:focus-visible) { outline:2px solid #9cdeff; outline-offset:2px; }
+.cart-drawer .cart-summary { padding:9px 20px 8px; }
+.cart-drawer .cart-summary-row[hidden], .cart-drawer .cart-coupon[hidden], .cart-drawer #cart-pricing-status[hidden] { display:none; }
+.cart-drawer .cart-summary-row { font-size:12px; padding:4px 0; gap:8px; }
+.cart-drawer .cart-total-row { border-top:1px solid #33566e; margin-top:5px; padding-top:9px; font-weight:700; color:#e9f5ff; }
+.cart-drawer .cart-total-row strong { font-family:inherit; font-size:22px; }
+.cart-shipping-row strong.is-free, .commercial-free-shipping { color:#72d4a6; }
+.commercial-free-shipping { font-size:11px; font-weight:600; padding-left:24px; }
+.cart-drawer .cart-coupon { display:block; margin:0 0 7px; border-bottom:1px solid #294b62; padding:0 0 7px; }
+.cart-coupon summary { display:flex; align-items:center; gap:7px; list-style:none; color:#a4d7ff; font-size:12px; font-weight:600; cursor:pointer; min-height:28px; }
+.cart-coupon summary::-webkit-details-marker { display:none; }
+.cart-coupon-chevron { margin-left:auto; font-size:17px; }
+.cart-coupon[open] .cart-coupon-chevron { transform:rotate(180deg); }
+.cart-coupon-body { padding-top:6px; display:grid; gap:5px; }
+.cart-sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+.cart-drawer #cart-pricing-status { font-size:11px; margin:4px 0 0; line-height:1.35; }
+.cart-demo-note { margin:5px 0 0; color:#91a9bb; font-size:10px; line-height:1.35; }
+.cart-drawer .drawer-footer { padding:10px 20px 13px; }
+.cart-drawer #cart-checkout { min-height:43px; font:600 13px/1.3 Inter,"Segoe UI",Arial,sans-serif; background:#107cc7; }
+.cart-drawer #cart-checkout:hover:not(:disabled) { background:#159eff; }
+.cart-drawer .cart-utility-actions { margin:6px 0 0; justify-content:space-between; }
+.cart-drawer .cart-utility-actions button { flex:0 1 auto; background:transparent; border:0; padding:6px 0; min-height:30px; }
+.cart-drawer .cart-utility-actions .cart-keep-shopping { color:#a4d7ff; }
+.cart-drawer .cart-utility-actions .cart-clear-button { color:#bba69b; }
+.cart-drawer .cart-utility-actions button:hover:not(:disabled) { background:transparent; text-decoration:underline; }
+.checkout-demo { font-family:Inter,"Segoe UI",Arial,sans-serif; }
+@media(max-width:430px) {
+  .cart-drawer .drawer-header,.cart-drawer .cart-summary,.cart-drawer .drawer-footer { padding-inline:15px; }
+  .cart-drawer .cart-product-list { padding-inline:15px; }
+  .cart-drawer :global(.cart-product-row) { grid-template-columns:58px minmax(0,1fr) 25px; gap:8px; }
+}
+@media(max-height:650px) {
+  .cart-drawer .cart-product-list { flex:1 0 180px; min-height:180px; }
+  .cart-drawer .drawer-header { padding-block:10px; }
+}
 </style>
