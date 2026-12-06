@@ -352,7 +352,7 @@ const categorias = [
                 <h3 id="volume-benefit-title">¡Compra más, ahorra más!</h3>
                 <p>¿Necesitas varios productos? Envíanos tu solicitud de cotización con los productos y cantidades que requieres. Según la evaluación comercial, podrás recibir en tu correo un cupón personalizado de descuento con vigencia limitada, para utilizar en nuestra tienda online.</p>
                 <div class="volume-benefit-actions">
-                  <a class="volume-benefit-link" href="mailto:ventas@e-telecom.cl?subject=Solicitud%20de%20descuento%20por%20volumen">Solicitar descuento <span aria-hidden="true">↗</span></a>
+                  <a class="volume-benefit-link" href="/?motivo=descuento-volumen#solicitud-comercial">Solicitar descuento <span aria-hidden="true">↗</span></a>
                   <a class="volume-benefit-email" href="mailto:ventas@e-telecom.cl">ventas@e-telecom.cl</a>
                 </div>
                 <small>Beneficio sujeto a evaluación comercial, productos, cantidades y vigencia del cupón. Emisión y aplicación online en preparación.</small>
@@ -766,7 +766,7 @@ const categorias = [
             <div class="cart-volume-benefit">
               <strong>¿Necesitas comprar grandes cantidades?</strong>
               <p>Solicita un cupón personalizado enviando tu cotización con productos y cantidades. Si se aprueba, recibirás el código y su vigencia en tu correo.</p>
-              <a href="mailto:ventas@e-telecom.cl?subject=Solicitud%20de%20descuento%20por%20volumen">ventas@e-telecom.cl <span aria-hidden="true">↗</span></a>
+              <a href="/?motivo=descuento-volumen#solicitud-comercial">Solicitar descuento <span aria-hidden="true">↗</span></a><span class="cart-benefit-email"> · ventas@e-telecom.cl</span>
             </div>
           </div>
         </details>
@@ -4623,5 +4623,6 @@ const categorias = [
 .cart-volume-benefit strong { color:#ffb17a; font-size:11px; line-height:1.4; }
 .cart-volume-benefit p { color:#aec8da; font-size:11px; margin:3px 0; line-height:1.45; }
 .cart-volume-benefit a { font-size:11px; }
+.cart-benefit-email { color:#a1b9cc; font-size:11px; overflow-wrap:anywhere; }
 @media(max-width:430px) { .volume-benefit { padding:13px; gap:9px; } .volume-benefit-icon { width:33px;height:33px;flex-basis:33px; } .volume-benefit-icon svg { width:22px;height:22px; } .volume-benefit h3 { font-size:16px; } }
 </style>

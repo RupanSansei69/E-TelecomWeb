@@ -371,7 +371,7 @@ const direccionesUrl = (direccion: string) =>
 
       <!-- COLUMNA DERECHA: FORMULARIO -->
 
-      <div class="contacto-form-wrapper reveal-contacto">
+      <div id="solicitud-comercial" class="contacto-form-wrapper reveal-contacto">
 
         <div class="form-card">
 
@@ -555,6 +555,8 @@ const direccionesUrl = (direccion: string) =>
                   <option value="" disabled selected>
                     Selecciona una opción
                   </option>
+
+                  <option value="Descuento por volumen">Descuento por volumen / cupón</option>
 
                   <option value="Venta de equipos">
                     Venta de equipos
@@ -1932,6 +1934,7 @@ const direccionesUrl = (direccion: string) =>
         }
     }
 
+  #solicitud-comercial { scroll-margin-top: 120px; }
 </style>
 
 <script>
@@ -2121,7 +2124,30 @@ const direccionesUrl = (direccion: string) =>
 
     if (!form || !botonEnviar || !estado) return;
 
+    const servicio = form.querySelector<HTMLSelectElement>("#contacto-servicio");
+    const mensaje = form.querySelector<HTMLTextAreaElement>("#contacto-mensaje");
+    const subject = form.querySelector<HTMLInputElement>('input[name="subject"]');
+    const motivo = new URLSearchParams(window.location.search).get("motivo");
+    const volumeRequest = "Descuento por volumen";
+    const defaultSubject = "Nueva solicitud comercial - E-Telecom";
+    const volumeSubject = "Solicitud de descuento por volumen - E-Telecom";
+    const defaultPlaceholder = mensaje?.getAttribute("placeholder") || "";
+    function updateRequestType() {
+      const volume = servicio?.value === volumeRequest;
+      if (subject) subject.value = volume ? volumeSubject : defaultSubject;
+      if (mensaje) mensaje.placeholder = volume
+        ? "Indica los productos y cantidades que necesitas para evaluar tu cupón de descuento."
+        : defaultPlaceholder;
+    }
     if (form.dataset.configurado === "true") return;
+    if (motivo === "descuento-volumen" && servicio) {
+      servicio.value = volumeRequest;
+      // Mostrar el formulario incluso si el desplazamiento por ancla precede al observer.
+      document.getElementById("solicitud-comercial")?.classList.add("visible");
+    }
+    updateRequestType();
+    servicio?.addEventListener("change", updateRequestType);
+    form.addEventListener("reset", () => window.setTimeout(updateRequestType, 0));
 
     form.dataset.configurado = "true";
 
@@ -2130,6 +2156,7 @@ const direccionesUrl = (direccion: string) =>
 
       if (!form.reportValidity()) return;
 
+      updateRequestType();
       const datos = new FormData(form);
 
       const clave = String(
