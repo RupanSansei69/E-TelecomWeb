@@ -325,6 +325,9 @@ const esCatalogo = activePage === "productos";
     --action-accent: #159eff;
     --action-highlight: #9bdeff;
     --action-dark: #075b9f;
+    --action-fill-top: #082c47;
+    --action-fill-bottom: #126093;
+    --action-rim: #287bb1;
     --action-rgb: 21, 158, 255;
     position: relative;
     isolation: isolate;
@@ -334,8 +337,8 @@ const esCatalogo = activePage === "productos";
     gap: 0;
     height: 45px;
     padding: 0 44px 0 13px;
-    background: linear-gradient(180deg, var(--action-dark) 0%, var(--action-dark) 20%, var(--action-accent) 100%);
-    border: 2px solid var(--action-accent);
+    background: linear-gradient(180deg, var(--action-fill-top) 0%, var(--action-fill-top) 20%, var(--action-fill-bottom) 100%);
+    border: 2px solid var(--action-rim);
     border-radius: 30px;
     color: #fff;
     text-decoration: none;
@@ -346,7 +349,7 @@ const esCatalogo = activePage === "productos";
     white-space: nowrap;
     cursor: pointer;
     box-sizing: border-box;
-    box-shadow: inset 0 2px 3px #ffffff4d, inset 0 -2px 3px #ffffff20, 0 4px 5px #0007;
+    box-shadow: inset 0 2px 3px #ffffff32, inset 0 -2px 3px #ffffff16, 0 4px 5px #0007;
     transition: transform .2s ease, filter .2s ease;
   }
 
@@ -366,6 +369,9 @@ const esCatalogo = activePage === "productos";
     --action-accent: #ff6900;
     --action-highlight: #ffbf8c;
     --action-dark: #b83c00;
+    --action-fill-top: #48200e;
+    --action-fill-bottom: #a44713;
+    --action-rim: #b45a25;
     --action-rgb: 255, 105, 0;
   }
 
