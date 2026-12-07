@@ -23634,7 +23634,7 @@
     "categoria": "repuestos",
     "tipo": "Protector de pantalla",
     "tecnologia": "REPUESTOS",
-    "imagen": "/images/accesorios/pendiente-repuestos-y-consumibles.svg",
+    "imagen": "https://almo-telecom.cl/wp-content/uploads/AY000808A01-600x600.png",
     "descripcion": "Protector de pantalla transparente, paquete individual",
     "caracteristicas": [
       "Código de parte: AY000808A01",
@@ -23657,7 +23657,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -23666,7 +23666,7 @@
     "categoria": "repuestos",
     "tipo": "Protector de pantalla",
     "tecnologia": "REPUESTOS",
-    "imagen": "/images/accesorios/pendiente-repuestos-y-consumibles.svg",
+    "imagen": "https://almo-telecom.cl/wp-content/uploads/AY000808A01-600x600.png",
     "descripcion": "Protector de pantalla transparente, pack 10",
     "caracteristicas": [
       "Código de parte: AY000808A02",
@@ -23689,7 +23689,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -23698,7 +23698,7 @@
     "categoria": "repuestos",
     "tipo": "Protector de pantalla",
     "tecnologia": "REPUESTOS",
-    "imagen": "/images/accesorios/pendiente-repuestos-y-consumibles.svg",
+    "imagen": "https://almo-telecom.cl/wp-content/uploads/AY000808A01-600x600.png",
     "descripcion": "Protector de pantalla transparente, pack 50",
     "caracteristicas": [
       "Código de parte: AY000808A03",
@@ -23721,7 +23721,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -24058,7 +24058,7 @@
     "categoria": "repuestos",
     "tipo": "Repuesto / consumible",
     "tecnologia": "REPUESTOS",
-    "imagen": "/images/accesorios/pendiente-repuestos-y-consumibles.svg",
+    "imagen": "https://www.dmr24.com/media/e3/18/4d/1755335075/option-board-fuer-funkgeraete_20fce163ceb9fdc9.jpg?ts=1755335075",
     "descripcion": "U_MOTOTRBO R7,GOB1 SERVICE KIT",
     "caracteristicas": [
       "Código de parte: PMLN8203AS",
@@ -24078,7 +24078,7 @@
     "subcategoria": "Repuestos y consumibles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
