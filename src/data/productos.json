@@ -5935,7 +5935,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.ameradio.com/img/products/43/Motorola-HAD9338-s.webp",
     "descripcion": "Antena heliflex VHF 136-162 MHz",
     "caracteristicas": [
       "Código de parte: HAD9338",
@@ -5958,7 +5958,7 @@
       "EP350MX"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -15087,7 +15087,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador individual",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aahtn3001.webp",
     "descripcion": "Cargador individual rápido 230v 60 min.",
     "caracteristicas": [
       "Código de parte: AAHTN3001",
@@ -15107,7 +15107,7 @@
     "subcategoria": "Cargadores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -22766,7 +22766,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmkn4072.webp",
     "descripcion": "Adaptador sin PC MMP móvil IMPRES",
     "caracteristicas": [
       "Código de parte: PMKN4072",
@@ -22790,7 +22790,7 @@
       "DGM8000/8000e 8500/8500e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
