@@ -2480,7 +2480,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmnn4809.webp",
+    "imagen": "https://www.atlanticradiocorp.com/cdn/shop/files/PMNN4809a.png?v=1713544463",
     "descripcion": "Batería compacta IMPRES de iones de litio de 2850 mAh IP68",
     "caracteristicas": [
       "Código de parte: PMNN4809",
@@ -2503,7 +2503,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false,
     "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/accessories/mototrbo-r7-accessories/pmnn4809a/pmnn4809_lipo.01_1290.png",
     "fuente_imagen": "https://www.motorolasolutions.com/es_xl/products/two-way-radio-accessories/batteries/impres/pmnn4809.html"
@@ -2548,7 +2548,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador individual",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://img.smelt.eu/media/catalog/product/cache/ec05b1d18a7756229a6d9da2020d4e52/m/o/motorola_pmpn4577.png",
+    "imagen": "https://www.radio-solutions.co.uk/media/catalog/product/cache/cf1a1b0cf7c9dce7919cd1e111d681e9/7/9/7933fd0ba1f893c7f13b993fb1e60e64c505ded4.jpg",
     "descripcion": "Cargador IMPRES individual, enchufe EURO",
     "caracteristicas": [
       "Código de parte: PMPN4577",
@@ -2577,7 +2577,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -2625,7 +2625,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono parlante remoto",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmmn4128.webp",
+    "imagen": "https://www.locuradigital.com/images_upload/pmmmn_4128_01.jpg",
     "descripcion": "RM780 Micrófono parlante remoto IMPRES. Windporting, grande, funciona cuando está mojado, IP68",
     "caracteristicas": [
       "Código de parte: PMMN4128",
@@ -2649,7 +2649,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false,
     "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/products/two-way-radios/mototrbo/portable-radios/mototrbo-ion-radio/pmmn4128/rsm1.png",
     "fuente_imagen": "https://www.motorolasolutions.com/en_xl/products/two-way-radio-accessories/audio-accessories/remote-speaker-microphones/pmmn4128.html"
@@ -2660,7 +2660,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono parlante remoto",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmmn4131.webp",
+    "imagen": "https://www.locuradigital.com/images_upload/pmmn4131a_01.jpg",
     "descripcion": "RM730 Micrófono parlante remoto IMPRES Windporting, pequeño, IP68",
     "caracteristicas": [
       "Código de parte: PMMN4131",
@@ -2684,7 +2684,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false,
     "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/accessories/mototrbo-r7-accessories/PMMN4131A/pmmn4131a.01.png",
     "fuente_imagen": "https://www.motorolasolutions.com/en_xl/products/two-way-radio-accessories/audio-accessories/remote-speaker-microphones/pmmn4131.html"
@@ -2695,7 +2695,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono parlante remoto",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmmn4140.webp",
+    "imagen": "https://cdn11.bigcommerce.com/s-qa2gntuigq/images/stencil/1280x1280/products/27972/37007/pmmn4140a-2__86303.1774886358.jpg?c=1",
     "descripcion": "RM760 Micrófono parlante remoto IMPRES Windporting, básico grande, IP68",
     "caracteristicas": [
       "Código de parte: PMMN4140",
@@ -2719,7 +2719,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
