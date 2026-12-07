@@ -3884,7 +3884,7 @@
     "categoria": "accesorios",
     "tipo": "Antena base",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-base.svg",
+    "imagen": "https://i5.walmartimages.com/seo/VHF-144-174MHz-Fiberglass-Antenna-6-7-dBd-Gain-For-Repeater-Base-Radio-TRAM-1490_48d7f0ea-b177-4e1a-8904-600d79414945.2c133b1cdfeb6d710315c732a1d68070.jpeg",
     "descripcion": "ANTENA BASE FIBRA DE VIDRIO 144-174 AJUSTABLE 5 MHz ANCHO BANDA GANANCIA 6,7 DBD",
     "caracteristicas": [
       "Código de parte: 1490",
@@ -3904,7 +3904,7 @@
     "subcategoria": "Antenas base",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -3913,7 +3913,7 @@
     "categoria": "accesorios",
     "tipo": "Antena base",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-base.svg",
+    "imagen": "https://radiored.com.mx/images/thumbnails/430/430/detailed/115/1491-l%5B1%5D.PNG",
     "descripcion": "ANTENA BASE FIBRA DE VIDRIO 144-174 AJUSTABLE 5 MHz ANCHO BANDA GANANCIA 7,8 DBD",
     "caracteristicas": [
       "Código de parte: 1491",
@@ -3933,7 +3933,7 @@
     "subcategoria": "Antenas base",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -4058,7 +4058,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://modernmazing.com/cdn/shop/products/ptr-wsp1120_1.jpg?v=1682498777",
     "descripcion": "ANTENA 1/2\" PRE TUNED,144-150 MHz, TIPO TUERCA",
     "caracteristicas": [
       "Código de parte: 1120",
@@ -4078,7 +4078,7 @@
     "subcategoria": "Antenas móviles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -4087,7 +4087,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://surplusradios.com/cdn/shop/files/61rPxOIiCjL_b86e8a65-0bb6-4944-8338-f26321b75527.jpg?v=1740512076",
     "descripcion": "ANTENA 1/2\" PRE TUNED,150-162 MHz, TIPO TUERCA",
     "caracteristicas": [
       "Código de parte: 1121",
@@ -4107,7 +4107,7 @@
     "subcategoria": "Antenas móviles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -4203,7 +4203,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://cdn4.volusion.store/xlnsh-krhzs/v/vspfiles/photos/1180-3.jpg?v-cache=1738594042",
     "descripcion": "ANTENA DOBLE BANDA, 3DB DE GANANCIA, (144/148 MHz) y 6DB (430-450 MHz). 75W",
     "caracteristicas": [
       "Código de parte: 1180",
@@ -4223,7 +4223,7 @@
     "subcategoria": "Antenas móviles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
