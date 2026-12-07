@@ -12910,7 +12910,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-baterias.svg",
+    "imagen": "https://cdn11.bigcommerce.com/s-jcjeexuxos/images/stencil/500x659/products/551/707/AAJ68X501__12879.1663248786.jpg?c=1",
     "descripcion": "Batería de iones de litio FNB-V134LI-UNI de 2300 mAh (solo cargador VAC-UNI)",
     "caracteristicas": [
       "Código de parte: AAJ68X501",
@@ -12935,7 +12935,7 @@
       "VX-264"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
