@@ -3334,7 +3334,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador múltiple",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmpn4499.webp",
     "descripcion": "Cargador rápido de unidades múltiples IMPRES 2 con 1 pantalla, enchufe EURO",
     "caracteristicas": [
       "Código de parte: PMPN4499",
@@ -3357,7 +3357,7 @@
       "ION"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -5222,7 +5222,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/8504762j02.webp",
     "descripcion": "Antena standard VHF 155-174 MHz (negra)",
     "caracteristicas": [
       "Código de parte: 8504762J02",
@@ -5245,7 +5245,7 @@
       "EP350MX"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -10411,7 +10411,7 @@
     "categoria": "accesorios",
     "tipo": "Diadema",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://catalog.m4dconnect.com/images/pmln6763-1_487547.png",
     "descripcion": "Diadema atrás de la cabeza heavy duty, con micrófono de pluma con cancelación de ruido. TIA-4950",
     "caracteristicas": [
       "Código de parte: PMLN6763",
@@ -10435,7 +10435,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -13783,7 +13783,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-baterias.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmnn4890.webp",
     "descripcion": "Batería Li-Ion 3200mAh IMPRES TIA4950 Hazloc IP67",
     "caracteristicas": [
       "Código de parte: PMNN4890",
@@ -13806,7 +13806,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -20919,7 +20919,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono parlante remoto",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://catalog.m4dconnect.com/images/pmmn4108_324x324_549629.jpg",
     "descripcion": "Micrófono parlante remoto, windporting IP67",
     "caracteristicas": [
       "Código de parte: PMMN4108",
@@ -20942,7 +20942,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
