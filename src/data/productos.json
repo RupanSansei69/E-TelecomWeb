@@ -14718,7 +14718,7 @@
     "categoria": "accesorios",
     "tipo": "Cable / accesorio de conexión",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://cdnx.jumpseller.com/trx-telecom/image/33090385/thumb/540/540?1678717816=",
     "descripcion": "Cable universal con conector para accesorios móviles traseros",
     "caracteristicas": [
       "Código de parte: PMKN4151",
@@ -14743,7 +14743,7 @@
       "DEM400"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -15889,7 +15889,7 @@
     "categoria": "accesorios",
     "tipo": "Fuente de alimentación",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://admin.aksel.com.pl/uploads/small_PS_000150_A32_da89d3dc42.png",
     "descripcion": "Fuente de alimentación Euro",
     "caracteristicas": [
       "Código de parte: PS000150A32",
@@ -15912,7 +15912,7 @@
       "X10d"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
