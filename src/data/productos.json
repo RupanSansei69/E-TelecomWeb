@@ -11504,7 +11504,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv3632216674681173567%2Fproducts%2FPMLN8652A.png&width=475",
     "descripcion": "Auricular de recepción, extra fuerte, con tubo translúcido con conector 3,5mm",
     "caracteristicas": [
       "Código de parte: PMLN8652",
@@ -11527,8 +11527,9 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://shop.motorolasolutions.com/receive-only-extra-loud-earpiece-35mm-jack/product/PMLN8652A"
   },
   {
     "id": "accesorio-motorola-pmln8792",
@@ -22772,7 +22773,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://www.radiotronics.us/media/catalog/product/cache/1/image/500x500/c6c8a0f798815ceb8a72bf4c5dc52a4b/m/o/motorola-pmkn4073_1.jpg",
     "descripcion": "Kit de cable montaje remoto movil 3 metros para usar con PMLN5404",
     "caracteristicas": [
       "Código de parte: PMKN4074",
@@ -22796,8 +22797,9 @@
       "DGM4100+ DGM6100+"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.radiotronics.us/motorola-pmkn4074"
   },
   {
     "id": "accesorio-motorola-pmkn4143",
