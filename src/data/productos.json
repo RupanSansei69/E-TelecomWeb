@@ -19420,7 +19420,7 @@
     "categoria": "accesorios",
     "tipo": "Estuche",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://go.aikomtech.com/dms/AikomB2B/Articoli/RLN6302%281%29.jpg",
     "descripcion": "Estuche de cuero duro",
     "caracteristicas": [
       "Código de parte: RLN6302",
@@ -19440,8 +19440,9 @@
     "subcategoria": "Fundas, clips y transporte",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://go.aikomtech.com/catalog/ITA/scheda-prodotto/3262-motorola-solutions/blhz0umpya-custodia-in-pelle-rigida-con-clip-girevole.html"
   },
   {
     "id": "accesorio-motorola-rln6486",
