@@ -13623,7 +13623,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-baterias.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmnn4803.png",
     "descripcion": "Batería IMPRES de iones de litio de 2820 mAh IP68",
     "caracteristicas": [
       "Código de parte: PMNN4803",
@@ -13655,7 +13655,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-baterias.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmnn4804.png",
     "descripcion": "Batería IMPRES de iones de litio de 2900 mAh IP68 TIA4950",
     "caracteristicas": [
       "Código de parte: PMNN4804",
@@ -17552,7 +17552,7 @@
     "categoria": "accesorios",
     "tipo": "Clip / presilla",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln5407a.png",
     "descripcion": "Repuesto de presilla giratoria de cuero duro 2,5 pulgadas",
     "caracteristicas": [
       "Código de parte: PMLN5407",
@@ -17584,7 +17584,7 @@
     "categoria": "accesorios",
     "tipo": "Clip / presilla",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln5409a.png",
     "descripcion": "Repuesto de presilla giratoria de cuero duro 3 pulgadas",
     "caracteristicas": [
       "Código de parte: PMLN5409",
@@ -18555,7 +18555,7 @@
     "categoria": "accesorios",
     "tipo": "Clip / presilla",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln8126a.png",
     "descripcion": "Carcaza de plástico con clip para cinturón de 2,5\"",
     "caracteristicas": [
       "Código de parte: PMLN8126",
@@ -18587,7 +18587,7 @@
     "categoria": "accesorios",
     "tipo": "Clip / presilla",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln8127a.png",
     "descripcion": "Carcaza de plástico con clip giratorio para cinturón",
     "caracteristicas": [
       "Código de parte: PMLN8127",
@@ -23345,7 +23345,7 @@
     "categoria": "repuestos",
     "tipo": "Identificador de antena",
     "tecnologia": "REPUESTOS",
-    "imagen": "/images/accesorios/pendiente-repuestos-y-consumibles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-32012144001.png",
     "descripcion": "ID antena gris (pack de 10)",
     "caracteristicas": [
       "Código de parte: 32012144001",
@@ -23383,7 +23383,7 @@
     "categoria": "repuestos",
     "tipo": "Identificador de antena",
     "tecnologia": "REPUESTOS",
-    "imagen": "/images/accesorios/pendiente-repuestos-y-consumibles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-32012144002.png",
     "descripcion": "ID antena amarilla (pack de 10)",
     "caracteristicas": [
       "Código de parte: 32012144002",
@@ -23422,7 +23422,7 @@
     "categoria": "repuestos",
     "tipo": "Identificador de antena",
     "tecnologia": "REPUESTOS",
-    "imagen": "/images/accesorios/pendiente-repuestos-y-consumibles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-32012144003.png",
     "descripcion": "ID antena verde (pack de 10)",
     "caracteristicas": [
       "Código de parte: 32012144003",
@@ -23461,7 +23461,7 @@
     "categoria": "repuestos",
     "tipo": "Identificador de antena",
     "tecnologia": "REPUESTOS",
-    "imagen": "/images/accesorios/pendiente-repuestos-y-consumibles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-32012144004.png",
     "descripcion": "ID antena azul (pack de 10)",
     "caracteristicas": [
       "Código de parte: 32012144004",
@@ -23500,7 +23500,7 @@
     "categoria": "repuestos",
     "tipo": "Identificador de antena",
     "tecnologia": "REPUESTOS",
-    "imagen": "/images/accesorios/pendiente-repuestos-y-consumibles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-32012144005.png",
     "descripcion": "ID antena morada (pack de 10)",
     "caracteristicas": [
       "Código de parte: 32012144005",
