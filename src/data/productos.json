@@ -3093,7 +3093,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de programación",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.atlanticradiocorp.com/cdn/shop/files/PMKN4265A3.png?height=940&v=1731429777",
+    "imagen": "https://ehubamerica.com/cdn/shop/files/PMKN4265A.webp?v=1779981701&width=1946",
     "descripcion": "Cable de Programación Equipos R7",
     "caracteristicas": [
       "Código de parte: PMKN4265",
@@ -3116,7 +3116,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -3402,7 +3402,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -3486,7 +3486,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
