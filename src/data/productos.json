@@ -3212,7 +3212,7 @@
     "categoria": "accesorios",
     "tipo": "Cable coaxial",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-coaxiales.svg",
+    "imagen": "https://www.solidsignal.com/Product_Images/TWS-400_0.JPG?resizeh=500&resizeid=2&resizew=500",
     "descripcion": "CABLE COAXIAL VENTEV TWS-400 50 Ohm 0.405\".Metro",
     "caracteristicas": [
       "Código de parte: TWS-400",
@@ -3232,7 +3232,7 @@
     "subcategoria": "Cables coaxiales",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -3241,7 +3241,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://i5.walmartimages.com/asr/5dfba929-f328-4f8f-acbf-a263b58ef45d.e5caec5e1568003dc44adb88b0d20686.jpeg?odnBg=FFFFFF&odnHeight=768&odnWidth=768",
     "descripcion": "ANTENA UHF 5DBD, 445-470 MHz, 200W, COIL W/METAL BASE, 5/8 OVER 1/2 WAVE, 31\"",
     "caracteristicas": [
       "Código de parte: 1177",
@@ -3261,7 +3261,7 @@
     "subcategoria": "Antenas móviles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -3826,7 +3826,7 @@
     "categoria": "accesorios",
     "tipo": "Antena base",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-base.svg",
+    "imagen": "https://shop.mygmrs.com/cdn/shop/products/tram-1486-uhf-fiberglass-base-antenna-828706_600x600.jpg?v=1587448229",
     "descripcion": "ANTENA BASE FIBRA DE VIDRIO 406 A 512 AJUSTABLE 10 MHz ANCHO BANDA GANANCIA 6,5 DBD",
     "caracteristicas": [
       "Código de parte: 1486",
@@ -3846,7 +3846,7 @@
     "subcategoria": "Antenas base",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
