@@ -6087,7 +6087,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://i.ebayimg.com/images/g/xIQAAOSwWDtm61gc/s-l400.jpg",
     "descripcion": "Antena tipo látigo VHF, 148-161 MHz",
     "caracteristicas": [
       "Código de parte: NAD6579",
@@ -6110,8 +6110,9 @@
       "EP350MX"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.ebay.com/itm/286067033182"
   },
   {
     "id": "accesorio-motorola-naf5037",
@@ -12405,7 +12406,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/rln6495.webp",
     "descripcion": "Boom mic para auriculares XBT (pieza de recambio)",
     "caracteristicas": [
       "Código de parte: RLN6495",
@@ -12432,8 +12433,9 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-rln6495/"
   },
   {
     "id": "accesorio-motorola-rln6496",
@@ -12441,7 +12443,7 @@
     "categoria": "accesorios",
     "tipo": "Diadema",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/rln6496.webp",
     "descripcion": "Almohadillas de enfriamiento para diadema XBT (pieza de repuesto)",
     "caracteristicas": [
       "Código de parte: RLN6496",
@@ -12468,8 +12470,9 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-rln6496/"
   },
   {
     "id": "accesorio-motorola-rln6497",
@@ -12477,7 +12480,7 @@
     "categoria": "accesorios",
     "tipo": "Diadema",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/rln6497.webp",
     "descripcion": "Kit de higiene para diadema XBT (pieza de repuesto)",
     "caracteristicas": [
       "Código de parte: RLN6497",
@@ -12504,8 +12507,9 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-rln6497/"
   },
   {
     "id": "accesorio-motorola-rln6498",
@@ -12513,7 +12517,7 @@
     "categoria": "accesorios",
     "tipo": "Diadema",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/rln6498.webp",
     "descripcion": "PSU Universal de 5V para diadema XBT (pieza de repuesto)",
     "caracteristicas": [
       "Código de parte: RLN6498",
@@ -12540,8 +12544,9 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-rln6498/"
   },
   {
     "id": "accesorio-motorola-rln6500",
@@ -15606,7 +15611,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador múltiple",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.talkie-walkie-france.fr/2588-large_default/motorola-r2-chargeur-6-positions.jpg",
     "descripcion": "Cargador múltiple universal. Euro",
     "caracteristicas": [
       "Código de parte: PMLN6598",
@@ -15630,8 +15635,9 @@
       "R2"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.talkie-walkie-france.fr/611-motorola-r2-chargeur-6-positions.html"
   },
   {
     "id": "accesorio-motorola-pmln6701",
