@@ -13953,7 +13953,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de programación",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://www.voxer.cl/cdn/shop/files/30009477001-500x500-1.jpg?v=1740603788&width=1445",
     "descripcion": "Cable programación para SLR5100 USB A-a-USB B",
     "caracteristicas": [
       "Código de parte: 30009477001",
@@ -13973,7 +13973,7 @@
     "subcategoria": "Cables y programación",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -15247,7 +15247,7 @@
     "categoria": "accesorios",
     "tipo": "Base de carga",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://equiposderadio.cl/642-large_default/cz089c002-cargador-de-escritorio-vertex-vx-80.jpg",
     "descripcion": "Base para cargador CV13",
     "caracteristicas": [
       "Código de parte: CZ089C002",
@@ -15270,7 +15270,7 @@
       "VX-80"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
