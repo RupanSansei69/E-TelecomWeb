@@ -8307,7 +8307,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://bearcom.ca/sites/default/files/accessory/product-accessories-dstyle-earpiece-hkln4599-1280x1280.jpeg",
     "descripcion": "Audifono auricular con PTT, Mic, conector liso, sin PVC",
     "caracteristicas": [
       "Código de parte: HKLN4599",
@@ -8327,7 +8327,7 @@
     "subcategoria": "Audio y vigilancia",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -8336,7 +8336,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.bhphotovideo.com/images/images2500x2500/motorola_hkln4608_replacement_acoustic_tube_and_1190825.jpg",
     "descripcion": "Tubo acústico transparente, sin PVC",
     "caracteristicas": [
       "Código de parte: HKLN4608",
@@ -8360,7 +8360,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -9381,7 +9381,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://shop.motorolasolutions.com.au/uploads/products/13471.jpg",
     "descripcion": "Mag one auricular giratorio con micrófono en línea y PTT.",
     "caracteristicas": [
       "Código de parte: PMLN5975",
@@ -9405,7 +9405,7 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
