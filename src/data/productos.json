@@ -3302,7 +3302,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador individual",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.motorolasolutions.com/content/dam/msi/images/products/two-way-radios/two-way-accessories/chargers/pmpn4524/ion_suc_frt_3_4_1500x1500.png",
     "descripcion": "Cargador IMPRES 2 individual, enchufe EURO",
     "caracteristicas": [
       "Código de parte: PMPN4525",
@@ -3325,7 +3325,7 @@
       "ION"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -6903,7 +6903,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://twowayradiogear.com/cdn/shop/files/motorola-pmad4165a-vhf-whip-antenna-bpr50dx.png?crop=center&height=1200&v=1755628702&width=1200",
     "descripcion": "VHF 152-174 MHz Whip Antena",
     "caracteristicas": [
       "Código de parte: PMAD4165",
@@ -6926,7 +6926,7 @@
       "X10d"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -7563,7 +7563,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmae4118.webp",
     "descripcion": "UHF 450-470 MHz Stubby Antena",
     "caracteristicas": [
       "Código de parte: PMAE4118",
@@ -7586,7 +7586,7 @@
       "X10d"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -7595,7 +7595,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.atlanticradiocorp.com/cdn/shop/files/PMAE4119A.png?v=1744662016",
     "descripcion": "UHF 450-527 MHz Whip Antena",
     "caracteristicas": [
       "Código de parte: PMAE4119",
@@ -7618,7 +7618,7 @@
       "X10d"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -7858,7 +7858,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.fisherwireless.com/include/shared-images/motorola/accessories/products-small/motorola-5080384f72.webp",
     "descripcion": "Tapones de espuma de rep. Paq. 50",
     "caracteristicas": [
       "Código de parte: 5080384F72",
@@ -7889,7 +7889,7 @@
       "SL500"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -11079,7 +11079,7 @@
     "categoria": "accesorios",
     "tipo": "Diadema",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.fisherwireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln7467.webp",
     "descripcion": "Diadema arriba de la cabeza heavy duty con micrófono de cancelación de ruido",
     "caracteristicas": [
       "Código de parte: PMLN7467",
@@ -11103,7 +11103,7 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -11146,7 +11146,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.fisherwireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln7696.webp",
     "descripcion": "Kit auricular completamente discreto (reemplaza RLN4922)",
     "caracteristicas": [
       "Código de parte: PMLN7696",
@@ -11175,7 +11175,7 @@
       "SL8550 e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -11659,7 +11659,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.fisherwireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln4761a.webp",
     "descripcion": "Reemplazo auricular transparente mediano para oreja derecha (para PMLN6536, PMLN6530, PMLN6445, PMLN7157, PMLN7158)",
     "caracteristicas": [
       "Código de parte: RLN4761",
@@ -11689,7 +11689,7 @@
       "SL500"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -11698,7 +11698,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.fisherwireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln4762a.webp",
     "descripcion": "Reemplazo auricular transparente grande oreja derecha (para PMLN6536, PMLN6530, PMLN6445, PMLN7157, PMLN7158)",
     "caracteristicas": [
       "Código de parte: RLN4762",
@@ -11728,7 +11728,7 @@
       "SL500"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -11737,7 +11737,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.fisherwireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln4763a.webp",
     "descripcion": "Reemplazo auricular transparente pequeño oreja izquierda (para PMLN6536, PMLN6530, PMLN6445, PMLN7157, PMLN7158)",
     "caracteristicas": [
       "Código de parte: RLN4763",
@@ -11767,7 +11767,7 @@
       "SL500"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -11776,7 +11776,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.fisherwireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln4764a.webp",
     "descripcion": "Reemplazo auricular transparente mediano oreja izquierda (para PMLN6536, PMLN6530, PMLN6445, PMLN7157, PMLN7158)",
     "caracteristicas": [
       "Código de parte: RLN4764",
@@ -11806,7 +11806,7 @@
       "SL500"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -11815,7 +11815,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.fisherwireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln4765a.webp",
     "descripcion": "Reemplazo auricular transparente grande oreja izquierda (para PMLN6536, PMLN6530, PMLN6445, PMLN7157, PMLN7158)",
     "caracteristicas": [
       "Código de parte: RLN4765",
@@ -11845,7 +11845,7 @@
       "SL500"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -12285,7 +12285,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.fisherwireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln6282a.webp",
     "descripcion": "Cubiertas transparentes. Reemplazo para audífonos. Paquete de 50 (para RLN5886)",
     "caracteristicas": [
       "Código de parte: RLN6282",
@@ -12313,7 +12313,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -12617,7 +12617,7 @@
     "categoria": "accesorios",
     "tipo": "Protector auditivo",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.fisherwireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln6512a.webp",
     "descripcion": "Protectores auditivos transparentes medio. Reducción de ruido 28 dB",
     "caracteristicas": [
       "Código de parte: RLN6512",
@@ -12652,7 +12652,7 @@
       "SL500"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -12661,7 +12661,7 @@
     "categoria": "accesorios",
     "tipo": "Protector auditivo",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.fisherwireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln6513a.webp",
     "descripcion": "Protectores auditivos transparentes grande. Reducción de ruido 28 dB",
     "caracteristicas": [
       "Código de parte: RLN6513",
@@ -12696,7 +12696,7 @@
       "SL500"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
