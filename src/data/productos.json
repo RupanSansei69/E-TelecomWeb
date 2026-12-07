@@ -7926,7 +7926,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/67009254001.webp",
     "descripcion": "Puntera de goma transparente de repuesto. Paquete de 10",
     "caracteristicas": [
       "Código de parte: 67009254001",
@@ -7951,7 +7951,7 @@
       "SL8550 e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -13767,7 +13767,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-baterias.svg",
+    "imagen": "https://www.ameradio.com/img/products/43/Motorola-PMNN4847-s.webp",
     "descripcion": "Batería Li-Ion, 2200mAh, IP55",
     "caracteristicas": [
       "Código de parte: PMNN4847",
@@ -13790,7 +13790,7 @@
       "X10d"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -15351,7 +15351,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador múltiple",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/nntn6844.webp",
     "descripcion": "Cargador de pared multiple",
     "caracteristicas": [
       "Código de parte: NNTN6844",
@@ -15375,7 +15375,7 @@
       "EP450"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -21474,7 +21474,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/rln6561.webp",
     "descripcion": "MPR inalámbrico para operaciones críticas con batería y clip",
     "caracteristicas": [
       "Código de parte: RLN6561",
@@ -21501,7 +21501,7 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
