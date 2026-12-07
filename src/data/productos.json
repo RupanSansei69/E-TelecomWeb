@@ -15022,7 +15022,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador múltiple",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.zoro.com/static/cms/product/large/Z1wyFzjcpEx_.JPG",
     "descripcion": "Cable de alimentación US del cargador de múltiples unidades",
     "caracteristicas": [
       "Código de parte: 3004209T03",
@@ -15279,7 +15279,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador individual",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://equiposderadio.cl/665-large_default/epnn7991-transformador-cargador-motorola-dep-450.jpg",
     "descripcion": "Repuesto fuente alimentación cargador rápido escritorio",
     "caracteristicas": [
       "Código de parte: EPNN7991",
@@ -16104,7 +16104,7 @@
     "categoria": "accesorios",
     "tipo": "Conector",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-conectores-y-adaptadores.svg",
+    "imagen": "https://surplusradios.com/cdn/shop/files/31f6iPAizAL.jpg?v=1740512136&width=533",
     "descripcion": "CONECTOR MINI-UHF MACHO, 3-PIEZAS CRIMP PARA RG-58/U",
     "caracteristicas": [
       "Código de parte: 1300",
@@ -19872,7 +19872,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono parlante remoto",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://productos.kunturyperu.com/1974-medium_default/cz072cl61-vertex-clip-para-cintur%C3%B3n-vx-80-para-fnb-z165li.jpg",
     "descripcion": "MHz-101B Micrófono parlante remoto",
     "caracteristicas": [
       "Código de parte: CZ084AUA01",
@@ -19895,7 +19895,7 @@
       "VX-80"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
