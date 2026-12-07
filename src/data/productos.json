@@ -2480,7 +2480,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-baterias.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmnn4809.webp",
     "descripcion": "Batería compacta IMPRES de iones de litio de 2850 mAh IP68",
     "caracteristicas": [
       "Código de parte: PMNN4809",
@@ -2586,7 +2586,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador múltiple",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmpn4289.webp",
     "descripcion": "Cargador rápido de unidades múltiples IMPRES 2 con 1 pantalla, enchufe EURO",
     "caracteristicas": [
       "Código de parte: PMPN4289",
@@ -11184,7 +11184,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln8085.webp",
     "descripcion": "Auricular para trabajo pesado con micrófono de brazo con cancelación de ruido (detrás de la cabeza)",
     "caracteristicas": [
       "Código de parte: PMLN8085",
@@ -11217,7 +11217,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln8086.webp",
     "descripcion": "Auricular para trabajo pesado con micrófono de brazo con cancelación de ruido (sobre la cabeza)",
     "caracteristicas": [
       "Código de parte: PMLN8086",
@@ -11252,7 +11252,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln8120a.webp",
     "descripcion": "Auricular de recepción con tubo translúcido, audio fuerte (para PMMN4128, PMMN4131, PMMN4140)",
     "caracteristicas": [
       "Código de parte: PMLN8120",
@@ -11386,7 +11386,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln8295.webp",
     "descripcion": "Gancho para la oreja giratorio de 2 cables IMPRES con punta extraíble, audio alto, negro",
     "caracteristicas": [
       "Código de parte: PMLN8295",
@@ -11419,7 +11419,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln8297.webp",
     "descripcion": "Adaptador PTT Nexus para auriculares indicados anteriormente",
     "caracteristicas": [
       "Código de parte: PMLN8297",
@@ -11452,7 +11452,7 @@
     "categoria": "accesorios",
     "tipo": "Kit de vigilancia",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln8343.webp",
     "descripcion": "Kit de vigilancia IMPRES de 3 cables con tubo translúcido, audio fuerte, negro",
     "caracteristicas": [
       "Código de parte: PMLN8343",
@@ -15327,7 +15327,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador vehicular / de viaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-nntn7616b.webp",
     "descripcion": "Cargador vehicular de velocidad rápida de una sola unidad IMPRES",
     "caracteristicas": [
       "Código de parte: NNTN7616",
@@ -15429,7 +15429,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador vehicular / de viaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-nntn8525a.webp",
     "descripcion": "Cargador de viaje rápido con adaptador de voltaje regulado, basepersonalizada, soporte y cable en espiral",
     "caracteristicas": [
       "Código de parte: NNTN8525",
@@ -20986,7 +20986,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono parlante remoto",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmmn4127.webp",
     "descripcion": "WM500 Micrófono parlante remoto inalámbrico",
     "caracteristicas": [
       "Código de parte: PMMN4127",
@@ -23667,7 +23667,7 @@
     "categoria": "repuestos",
     "tipo": "Repuesto / consumible",
     "tecnologia": "REPUESTOS",
-    "imagen": "/images/accesorios/pendiente-repuestos-y-consumibles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmkn4232.webp",
     "descripcion": "Especificaciones técnicas pendientes de confirmación.",
     "caracteristicas": [
       "Código de parte: PMKN4232",
@@ -23897,7 +23897,7 @@
     "categoria": "repuestos",
     "tipo": "Repuesto / consumible",
     "tecnologia": "REPUESTOS",
-    "imagen": "/images/accesorios/pendiente-repuestos-y-consumibles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln8092.webp",
     "descripcion": "Tubo acústico con auricular de goma, kit de repuesto",
     "caracteristicas": [
       "Código de parte: PMLN8092",
