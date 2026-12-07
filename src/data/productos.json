@@ -5807,7 +5807,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://tellvox.co/wp-content/uploads/2026/02/TLLX-MOT-ANT-PT-UHF-CZ089AN003_1-148x147.jpg",
     "descripcion": "Antena UHF 400-440 MHz",
     "caracteristicas": [
       "Código de parte: CZ089AN003",
@@ -5871,7 +5871,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://productos.kunturyperu.com/1980-medium_default/cz072cl61-vertex-clip-para-cintur%C3%B3n-vx-80-para-fnb-z165li.jpg",
     "descripcion": "Antena VHF 136-150 MHz",
     "caracteristicas": [
       "Código de parte: CZ089AN005",
@@ -5894,7 +5894,7 @@
       "VX-80"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -8030,7 +8030,7 @@
     "categoria": "accesorios",
     "tipo": "Kit de vigilancia",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://productos.kunturyperu.com/157-medium_default/auricular-discreto-con-ptt-mh-101a4b.jpg",
     "descripcion": "MH-101A4B 1 Kit de vigilancia de cables",
     "caracteristicas": [
       "Código de parte: AAL83X501",
@@ -8055,7 +8055,7 @@
       "VX-264"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -8277,7 +8277,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://productos.kunturyperu.com/1978-medium_default/cz072cl61-vertex-clip-para-cintur%C3%B3n-vx-80-para-fnb-z165li.jpg",
     "descripcion": "MHz-202B Audífono G-Hook",
     "caracteristicas": [
       "Código de parte: CZ084AUA03",
@@ -8300,7 +8300,7 @@
       "VX-80"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -17193,7 +17193,7 @@
     "categoria": "accesorios",
     "tipo": "Clip / presilla",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://productos.kunturyperu.com/1972-medium_default/cz072cl61-vertex-clip-para-cintur%C3%B3n-vx-80-para-fnb-z165li.jpg",
     "descripcion": "Clip para cinturón VX-80 (para FNB-Z165LI)",
     "caracteristicas": [
       "Código de parte: CZ072CL61",
@@ -17216,7 +17216,7 @@
       "VX-80"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
