@@ -20,14 +20,22 @@ const nombresCategorias: Record<string, string> = {
   satelitales: "Radios Satelitales",
   repetidores: "Repetidores",
   "repetidores-moviles": "Repetidores Móviles",
-  accesorios: "Accesorios y Repuestos",
-  licencias: "Software y Licencias",
+  accesorios: "Accesorios",
+  repuestos: "Repuestos",
+  licencias: "Licencias y Software",
   instalaciones: "Instalación y Montajes",
 };
 
 // Solo mostramos categorías que realmente tienen productos.
 // Los IDs siguen intactos para conservar el funcionamiento de los filtros.
-const familiasAccesorios = [...new Set(productos.filter(p => p.categoria === "accesorios").map(p => p.subcategoria).filter((f): f is string => typeof f === "string"))].sort((a,b) => a.localeCompare(b,"es"));
+const familiasPorCategoria = ["accesorios","repuestos","licencias"].map(category => {
+  const counts = new Map<string, number>();
+  for (const product of productos) {
+    if (product.categoria !== category || !product.subcategoria) continue;
+    counts.set(product.subcategoria,(counts.get(product.subcategoria) ?? 0)+1);
+  }
+  return {category,total:productos.filter(p=>p.categoria===category).length,families:[...counts].sort(([a],[b])=>a.localeCompare(b,"es"))};
+});
 const categorias = [
   { id: "todos", nombre: "Todos los Productos", cantidad: productos.length },
   ...Object.entries(nombresCategorias)
@@ -212,11 +220,19 @@ const categorias = [
             </div>
 
             <div class="filter-block" id="accessory-filter-block" hidden>
-              <h2>Familia de accesorios</h2>
-              <select id="accessory-family" aria-label="Familia de accesorios">
-                <option value="">Todas las familias</option>
-                {familiasAccesorios.map(familia => <option value={familia}>{familia}</option>)}
-              </select>
+              <h2 id="family-heading">Familias</h2>
+              {familiasPorCategoria.map(group => (
+                <div class="category-list family-list" data-family-group={group.category} hidden>
+                  <button type="button" class="category-btn family-btn selected" data-family="" aria-pressed="true">
+                    <span class="category-name">Todas las familias</span><span class="category-meta"><span class="category-count">{group.total}</span><span class="category-arrow" aria-hidden="true">›</span></span>
+                  </button>
+                  {group.families.map(([family,count])=>(
+                    <button type="button" class="category-btn family-btn" data-family={family} aria-pressed="false">
+                      <span class="category-name">{family}</span><span class="category-meta"><span class="category-count">{count}</span><span class="category-arrow" aria-hidden="true">›</span></span>
+                    </button>
+                  ))}
+                </div>
+              ))}
               <p class="accessory-filter-hint">Busca por SKU, marca o familia de radio compatible.</p>
             </div>
 
@@ -369,7 +385,7 @@ const categorias = [
               </div>
             </section>
 
-            {comercialDemo && <div class="commercial-demo-notice">Vista de prueba: precios y stock de radios ficticios. Los accesorios nuevos tienen códigos de parte informados por el distribuidor; su compra directa, precio y disponibilidad quedan pendientes.</div>}
+            {comercialDemo && <div class="commercial-demo-notice">Vista de prueba: precios y stock de radios ficticios. Los accesorios, repuestos y licencias tienen códigos informados por el distribuidor; su compra directa, precio y disponibilidad quedan pendientes.</div>}
 
             <div class="products-grid" id="products-grid">
 
@@ -849,6 +865,7 @@ const categorias = [
         descripcion: string;
         gama?: string;
         sku?: string;
+        licencia_incluida_en?: string[];
         subcategoria?: string;
         compatibilidad?: string[];
         solo_cotizacion?: boolean;
@@ -917,6 +934,7 @@ const categorias = [
       let quote = getQuote();
 
       let selectedCategory = "todos";
+      let selectedFamily = "";
 
       // ==========================================
 
@@ -1245,16 +1263,24 @@ const categorias = [
       let matchingCards: HTMLElement[] = [];
       const normalizeSearch = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("es").trim();
       function updateCategoryFilters() {
-        const accessories = selectedCategory === "accesorios";
+        const grouped = ["accesorios","repuestos","licencias"].includes(selectedCategory);
         const block = document.getElementById("accessory-filter-block");
-        if (block) block.hidden = !accessories;
-        const family = document.getElementById("accessory-family") as HTMLSelectElement | null;
-        if (family && !accessories) family.value = "";
+        if (block) block.hidden = !grouped;
+        const heading = document.getElementById("family-heading");
+        if (heading) heading.textContent = selectedCategory === "licencias" ? "Familias de licencias" : selectedCategory === "repuestos" ? "Familias de repuestos" : "Familias de accesorios";
+        for (const group of document.querySelectorAll<HTMLElement>("[data-family-group]")) {
+          group.hidden = group.dataset.familyGroup !== selectedCategory;
+          for (const btn of group.querySelectorAll<HTMLButtonElement>(".family-btn")) {
+            const active = (btn.dataset.family ?? "") === selectedFamily;
+            btn.classList.toggle("selected",active);
+            btn.setAttribute("aria-pressed",String(active));
+          }
+        }
         for (const id of ["radio-tech-filter","radio-tier-filter"]) {
           const el = document.getElementById(id);
-          if (el) el.hidden = accessories;
+          if (el) el.hidden = grouped;
         }
-        if (accessories) for (const el of document.querySelectorAll<HTMLInputElement>(".tier-filter,.tech-filter")) el.checked = false;
+        if (grouped) for (const el of document.querySelectorAll<HTMLInputElement>(".tier-filter,.tech-filter")) el.checked = false;
       }
       function renderCatalogPage(next: number, scroll = false) {
         const total = matchingCards.length, pages = Math.max(1,Math.ceil(total / CATALOG_PAGE_SIZE));
@@ -1283,7 +1309,7 @@ const categorias = [
         updateCategoryFilters();
         const search = normalizeSearch(($("#search-input") as HTMLInputElement)?.value || "");
         const words = search.split(/\s+/).filter(Boolean);
-        const family = (document.getElementById("accessory-family") as HTMLSelectElement | null)?.value || "";
+        const family = selectedFamily;
         const tiers = Array.from(document.querySelectorAll<HTMLInputElement>(".tier-filter:checked")).map(el=>el.value);
         const tech = Array.from(document.querySelectorAll<HTMLInputElement>(".tech-filter:checked")).map(el=>el.value);
         const sort = ($("#sort-products") as HTMLSelectElement)?.value || "default";
@@ -1291,10 +1317,10 @@ const categorias = [
           const product = catalogById.get(card.dataset.id || "");
           if (!product) return false;
           if (selectedCategory !== "todos" && product.categoria !== selectedCategory) return false;
-          if (selectedCategory === "accesorios" && family && product.subcategoria !== family) return false;
+          if (family && product.subcategoria !== family) return false;
           if (tiers.length && !tiers.includes(product.gama || "")) return false;
           if (tech.length && !tech.includes(product.tecnologia)) return false;
-          const haystack = normalizeSearch([product.nombre,product.tipo,product.tecnologia,product.descripcion,product.sku,product.subcategoria,card.dataset.modelName,card.dataset.modelCode,...(product.compatibilidad || [])].filter(Boolean).join(" "));
+          const haystack = normalizeSearch([product.nombre,product.tipo,product.tecnologia,product.descripcion,product.sku,product.subcategoria,card.dataset.modelName,card.dataset.modelCode,...(product.compatibilidad || []),...(product.licencia_incluida_en || [])].filter(Boolean).join(" "));
           return words.every(word => haystack.includes(word));
         });
         matchingCards.sort((a,b) => {
@@ -1308,7 +1334,9 @@ const categorias = [
       }
       document.getElementById("catalog-prev")?.addEventListener("click",()=>renderCatalogPage(catalogPage-1,true));
       document.getElementById("catalog-next")?.addEventListener("click",()=>renderCatalogPage(catalogPage+1,true));
-      document.getElementById("accessory-family")?.addEventListener("change",filterProducts);
+      for (const btn of document.querySelectorAll<HTMLButtonElement>(".family-btn")) {
+        btn.addEventListener("click",()=>{selectedFamily = btn.dataset.family ?? "";filterProducts();});
+      }
 
       // ==========================================
 
@@ -1316,7 +1344,7 @@ const categorias = [
 
       // ==========================================
 
-      $$(".category-btn").forEach(button => {
+      $$(".category-btn[data-category]").forEach(button => {
 
         button.addEventListener("click", () => {
 
@@ -1326,7 +1354,8 @@ const categorias = [
 
             "todos";
 
-          $$(".category-btn").forEach(b => {
+          selectedFamily = "";
+          $$(".category-btn[data-category]").forEach(b => {
 
             b.classList.toggle(
 
@@ -1395,6 +1424,7 @@ const categorias = [
         () => {
 
           selectedCategory = "todos";
+          selectedFamily = "";
 
           const search =
 
@@ -1412,7 +1442,7 @@ const categorias = [
 
           });
 
-          $$(".category-btn").forEach(button => {
+          $$(".category-btn[data-category]").forEach(button => {
 
             button.classList.toggle(
 
@@ -4382,8 +4412,7 @@ const categorias = [
 @media(max-width:430px) { .volume-benefit { padding:13px; gap:9px; } .volume-benefit-icon { width:33px;height:33px;flex-basis:33px; } .volume-benefit-icon svg { width:22px;height:22px; } .volume-benefit h3 { font-size:16px; } }
 /* Ampliación del catálogo: controles discretos, sin alterar las tarjetas ni botones existentes. */
 #accessory-filter-block[hidden],#radio-tech-filter[hidden],#radio-tier-filter[hidden],.catalog-pagination[hidden]{display:none!important}
-#accessory-family{width:100%;max-width:100%;min-width:0;padding:10px 12px;background:#0b263b;color:#d7e6f1;border:1px solid #355773;border-radius:8px;font:inherit;font-size:12px;color-scheme:dark}
-#accessory-family:focus-visible,.catalog-pagination button:focus-visible{outline:2px solid #159eff;outline-offset:2px}
+.family-list[hidden]{display:none!important}.family-list .family-btn{min-height:42px;height:auto;text-align:left;padding:10px 12px}.family-list .category-name{font-size:12px;white-space:normal;overflow-wrap:anywhere}.family-list .category-meta{flex-shrink:0}.family-list .category-count{font-size:10px}.catalog-pagination button:focus-visible{outline:2px solid #159eff;outline-offset:2px}
 .accessory-filter-hint{margin:8px 0 0;color:#91b4cd;font-size:11px;line-height:1.5}
 .accessory-quote-label{font-size:9px;color:#ffb17a;border-color:#765138}
 .catalog-pagination{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px;padding:16px 0;border-top:1px solid #29465e;font:600 13px/1.5 Inter,"Segoe UI",Arial,sans-serif;color:#a9c5d9}

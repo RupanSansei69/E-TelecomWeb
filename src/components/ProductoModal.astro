@@ -155,7 +155,7 @@ import productos from "../data/productos.json";
     info.filter(([,v])=>Boolean(v)).forEach(([k,v])=>specs?.append(row(k,v)));
     const groupLabels:Record<string,string>={VHF_ANALOGO:'Faenas que operan con VHF análogo',MOTOTRBO_VHF:'Faenas que operan con MOTOTRBO VHF',TETRA_400:'Faenas que operan con TETRA 400 MHz',TETRA_800:'Faenas que operan con TETRA 800 MHz',P25_UHF:'Faenas que operan con P25 UHF',P25_VHF:'Faenas que operan con P25 VHF'};
     accessoryCompatibility=Boolean(product.solo_cotizacion && product.categoria==='accesorios');
-    setText('pm-compat-title',accessoryCompatibility?'Familias de radios indicadas':`Faenas de compatibilidad · ${product.tecnologia}${product.banda ? ' · '+product.banda : ''}`);
+    setText('pm-compat-title',accessoryCompatibility?(product.categoria==='licencias'?'Modelos con activación opcional según listado':'Familias de radios indicadas'):`Faenas de compatibilidad · ${product.tecnologia}${product.banda ? ' · '+product.banda : ''}`);
     setText('pm-compat-note',accessoryCompatibility?'Familias de referencia informadas en la lista técnica. Confirma el modelo exacto, conector, banda, versión y certificación antes de adquirir el accesorio.':'Faenas informadas por E-Telecom para este equipo. La operación efectiva requiere validar frecuencia, programación, licencias y autorización de cada faena.');
     currentFaenas=accessoryCompatibility?(product.compatibilidad||[]):(product.faenas||[]);expanded=false;
     const compat=byId('pm-compat-section');if(compat)compat.hidden=!currentFaenas.length;

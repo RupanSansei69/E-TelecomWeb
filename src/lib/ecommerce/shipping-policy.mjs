@@ -4,7 +4,7 @@ export function getShippingPolicy(value) {
   const freeShipping = value === undefined || value === "" || value === "true";
   return { freeShipping, estado: freeShipping ? "gratis" : "por_confirmar", costo: freeShipping ? 0 : null };
 }
-const physicalCategories = new Set(["portatiles", "moviles", "satelitales", "repetidores", "repetidores-moviles", "accesorios"]);
+const physicalCategories = new Set(["portatiles", "moviles", "satelitales", "repetidores", "repetidores-moviles", "accesorios", "repuestos"]);
 export function isPhysicalProduct(product) {
   return physicalCategories.has(product?.categoria);
 }
