@@ -13982,7 +13982,7 @@
     "categoria": "accesorios",
     "tipo": "Cable / accesorio de conexión",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://cdn11.bigcommerce.com/s-jcjeexuxos/images/stencil/500x659/products/493/727/AAD66X502__46667.1663252562.jpg?c=1",
     "descripcion": "Cable de interfaz CT-104A para FIF-12A",
     "caracteristicas": [
       "Código de parte: AAD66X502",
@@ -14006,7 +14006,7 @@
       "VX-2200"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -14988,7 +14988,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador / accesorio de carga",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/3004209t01.webp",
     "descripcion": "Cable de alimentación Euro",
     "caracteristicas": [
       "Código de parte: 3004209T01",
@@ -15013,7 +15013,7 @@
       "R2"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -19735,7 +19735,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono parlante remoto",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.datamatik.no/uploads/bilder/produkter/52138-large-MH-45B4B%5B2%5D.jpg",
     "descripcion": "MH-45B4B Micrófono de altavoz con cancelación de ruido",
     "caracteristicas": [
       "Código de parte: A13960507",
@@ -19759,7 +19759,7 @@
       "VX-264"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -19768,7 +19768,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://cdn11.bigcommerce.com/s-jcjeexuxos/images/stencil/500x659/products/473/793/AAF13X501__97105.1663685736.jpg?c=1",
     "descripcion": "MD-12A8J Micrófono de escritorio",
     "caracteristicas": [
       "Código de parte: AAF13X501",
@@ -19793,7 +19793,7 @@
       "VX1700"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
