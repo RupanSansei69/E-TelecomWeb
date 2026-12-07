@@ -3523,7 +3523,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-hae4003a.webp",
     "descripcion": "450-470 MHz, 1/4 onda montaje de techo",
     "caracteristicas": [
       "Código de parte: HAE4003",
@@ -4447,7 +4447,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-hae4002.webp",
     "descripcion": "403-430 MHz, 1/4 onda montaje de techo",
     "caracteristicas": [
       "Código de parte: HAE4002",
@@ -4483,7 +4483,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-hae4004.webp",
     "descripcion": "470-512 MHz, 1/4 onda montaje de techo",
     "caracteristicas": [
       "Código de parte: HAE4004",
@@ -4516,7 +4516,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-hae4013a.webp",
     "descripcion": "494-512 MHz, 3,5 dB de ganancia montaje de techo",
     "caracteristicas": [
       "Código de parte: HAE4013",
@@ -4549,7 +4549,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-hae6020.webp",
     "descripcion": "Antena combinada GPS UHF 1/4 onda 470-527 MHz",
     "caracteristicas": [
       "Código de parte: HAE6020",
@@ -4584,7 +4584,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-hae6022.webp",
     "descripcion": "Especificaciones técnicas pendientes de confirmación.",
     "caracteristicas": [
       "Código de parte: HAE6022",
@@ -4620,7 +4620,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-haf4013a.webp",
     "descripcion": "806–941 MHz antena corta con montaje perforado mini U",
     "caracteristicas": [
       "Código de parte: HAF4013",
@@ -4686,7 +4686,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-haf4025a.webp",
     "descripcion": "806–941 MHz, 1/4 onda con montaje perforado",
     "caracteristicas": [
       "Código de parte: HAF4025",
@@ -4719,7 +4719,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-haf4026a.webp",
     "descripcion": "806–941 MHz, 3dB de ganancia montaje perforado mini U",
     "caracteristicas": [
       "Código de parte: HAF4026",
@@ -4752,7 +4752,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-haf4029a.webp",
     "descripcion": "Combinación de GPS+RF, 806-941 MHz, 1/4 de onda, montaje perforado, mini-u",
     "caracteristicas": [
       "Código de parte: HAF4029",
@@ -4785,7 +4785,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-haf4033.webp",
     "descripcion": "Combinación de GPS+RF, 806-941 MHz, ganancia de 5dB, montaje perforado, mini-U",
     "caracteristicas": [
       "Código de parte: HAF4033",
@@ -4818,7 +4818,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-pmae4031a.webp",
     "descripcion": "Antena combinada GPS UHF 450-470 MHz, 1/4 de onda montaje perforado",
     "caracteristicas": [
       "Código de parte: PMAE4031",
@@ -4851,7 +4851,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-pmae4033.webp",
     "descripcion": "Antena combinada GPS UHF 450-470 MHz, 3,5 dB , montaje perforado",
     "caracteristicas": [
       "Código de parte: PMAE4033",
@@ -4884,7 +4884,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-pmae4034a.webp",
     "descripcion": "Antena combinada GPS UHF 450-470 MHz, 5 dB, montaje perforado",
     "caracteristicas": [
       "Código de parte: PMAE4034",
@@ -4917,7 +4917,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-pman4000a.webp",
     "descripcion": "Antena de GPS montaje fijo",
     "caracteristicas": [
       "Código de parte: PMAN4000",
@@ -4952,7 +4952,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-pman4001a.webp",
     "descripcion": "Antena GPS para montaje de ventana",
     "caracteristicas": [
       "Código de parte: PMAN4001",
@@ -5022,7 +5022,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-rad4216.webp",
     "descripcion": "Combinación de antena 1/4 de onda con conector mini U para GPS y VHF, 150,8-162 MHz",
     "caracteristicas": [
       "Código de parte: RAD4216",
@@ -5055,7 +5055,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-rad4218a.webp",
     "descripcion": "Combinación de antena, ganancia 3 dB y conector mini U para GPS y VHF, 146-172 MHz",
     "caracteristicas": [
       "Código de parte: RAD4218",
@@ -5122,7 +5122,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-rae4004arb.webp",
     "descripcion": "450-470 MHz, 5dB de ganancia montaje perforado",
     "caracteristicas": [
       "Código de parte: RAE4004ARB",
@@ -5156,7 +5156,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-rae4163arb.webp",
     "descripcion": "410‐430 MHz UHF antena corta con montaje perforado",
     "caracteristicas": [
       "Código de parte: RAE4163ARB",
@@ -5189,7 +5189,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-rae4164arb.webp",
     "descripcion": "430‐450 MHz UHF antena corta con montaje perforado",
     "caracteristicas": [
       "Código de parte: RAE4164ARB",
@@ -14060,7 +14060,7 @@
     "categoria": "accesorios",
     "tipo": "Cable / accesorio de conexión",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-gkn6266a.webp",
     "descripcion": "Cable adaptador de antena a conector BCN",
     "caracteristicas": [
       "Código de parte: GKN6266",
@@ -16067,7 +16067,7 @@
     "categoria": "accesorios",
     "tipo": "Adaptador",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-conectores-y-adaptadores.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-hkn9557a.webp",
     "descripcion": "Adaptador PL259/mini-UHF",
     "caracteristicas": [
       "Código de parte: HKN9557",
@@ -16600,7 +16600,7 @@
     "categoria": "accesorios",
     "tipo": "Fuente de poder",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fuentes-de-poder.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-hpn4007d.webp",
     "descripcion": "Fuente de alimentacion y cable",
     "caracteristicas": [
       "Código de parte: HPN4007",
@@ -22136,7 +22136,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-3060665a04.webp",
     "descripcion": "Cable de alimentación de CA (funciona con la fuente de poder GPN6145)",
     "caracteristicas": [
       "Código de parte: 3060665A04",
@@ -22384,7 +22384,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-gln7318a-1.webp",
     "descripcion": "Bandeja de escritorio con altavoz",
     "caracteristicas": [
       "Código de parte: GLN7318",
@@ -22493,7 +22493,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-hkn9088b.webp",
     "descripcion": "Cable adaptador para estación de control (8 pies)",
     "caracteristicas": [
       "Código de parte: HKN9088",
@@ -22872,7 +22872,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-pmln6404.webp",
     "descripcion": "Kit de montaje remoto móvil",
     "caracteristicas": [
       "Código de parte: PMLN6404",
@@ -23005,7 +23005,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-rln6465.webp",
     "descripcion": "In-dash mounting kit-din",
     "caracteristicas": [
       "Código de parte: RLN6465",
@@ -23177,7 +23177,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-rsn4005a_.webp",
     "descripcion": "Bandeja parlante para escritorio",
     "caracteristicas": [
       "Código de parte: RSN4005",
