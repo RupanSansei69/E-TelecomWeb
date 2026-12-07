@@ -16044,7 +16044,7 @@
     "categoria": "accesorios",
     "tipo": "Adaptador",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-conectores-y-adaptadores.svg",
+    "imagen": "https://cdnx.jumpseller.com/radioclub/image/50918959/resize/540/540?1721444591=",
     "descripcion": "ADAPTADOR NMO a 3/8\"",
     "caracteristicas": [
       "Código de parte: 1295",
@@ -16064,8 +16064,9 @@
     "subcategoria": "Conectores y adaptadores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.radioclub.cl/tram-browning-1295-adaptador-nmo-a-38"
   },
   {
     "id": "accesorio-tram-browning-1296",
@@ -16073,7 +16074,7 @@
     "categoria": "accesorios",
     "tipo": "Adaptador",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-conectores-y-adaptadores.svg",
+    "imagen": "https://cdnx.jumpseller.com/radioclub/image/50919007/resize/540/540?1721444786=",
     "descripcion": "ADAPTADOR DE MONTAJE DE ANTENA MÓVIL (NMO) A CONECTOR UHF HEMBRA",
     "caracteristicas": [
       "Código de parte: 1296",
@@ -16093,8 +16094,9 @@
     "subcategoria": "Conectores y adaptadores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.radioclub.cl/tram-browning-1296-adaptador-de-montaje-de-antena-movil-nmo-a-conector-uhf-hembra"
   },
   {
     "id": "accesorio-tram-browning-1300",
@@ -22069,7 +22071,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://cdnx.jumpseller.com/radioclub/image/50917957/resize/540/540?1721442122=",
     "descripcion": "MONTAJE DE ACERO INOXIDABLE ESPEJO, 17 RG-58 W/PL-259",
     "caracteristicas": [
       "Código de parte: 1249-MUHF",
@@ -22089,8 +22091,9 @@
     "subcategoria": "Montaje e instalación",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.radioclub.cl/tram-browning-1249-muhf-montaje-de-acero-inoxidable-espejo-17-rg-58-wpl-259"
   },
   {
     "id": "accesorio-tram-browning-1251",
@@ -22098,7 +22101,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://cdnx.jumpseller.com/radioclub/image/50918090/resize/540/540?1721440525=",
     "descripcion": "MONTAJE PERFORADO 3/4¨ NMO, 17´CABLE RG58A/U SIN CONECTOR",
     "caracteristicas": [
       "Código de parte: 1251",
@@ -22118,8 +22121,9 @@
     "subcategoria": "Montaje e instalación",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.radioclub.cl/tram-browning-1251-montaje-perforado-34-nmo-17cable-rg58au-sin-conector"
   },
   {
     "id": "accesorio-tram-browning-1255",
@@ -22127,7 +22131,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://cdnx.jumpseller.com/radioclub/image/50918346/resize/540/540?1721441783=",
     "descripcion": "MONTAJE -L, 3/4\" PERFORADO, ACERO INOXIDABLE",
     "caracteristicas": [
       "Código de parte: 1255",
@@ -22147,8 +22151,9 @@
     "subcategoria": "Montaje e instalación",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.radioclub.cl/tram-browning-1255-montaje-l-34-perforado-acero-inoxidable"
   },
   {
     "id": "accesorio-tram-browning-1255f",
@@ -22156,7 +22161,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://cdnx.jumpseller.com/radioclub/image/50918530/resize/540/540?1721442783=",
     "descripcion": "BRACKET ACERO INOXIDABLE PERFORADO 3/4",
     "caracteristicas": [
       "Código de parte: 1255F",
@@ -22176,8 +22181,9 @@
     "subcategoria": "Montaje e instalación",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.radioclub.cl/tram-browning-1255f-bracket-acero-inoxidable-perforado-34-platina-plana-de-montaje-antena-con-conector-nmo"
   },
   {
     "id": "accesorio-tram-browning-1470",
@@ -22185,7 +22191,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://cdnx.jumpseller.com/radioclub/image/50918883/resize/540/540?1721444310=",
     "descripcion": "KIT PLANO NMO TO N FEMALE, 20-1/2\" RADIALS",
     "caracteristicas": [
       "Código de parte: 1470",
@@ -22205,8 +22211,9 @@
     "subcategoria": "Montaje e instalación",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.radioclub.cl/tram-browning-1470-kit-plano-nmo-to-n-female-20-12-radials"
   },
   {
     "id": "accesorio-motorola-3060665a04",
@@ -22279,7 +22286,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://cdnx.jumpseller.com/radioclub/image/50918800/resize/540/540?1721443927=",
     "descripcion": "MONTAJE 3/4\"NMO TAPAMALETA, 5 M CABLE RG-58, CONECTOR MINI UHF MACHO",
     "caracteristicas": [
       "Código de parte: BR-1020MUHF",
@@ -22299,8 +22306,9 @@
     "subcategoria": "Montaje e instalación",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.radioclub.cl/tram-browning-br-1020muhf-montaje-34nmo-tapa-maleta-5-m-cable-rg-58-conector-mini-uhf-macho"
   },
   {
     "id": "accesorio-tram-browning-br-1020uhf",
@@ -22308,7 +22316,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://cdnx.jumpseller.com/radioclub/image/50918679/resize/540/540?1721443392=",
     "descripcion": "MONTAJE TAPAMALETA 3/4¨ NMO, CABLE RG58A/U CONECTOR UHF PL259",
     "caracteristicas": [
       "Código de parte: BR-1020UHF",
@@ -22328,8 +22336,9 @@
     "subcategoria": "Montaje e instalación",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.radioclub.cl/tram-browning-br-1020uhf-montaje-tapa-maleta-34-nmo-cable-rg58au-conector-uhf-pl259"
   },
   {
     "id": "accesorio-tram-browning-br-311",
@@ -22337,7 +22346,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://cdnx.jumpseller.com/radioclub/image/50918600/resize/540/540?1721443082=",
     "descripcion": "MONTAJE TAPAMALETA 3/4¨ NMO, 17´CABLE RG58A/U CONECTOR UHF PL259",
     "caracteristicas": [
       "Código de parte: BR-311",
@@ -22357,8 +22366,9 @@
     "subcategoria": "Montaje e instalación",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.radioclub.cl/tram-browning-br-311-montaje-de-34-nmo-para-cajuela-5-m-de-cable-rg-58au-conector-uhf-pl-259-macho"
   },
   {
     "id": "accesorio-tram-browning-br-311-muhf",
@@ -22366,7 +22376,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://cdnx.jumpseller.com/radioclub/image/50918747/resize/540/540?1721443605=",
     "descripcion": "MONTAJE TAPAMALETA 3/4¨ NMO, 17´CABLE RG58A/U CONECTOR MINI UHF MACHO",
     "caracteristicas": [
       "Código de parte: BR-311-MUHF",
@@ -22386,8 +22396,9 @@
     "subcategoria": "Montaje e instalación",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.radioclub.cl/tram-browning-br-311-muhf-montaje-tapa-maleta-34-nmo-17cable-rg58au-conector-mini-uhf-macho"
   },
   {
     "id": "accesorio-motorola-ftn6083",
