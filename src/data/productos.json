@@ -15151,7 +15151,7 @@
     "categoria": "accesorios",
     "tipo": "Base de carga",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://radiosdecomunicacion.com/wp-content/uploads/2022/05/VZ30_cargador_motorola_CZ083B018_base-600x600.jpg",
     "descripcion": "CV05 Charger Base",
     "caracteristicas": [
       "Código de parte: CZ083C018",
@@ -15174,7 +15174,7 @@
       "VZ-30"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -16318,7 +16318,7 @@
     "categoria": "accesorios",
     "tipo": "Conector",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-conectores-y-adaptadores.svg",
+    "imagen": "https://tessco-product-images-commerce-cloud-prod.s3.amazonaws.com/Images/450x450/50-ohm-n-male-crimp-connector-16526.jpg",
     "descripcion": "CONECTOR N MACHO CRIMP/RG-8/U RG-213/U CBL-GRP E AG/AU/PTFE",
     "caracteristicas": [
       "Código de parte: RFN10063E",
@@ -16338,7 +16338,7 @@
     "subcategoria": "Conectores y adaptadores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -19665,7 +19665,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://tripleaccess.com.my/wp-content/uploads/2024/08/3075336b07-2.jpg",
     "descripcion": "Cable de reemplazo de micrófono compacto",
     "caracteristicas": [
       "Código de parte: 3075336B07",
@@ -19691,7 +19691,7 @@
       "DGM8000/8000e 8500/8500e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -19700,7 +19700,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.radiotronics.co.uk/media/catalog/product/cache/1/image/500x500/4573d46b2329ac31812152206c9cc806/m/o/motorola-3075336b10.jpg",
     "descripcion": "Tarea pesada/ cable de reemplazo del micrófono del teclado",
     "caracteristicas": [
       "Código de parte: 3075336B10",
@@ -19726,7 +19726,7 @@
       "DGM8000/8000e 8500/8500e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -23373,7 +23373,7 @@
     "categoria": "repuestos",
     "tipo": "Repuesto / consumible",
     "tecnologia": "REPUESTOS",
-    "imagen": "/images/accesorios/pendiente-repuestos-y-consumibles.svg",
+    "imagen": "https://www.radiotronics.co.uk/media/catalog/product/cache/1/image/500x500/4573d46b2329ac31812152206c9cc806/1/5/15012157001.jpg",
     "descripcion": "Protector de polvo",
     "caracteristicas": [
       "Código de parte: 15012157001",
@@ -23397,7 +23397,7 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -23406,7 +23406,7 @@
     "categoria": "repuestos",
     "tipo": "Tapa / cubierta",
     "tecnologia": "REPUESTOS",
-    "imagen": "/images/accesorios/pendiente-repuestos-y-consumibles.svg",
+    "imagen": "https://catalog.m4dconnect.com/images/1571477l01__157993.png",
     "descripcion": "Cubierta de polvo del conector accesorio",
     "caracteristicas": [
       "Código de parte: 1571477L01",
@@ -23431,7 +23431,7 @@
       "DGP 6100+"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
