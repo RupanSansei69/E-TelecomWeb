@@ -4002,7 +4002,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://intercompras.com/images/product/TRAM_BROWNING_1115_251006103413.jpg",
     "descripcion": "1/4 ONDA NMO ANTENA, 136-940MHZ",
     "caracteristicas": [
       "Código de parte: 1115",
@@ -4022,8 +4022,9 @@
     "subcategoria": "Antenas móviles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://intercompras.com/p/antena-movil-tram-browning-ajustable-en-campo-mhz-base-magnetica-montaje-265139"
   },
   {
     "id": "accesorio-tram-browning-1116",
@@ -8385,7 +8386,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.atlanticradiocorp.com/cdn/shop/files/HMN9036Aa.png?v=1770999210",
     "descripcion": "Auricular con Mic de pinza y PTT",
     "caracteristicas": [
       "Código de parte: HMN8435",
@@ -8405,8 +8406,9 @@
     "subcategoria": "Audio y vigilancia",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.atlanticradiocorp.com/products/motorola-hmn9036"
   },
   {
     "id": "accesorio-motorola-hmn9036",
@@ -8414,7 +8416,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.atlanticradiocorp.com/cdn/shop/files/HMN9036Aa.png?v=1770999210",
     "descripcion": "Auricular con micrófono de pinza y PTT",
     "caracteristicas": [
       "Código de parte: HMN9036",
@@ -8438,8 +8440,9 @@
       "EP450"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.atlanticradiocorp.com/products/motorola-hmn9036"
   },
   {
     "id": "accesorio-motorola-nntn8125",
