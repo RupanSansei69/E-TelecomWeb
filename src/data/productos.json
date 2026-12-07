@@ -7647,7 +7647,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.motorolasolutions.com/content/dam/msi/images/business/_images/_static_files/pmaf4003.jpg",
     "descripcion": "Antena helicoidal de 800/900 MHz y GPS (806-941 MHz) - Intrínsecamente Segura (FM)",
     "caracteristicas": [
       "Código de parte: PMAF4003",
@@ -7670,8 +7670,9 @@
       "DGP 6100+"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.motorolasolutions.com/es_xl/products/two-way-radio-accessories/antenna-accessories/portable-radio-antennas/pmaf4003.html"
   },
   {
     "id": "accesorio-motorola-pmaf4009",
@@ -8661,7 +8662,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/nntn8299.webp",
     "descripcion": "Remplazo eartips. *Serie DEP500 sólo versión e",
     "caracteristicas": [
       "Código de parte: NNTN8299",
@@ -8694,8 +8695,9 @@
       "SL8550 e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-nntn8299/"
   },
   {
     "id": "accesorio-motorola-nntn8361",
@@ -8815,7 +8817,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.motorolasolutions.com/content/dam/msi/images/en_xp/products/accessories/NNTN8737A_earpiece.jpg",
     "descripcion": "Adaptador de auricular comercial 3. 5, multipack (pk de 10 NNTN8309)",
     "caracteristicas": [
       "Código de parte: NNTN8737",
@@ -8844,8 +8846,9 @@
       "SL8550 e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.motorolasolutions.com/en_xp/products/two-way-radio-accessories/audio-accessories/earpieces/nntn8737.html"
   },
   {
     "id": "accesorio-motorola-ntn2570",
@@ -11991,7 +11994,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/rln5317.webp",
     "descripcion": "Auricular de 2 conectores con micrófono y PTT (beige)",
     "caracteristicas": [
       "Código de parte: RLN5317",
@@ -12015,8 +12018,9 @@
       "EP450"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-rln5317/"
   },
   {
     "id": "accesorio-motorola-rln5318",
@@ -12161,7 +12165,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.motorolasolutions.com/content/dam/msi/images/business/products/accessories/p_-_r/rln6230/_images/_staticfiles/rln6230_lg.jpg.jpg",
     "descripcion": "Kit de ruido fuerte (incluye tapones de espuma con tubo acústico). Compatible con PMLN6536",
     "caracteristicas": [
       "Código de parte: RLN6230",
@@ -12187,8 +12191,9 @@
       "SL500"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.motorolasolutions.com/es_xl/products/two-way-radio-accessories/surveillance-accessories/rln6230.html"
   },
   {
     "id": "accesorio-motorola-rln6232",
@@ -15504,7 +15509,7 @@
     "categoria": "accesorios",
     "tipo": "Base de carga",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmln4685.webp",
     "descripcion": "Base cargador Mag one Mid Rate",
     "caracteristicas": [
       "Código de parte: PMLN4685",
@@ -15527,8 +15532,9 @@
       "A8"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-pmln4685/"
   },
   {
     "id": "accesorio-motorola-pmln5397",
@@ -16963,7 +16969,7 @@
     "categoria": "accesorios",
     "tipo": "Funda",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aam03x511.webp",
     "descripcion": "LCC-261 Funda de cuero con presilla para cinturón (FNB-V133LI-UNI)",
     "caracteristicas": [
       "Código de parte: AAM03X511",
@@ -16987,8 +16993,9 @@
       "VX-261"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-aam03x511/"
   },
   {
     "id": "accesorio-motorola-aam03x513",
@@ -16996,7 +17003,7 @@
     "categoria": "accesorios",
     "tipo": "Funda",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aam03x513.webp",
     "descripcion": "LCC-261S Funda de cuero con cinturón giratorio (FNB-V133LI-UNI)",
     "caracteristicas": [
       "Código de parte: AAM03X513",
@@ -17020,8 +17027,9 @@
       "VX-261"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-aam03x513/"
   },
   {
     "id": "accesorio-motorola-aam03x514",
@@ -17029,7 +17037,7 @@
     "categoria": "accesorios",
     "tipo": "Funda",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aam03x514.webp",
     "descripcion": "LCC-261SH Funda de cuero con cinturón giratorio (FNB-V134LI-UNI)",
     "caracteristicas": [
       "Código de parte: AAM03X514",
@@ -17053,8 +17061,9 @@
       "VX-261"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-aam03x514/"
   },
   {
     "id": "accesorio-motorola-aam04x501",
@@ -17062,7 +17071,7 @@
     "categoria": "accesorios",
     "tipo": "Funda",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aam04x501.webp",
     "descripcion": "LCC-264 Funda de cuero con presilla para cinturón (FNB-V133LI-UNI)",
     "caracteristicas": [
       "Código de parte: AAM04X501",
@@ -17085,8 +17094,9 @@
       "VX-264"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-aam04x501/"
   },
   {
     "id": "accesorio-motorola-aam04x503",
@@ -17094,7 +17104,7 @@
     "categoria": "accesorios",
     "tipo": "Funda",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aam04x503.webp",
     "descripcion": "LCC-264S Funda de cuero con cinturón giratorio (FNB-V133LI-UNI)",
     "caracteristicas": [
       "Código de parte: AAM04X503",
@@ -17117,8 +17127,9 @@
       "VX-264"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-aam04x503/"
   },
   {
     "id": "accesorio-motorola-aam04x504",
@@ -17126,7 +17137,7 @@
     "categoria": "accesorios",
     "tipo": "Funda",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aam04x504.webp",
     "descripcion": "LCC-264SH Funda de cuero con cinturón giratorio (FNB-V134LI-UNI)",
     "caracteristicas": [
       "Código de parte: AAM04X504",
@@ -17149,8 +17160,9 @@
       "VX-264"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-aam04x504/"
   },
   {
     "id": "accesorio-vertex-cz072cl61",
