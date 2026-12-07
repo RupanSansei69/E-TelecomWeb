@@ -15022,7 +15022,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador múltiple",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.zoro.com/static/cms/product/large/Z1wyFzjcpEx_.JPG",
+    "imagen": "https://images.jumpseller.com/store/radioclub/28593980/_3004209T03__Motorola_3004209T03_Multi-Unit_Charger_US_Power_Cord.jpg?1739215974=",
     "descripcion": "Cable de alimentación US del cargador de múltiples unidades",
     "caracteristicas": [
       "Código de parte: 3004209T03",
@@ -15046,7 +15046,7 @@
       "SL8550 e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -15215,7 +15215,7 @@
     "categoria": "accesorios",
     "tipo": "Fuente de alimentación",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://jumpseller.s3.eu-west-1.amazonaws.com/store/radioclub/assets/20260604_135150%5B1%5D.JPG",
     "descripcion": "Fuente de Alimentación PV-05P",
     "caracteristicas": [
       "Código de parte: CZ083P009",
@@ -15238,7 +15238,7 @@
       "VX-80"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
