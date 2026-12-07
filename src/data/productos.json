@@ -6701,7 +6701,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmad4121.webp",
     "descripcion": "Antena VHF Stubby (160-174MHZ)",
     "caracteristicas": [
       "Código de parte: PMAD4121",
@@ -6837,7 +6837,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmad4147.webp",
     "descripcion": "Especificaciones técnicas pendientes de confirmación.",
     "caracteristicas": [
       "Código de parte: PMAD4147",
@@ -8831,7 +8831,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-ntn2570c.webp",
     "descripcion": "Auricular con cable de 12 \"y cápsula push-to-talk",
     "caracteristicas": [
       "Código de parte: NTN2570",
@@ -8864,7 +8864,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-ntn2571b.webp",
     "descripcion": "Cápsula PPT inalámbrica",
     "caracteristicas": [
       "Código de parte: NTN2571",
@@ -9207,7 +9207,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln5096a.webp",
     "descripcion": "D-Style con mic. FM / UL",
     "caracteristicas": [
       "Código de parte: PMLN5096",
@@ -9447,7 +9447,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln6095a.webp",
     "descripcion": "Adaptador de audio, adaptador PTT en línea, GCAI",
     "caracteristicas": [
       "Código de parte: PMLN6095",
@@ -9519,7 +9519,7 @@
     "categoria": "accesorios",
     "tipo": "Kit de vigilancia",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln6124.webp",
     "descripcion": "IMPRES 3 kit de vigilancia 3 hilos con tubo translúcido beige FM / UL",
     "caracteristicas": [
       "Código de parte: PMLN6124",
@@ -9735,7 +9735,7 @@
     "categoria": "accesorios",
     "tipo": "Kit de vigilancia",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln6130.webp",
     "descripcion": "IMPRES 2 wire kit de vigilancia con tubo translúcido beige, FM / UL",
     "caracteristicas": [
       "Código de parte: PMLN6130",
@@ -10444,7 +10444,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln6767.webp",
     "descripcion": "PTT de cuerpo remoto (para uso con el módulo de interfaz PMLN6827)",
     "caracteristicas": [
       "Código de parte: PMLN6767",
@@ -10480,7 +10480,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln6827.webp",
     "descripcion": "Módulo de interfaz PTT",
     "caracteristicas": [
       "Código de parte: PMLN6827",
@@ -10516,7 +10516,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln6830.webp",
     "descripcion": "Anillo PTT remoto (para uso con el módulo de interfaz PMLN6827)",
     "caracteristicas": [
       "Código de parte: PMLN6830",
@@ -10552,7 +10552,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln6833.webp",
     "descripcion": "Transductor temple con micrófono de cancelación de ruido (requiere módulo de interfaz PMLN6827)",
     "caracteristicas": [
       "Código de parte: PMLN6833",
@@ -20886,7 +20886,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono parlante remoto",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmmn4099.webp",
     "descripcion": "Micrófono parlante remoto Windporting IMPRES grande sumergible IP68",
     "caracteristicas": [
       "Código de parte: PMMN4099",
