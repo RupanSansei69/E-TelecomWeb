@@ -4995,7 +4995,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.radiotronics.co.uk/media/catalog/product/cache/1/image/500x500/4573d46b2329ac31812152206c9cc806/m/o/motorola-pman4010-antenna.jpg",
     "descripcion": "Antena GPS activa instalación magnética",
     "caracteristicas": [
       "Código de parte: PMAN4010",
@@ -5021,8 +5021,9 @@
       "DGM8000/8000e 8500/8500e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.radiotronics.co.uk/motorola-pman4010"
   },
   {
     "id": "accesorio-motorola-rad4216",
@@ -14799,7 +14800,7 @@
     "categoria": "accesorios",
     "tipo": "Cable / accesorio de conexión",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmkn4274.webp",
     "descripcion": "Cable solo de carga USB-A a USB-C",
     "caracteristicas": [
       "Código de parte: PMKN4274",
@@ -14822,8 +14823,9 @@
       "X10d"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-pmkn4274/"
   },
   {
     "id": "accesorio-motorola-pmkn4294",
@@ -14863,7 +14865,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de programación",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmkn4311.webp",
     "descripcion": "Cable de programación de aplicaciones USB-c a USB-C",
     "caracteristicas": [
       "Código de parte: PMKN4311",
@@ -14886,8 +14888,9 @@
       "X10d"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-pmkn4311/"
   },
   {
     "id": "accesorio-motorola-rkn4136",
