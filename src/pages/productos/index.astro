@@ -27,6 +27,7 @@ const nombresCategorias: Record<string, string> = {
 
 // Solo mostramos categorías que realmente tienen productos.
 // Los IDs siguen intactos para conservar el funcionamiento de los filtros.
+const familiasAccesorios = [...new Set(productos.filter(p => p.categoria === "accesorios").map(p => p.subcategoria).filter((f): f is string => typeof f === "string"))].sort((a,b) => a.localeCompare(b,"es"));
 const categorias = [
   { id: "todos", nombre: "Todos los Productos", cantidad: productos.length },
   ...Object.entries(nombresCategorias)
@@ -210,7 +211,16 @@ const categorias = [
 
             </div>
 
-            <div class="filter-block">
+            <div class="filter-block" id="accessory-filter-block" hidden>
+              <h2>Familia de accesorios</h2>
+              <select id="accessory-family" aria-label="Familia de accesorios">
+                <option value="">Todas las familias</option>
+                {familiasAccesorios.map(familia => <option value={familia}>{familia}</option>)}
+              </select>
+              <p class="accessory-filter-hint">Busca por SKU, marca o familia de radio compatible.</p>
+            </div>
+
+            <div class="filter-block" id="radio-tech-filter">
 
               <h2>Tecnología / Sistema</h2>
 
@@ -264,7 +274,7 @@ const categorias = [
 
             </div>
 
-            <div class="filter-block">
+            <div class="filter-block" id="radio-tier-filter">
               <h2>Gama del Equipo</h2>
               <label class="filter-label"><input type="checkbox" class="tier-filter" value="LOW TIER" /> Low Tier</label>
               <label class="filter-label"><input type="checkbox" class="tier-filter" value="MID TIER" /> Mid Tier</label>
@@ -359,13 +369,13 @@ const categorias = [
               </div>
             </section>
 
-            {comercialDemo && <div class="commercial-demo-notice">Vista de prueba: precios y stock ficticios. Los códigos de modelo se incorporarán tras su verificación.</div>}
+            {comercialDemo && <div class="commercial-demo-notice">Vista de prueba: precios y stock de radios ficticios. Los accesorios nuevos tienen códigos de parte informados por el distribuidor; su compra directa, precio y disponibilidad quedan pendientes.</div>}
 
             <div class="products-grid" id="products-grid">
 
               {productos.map((producto) => {
                 const datos = comercial.get(producto.id);
-                const disponible = Boolean(datos?.habilitado && datos.stockDisponible > 0);
+                const disponible = !producto.solo_cotizacion && Boolean(datos?.habilitado && datos.stockDisponible > 0);
                 const precioNeto = datos?.precioNeto;
                 return (
 
@@ -376,7 +386,7 @@ const categorias = [
                   data-id={producto.id}
 
                   data-name={producto.nombre}
-                  data-model-code={datos?.sku ?? ""}
+                  data-model-code={producto.sku ?? datos?.sku ?? ""}
                   data-model-name={producto.modelo ?? ""}
                   data-price-net={precioNeto ?? ""}
 
@@ -399,7 +409,7 @@ const categorias = [
 
                       src={producto.imagen}
 
-                      alt={producto.nombre}
+                      alt={producto.imagen_pendiente ? "Icono de familia: fotografía pendiente" : producto.nombre}
 
                       loading="lazy"
 
@@ -439,7 +449,7 @@ const categorias = [
                           <span class="commercial-dot" aria-hidden="true"></span>
                           {disponible ? "Disponible" : "Consultar disponibilidad"}
                         </span>
-                        {comercialDemo && <span class="commercial-demo">DEMO</span>}
+                        {comercialDemo && !producto.solo_cotizacion && <span class="commercial-demo">DEMO</span>}{producto.solo_cotizacion && <span class="commercial-demo accessory-quote-label">COTIZACIÓN</span>}
                       </div>
                       <div class="commercial-price">
                         <span class="commercial-kicker">Precio unitario neto</span>
@@ -448,7 +458,7 @@ const categorias = [
                       <div class="commercial-meta">
                         <div class="commercial-meta-row">
                           <span>SKU / modelo</span>
-                          <span class="commercial-code">{datos?.sku ?? "XXX.XXX"}</span>
+                          <span class="commercial-code">{producto.sku ?? datos?.sku ?? "XXX.XXX"}</span>
                         </div>
                         <div class="commercial-meta-row">
                           <span>Stock</span>
@@ -536,7 +546,7 @@ const categorias = [
                       <div class="product-actions">
                         <button class="add-cart" type="button" disabled={!disponible} aria-label={disponible ? `Agregar ${producto.nombre} al carrito` : "Compra directa sin confirmar"}>
                           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l2.5 11h12l2.5-8H5.7"/><circle cx="9" cy="19.5" r="1.7" fill="currentColor" stroke="none"/><circle cx="18" cy="19.5" r="1.7" fill="currentColor" stroke="none"/></svg>
-                          <span>{disponible ? "Agregar al carrito" : "Compra sin confirmar"}</span>
+                          <span>{disponible ? "Agregar al carrito" : producto.solo_cotizacion ? "Solo cotización" : "Compra sin confirmar"}</span>
                         </button>
                         <button class="add-quote" type="button">
                           <span>Cotizar</span>
@@ -554,6 +564,11 @@ const categorias = [
               })}
 
             </div>
+            <nav id="catalog-pagination" class="catalog-pagination" aria-label="Páginas del catálogo" hidden>
+              <button type="button" id="catalog-prev" aria-label="Página anterior">← Anterior</button>
+              <span id="catalog-page" aria-live="polite"></span>
+              <button type="button" id="catalog-next" aria-label="Página siguiente">Siguiente →</button>
+            </nav>
 
             <div
 
@@ -833,6 +848,10 @@ const categorias = [
 
         descripcion: string;
         gama?: string;
+        sku?: string;
+        subcategoria?: string;
+        compatibilidad?: string[];
+        solo_cotizacion?: boolean;
 
       };
 
@@ -849,6 +868,9 @@ const categorias = [
         document.getElementById("catalog-data")?.textContent || "[]"
 
       ) as Product[];
+      const catalogById = new Map(catalog.map(p => [p.id,p]));
+      const catalogIndex = new Map(catalog.map((p,i) => [p.id,i]));
+      const catalogCards = Array.from(document.querySelectorAll<HTMLElement>(".product-card"));
 
       const storageKey = "etelecom-cotizacion-v1";
 
@@ -1218,185 +1240,75 @@ const categorias = [
 
       // ==========================================
 
-      function filterProducts() {
-
-        const search = (
-
-          ($("#search-input") as HTMLInputElement)?.value || ""
-
-        )
-
-          .toLocaleLowerCase("es")
-
-          .trim();
-
-        const selectedTiers = $$(".tier-filter")
-          .filter(el => (el as HTMLInputElement).checked)
-          .map(el => (el as HTMLInputElement).value);
-
-        const selectedTech = $$(".tech-filter")
-
-          .filter(element =>
-
-            (element as HTMLInputElement).checked
-
-          )
-
-          .map(element =>
-
-            (element as HTMLInputElement).value
-
-          );
-
-        const sort = (
-
-          ($("#sort-products") as HTMLSelectElement)?.value ||
-
-          "default"
-
-        );
-
-        const cards =
-
-          $$(".product-card") as HTMLElement[];
-
-        const visible = cards.filter(card => {
-
-          const product = catalog.find(
-
-            p => p.id === card.dataset.id
-
-          );
-
-          if (!product) return false;
-
-          const matchesCategory =
-
-            selectedCategory === "todos" ||
-
-            product.categoria === selectedCategory;
-
-          const searchable = `
-
-            ${product.nombre}
-
-            ${product.tipo}
-
-            ${product.tecnologia}
-
-            ${product.descripcion}
-            ${card.dataset.modelCode || ""}
-            ${card.dataset.modelName || ""}
-
-          `.toLocaleLowerCase("es");
-
-          const matchesSearch =
-
-            searchable.includes(search);
-
-          const matchesTech =
-
-            selectedTech.length === 0 ||
-
-            selectedTech.includes(product.tecnologia);
-
-          const matchesTier = selectedTiers.length === 0 || selectedTiers.includes(product.gama || "");
-
-          const show =
-
-            matchesTier &&
-
-            matchesCategory &&
-
-            matchesSearch &&
-
-            matchesTech;
-
-          card.hidden = !show;
-
-          return show;
-
-        });
-
-        if (sort !== "default") {
-
-          visible.sort((a, b) => {
-
-            const comparison = (
-
-              a.dataset.name || ""
-
-            ).localeCompare(
-
-              b.dataset.name || "",
-
-              "es"
-
-            );
-
-            return sort === "az"
-
-              ? comparison
-
-              : -comparison;
-
-          });
-
-        } else {
-
-          visible.sort(
-
-            (a, b) =>
-
-              catalog.findIndex(
-
-                p => p.id === a.dataset.id
-
-              ) -
-
-              catalog.findIndex(
-
-                p => p.id === b.dataset.id
-
-              )
-
-          );
-
+      const CATALOG_PAGE_SIZE = 24;
+      let catalogPage = 1;
+      let matchingCards: HTMLElement[] = [];
+      const normalizeSearch = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("es").trim();
+      function updateCategoryFilters() {
+        const accessories = selectedCategory === "accesorios";
+        const block = document.getElementById("accessory-filter-block");
+        if (block) block.hidden = !accessories;
+        const family = document.getElementById("accessory-family") as HTMLSelectElement | null;
+        if (family && !accessories) family.value = "";
+        for (const id of ["radio-tech-filter","radio-tier-filter"]) {
+          const el = document.getElementById(id);
+          if (el) el.hidden = accessories;
         }
-
-        const grid =
-
-          document.getElementById("products-grid");
-
-        visible.forEach(card => {
-
-          grid?.appendChild(card);
-
-        });
-
-        const counter =
-
-          document.getElementById("result-count");
-
-        if (counter) {
-
-          counter.textContent =
-
-            `${visible.length} productos encontrados`;
-
-        }
-
-        const empty =
-
-          document.getElementById("empty-state");
-
-        if (empty) {
-
-          empty.hidden = visible.length !== 0;
-
-        }
-
+        if (accessories) for (const el of document.querySelectorAll<HTMLInputElement>(".tier-filter,.tech-filter")) el.checked = false;
       }
+      function renderCatalogPage(next: number, scroll = false) {
+        const total = matchingCards.length, pages = Math.max(1,Math.ceil(total / CATALOG_PAGE_SIZE));
+        catalogPage = Math.min(pages,Math.max(1,next));
+        const first = (catalogPage - 1) * CATALOG_PAGE_SIZE;
+        const shown = matchingCards.slice(first,first+CATALOG_PAGE_SIZE);
+        const shownSet = new Set(shown);
+        for (const card of catalogCards) card.hidden = !shownSet.has(card);
+        const grid = document.getElementById("products-grid");
+        shown.forEach(card => grid?.appendChild(card));
+        const counter = document.getElementById("result-count");
+        if (counter) counter.textContent = total ? `${total} productos encontrados · mostrando ${first+1}–${first+shown.length}` : "0 productos encontrados";
+        const empty = document.getElementById("empty-state");
+        if (empty) empty.hidden = total !== 0;
+        const nav = document.getElementById("catalog-pagination");
+        if (nav) nav.hidden = pages <= 1;
+        const label = document.getElementById("catalog-page");
+        if (label) label.textContent = `Página ${catalogPage} de ${pages}`;
+        const prev = document.getElementById("catalog-prev") as HTMLButtonElement | null;
+        const following = document.getElementById("catalog-next") as HTMLButtonElement | null;
+        if (prev) prev.disabled = catalogPage === 1;
+        if (following) following.disabled = catalogPage === pages;
+        if (scroll) document.querySelector(".catalog-toolbar")?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+      }
+      function filterProducts() {
+        updateCategoryFilters();
+        const search = normalizeSearch(($("#search-input") as HTMLInputElement)?.value || "");
+        const words = search.split(/\s+/).filter(Boolean);
+        const family = (document.getElementById("accessory-family") as HTMLSelectElement | null)?.value || "";
+        const tiers = Array.from(document.querySelectorAll<HTMLInputElement>(".tier-filter:checked")).map(el=>el.value);
+        const tech = Array.from(document.querySelectorAll<HTMLInputElement>(".tech-filter:checked")).map(el=>el.value);
+        const sort = ($("#sort-products") as HTMLSelectElement)?.value || "default";
+        matchingCards = catalogCards.filter(card => {
+          const product = catalogById.get(card.dataset.id || "");
+          if (!product) return false;
+          if (selectedCategory !== "todos" && product.categoria !== selectedCategory) return false;
+          if (selectedCategory === "accesorios" && family && product.subcategoria !== family) return false;
+          if (tiers.length && !tiers.includes(product.gama || "")) return false;
+          if (tech.length && !tech.includes(product.tecnologia)) return false;
+          const haystack = normalizeSearch([product.nombre,product.tipo,product.tecnologia,product.descripcion,product.sku,product.subcategoria,card.dataset.modelName,card.dataset.modelCode,...(product.compatibilidad || [])].filter(Boolean).join(" "));
+          return words.every(word => haystack.includes(word));
+        });
+        matchingCards.sort((a,b) => {
+          if (sort === "az" || sort === "za") {
+            const comparison = (a.dataset.name || "").localeCompare(b.dataset.name || "","es");
+            return sort === "az" ? comparison : -comparison;
+          }
+          return (catalogIndex.get(a.dataset.id || "") ?? 0) - (catalogIndex.get(b.dataset.id || "") ?? 0);
+        });
+        renderCatalogPage(1);
+      }
+      document.getElementById("catalog-prev")?.addEventListener("click",()=>renderCatalogPage(catalogPage-1,true));
+      document.getElementById("catalog-next")?.addEventListener("click",()=>renderCatalogPage(catalogPage+1,true));
+      document.getElementById("accessory-family")?.addEventListener("change",filterProducts);
 
       // ==========================================
 
@@ -1940,7 +1852,7 @@ const categorias = [
           if (!Array.isArray(parsed)) return [];
           return parsed.filter((item): item is CartItem =>
             typeof item?.id === "string" &&
-            catalog.some(p => p.id === item.id) &&
+            catalogById.has(item.id) && !catalogById.get(item.id)?.solo_cotizacion &&
             Number.isInteger(item.cantidad) && item.cantidad >= 1 && item.cantidad <= 999
           );
         } catch { return []; }
@@ -2052,7 +1964,7 @@ const categorias = [
         scheduleCartValidation();
       }
       function addToCart(id: string, amount: number) {
-        if (!catalog.some(p => p.id === id)) return;
+        if (!catalogById.has(id) || catalogById.get(id)?.solo_cotizacion) return;
         const cantidad = Math.min(999, Math.max(1, Math.floor(amount) || 1));
         const item = cart.find(i => i.id === id);
         if (item) item.cantidad = Math.min(999, item.cantidad + cantidad);
@@ -2212,6 +2124,7 @@ const categorias = [
         const button = card.querySelector<HTMLButtonElement>(".add-cart");
         const input = card.querySelector<HTMLInputElement>(".qty-input");
         button?.addEventListener("click", () => {
+          if (button.disabled || catalogById.get((card as HTMLElement).dataset.id || "")?.solo_cotizacion) return;
           const amount = Math.min(999, Math.max(1, Math.floor(Number(input?.value)) || 1));
           if (input) input.value = String(amount);
           const productId = (card as HTMLElement).dataset.id || "";
@@ -4467,4 +4380,14 @@ const categorias = [
 .cart-volume-benefit a { font-size:11px; }
 .cart-benefit-email { color:#a1b9cc; font-size:11px; overflow-wrap:anywhere; }
 @media(max-width:430px) { .volume-benefit { padding:13px; gap:9px; } .volume-benefit-icon { width:33px;height:33px;flex-basis:33px; } .volume-benefit-icon svg { width:22px;height:22px; } .volume-benefit h3 { font-size:16px; } }
+/* Ampliación del catálogo: controles discretos, sin alterar las tarjetas ni botones existentes. */
+#accessory-filter-block[hidden],#radio-tech-filter[hidden],#radio-tier-filter[hidden],.catalog-pagination[hidden]{display:none!important}
+#accessory-family{width:100%;max-width:100%;min-width:0;padding:10px 12px;background:#0b263b;color:#d7e6f1;border:1px solid #355773;border-radius:8px;font:inherit;font-size:12px;color-scheme:dark}
+#accessory-family:focus-visible,.catalog-pagination button:focus-visible{outline:2px solid #159eff;outline-offset:2px}
+.accessory-filter-hint{margin:8px 0 0;color:#91b4cd;font-size:11px;line-height:1.5}
+.accessory-quote-label{font-size:9px;color:#ffb17a;border-color:#765138}
+.catalog-pagination{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px;padding:16px 0;border-top:1px solid #29465e;font:600 13px/1.5 Inter,"Segoe UI",Arial,sans-serif;color:#a9c5d9}
+.catalog-pagination button{min-height:42px;padding:8px 13px;background:#0a2134;color:#b9d9ed;border:1px solid #355773;border-radius:10px;cursor:pointer;font:inherit}
+.catalog-pagination button:hover:not(:disabled){border-color:#159eff;color:#fff;background:#10354e}
+.catalog-pagination button:disabled{opacity:.45;cursor:not-allowed}
 </style>

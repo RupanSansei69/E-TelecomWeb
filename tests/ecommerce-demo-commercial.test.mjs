@@ -5,11 +5,21 @@ import { createDemoCommercialCatalog } from "../src/lib/ecommerce/demo-commercia
 import { priceCart } from "../src/lib/kame/cart-pricing.mjs";
 
 const productos = JSON.parse(readFileSync(new URL("../src/data/productos.json", import.meta.url), "utf8"));
-test("todos los productos de la vista de prueba tienen stock positivo y SKU pendiente", async () => {
+test("los equipos demo mantienen su precio, stock y SKU pendiente; los accesorios solo se cotizan", async () => {
   const demo = createDemoCommercialCatalog(productos);
   assert.equal(demo.size, productos.length);
   for (const p of productos) {
     const d = demo.get(p.id);
+    if (p.solo_cotizacion) {
+      assert.equal(d.habilitado,false);
+      assert.equal(d.stockDisponible,0);
+      assert.equal(d.precioNeto,null);
+      assert.equal(d.sku,p.sku);
+      const result = await priceCart([{id:p.id,cantidad:1}],id=>demo.get(id),"demo");
+      assert.equal(result.validado,false);
+      assert.equal(result.totales,null);
+      continue;
+    }
     assert.ok(d.stockDisponible > 0);
     assert.equal(d.habilitado, true);
     assert.equal(d.sku, null);

@@ -24,7 +24,7 @@ import productos from "../data/productos.json";
         </div>
         <div class="pm-section" id="pm-compat-section" hidden>
           <h3 id="pm-compat-title">Faenas con sistema compatible</h3>
-          <p class="pm-small">Faenas informadas por E-Telecom para este equipo. La operación efectiva requiere validar frecuencia, programación, licencias y autorización de cada faena.</p>
+          <p class="pm-small" id="pm-compat-note">Faenas informadas por E-Telecom para este equipo. La operación efectiva requiere validar frecuencia, programación, licencias y autorización de cada faena.</p>
           <div class="pm-compat-list" id="pm-compat-list"></div>
           <button type="button" class="pm-expand" id="pm-expand" aria-expanded="false">Ver todas las faenas</button>
         </div>
@@ -110,13 +110,14 @@ import productos from "../data/productos.json";
 
 </style>
 <script>
-  type Producto = {banda:string;gama:string;id:string;nombre:string;categoria:string;tipo:string;tecnologia:string;imagen:string;descripcion:string;caracteristicas:string[];frecuencia:string;fabricante:string;modelo:string;version:string;faenas:string[];grupo_compatibilidad?:string};
+  type Producto = {banda:string;gama:string;id:string;nombre:string;categoria:string;tipo:string;tecnologia:string;imagen:string;descripcion:string;caracteristicas:string[];frecuencia:string;fabricante:string;modelo:string;version:string;faenas:string[];grupo_compatibilidad?:string;sku?:string;subcategoria?:string;compatibilidad?:string[];solo_cotizacion?:boolean;imagen_pendiente?:boolean;revision_tecnica?:boolean};
   const modal = document.getElementById('producto-modal');
   const dialog = modal?.querySelector<HTMLElement>('.pm-dialog');
   const catalog = JSON.parse(document.getElementById('pm-product-data')?.textContent || '[]') as Producto[];
   let previousFocus: HTMLElement | null = null;
   let currentFaenas: string[] = [];
   let expanded = false;
+  let accessoryCompatibility = false;
   const byId = (id:string) => document.getElementById(id);
   const setText = (id:string,value:string) => {const el=byId(id);if(el) el.textContent=value;};
   function row(label:string,value:string) {
@@ -132,14 +133,14 @@ import productos from "../data/productos.json";
       const tag=document.createElement('span');tag.className='pm-compat-item';tag.textContent=f;list.append(tag);
     });
     const btn=byId('pm-expand') as HTMLButtonElement | null;
-    if(btn){btn.hidden=currentFaenas.length<=6;btn.setAttribute('aria-expanded',String(expanded));btn.textContent=expanded?'Mostrar menos faenas':`Ver todas las faenas (${currentFaenas.length})`;}
+    if(btn){btn.hidden=currentFaenas.length<=6;btn.setAttribute('aria-expanded',String(expanded));btn.textContent=expanded?(accessoryCompatibility?'Mostrar menos familias':'Mostrar menos faenas'):`Ver todas las ${accessoryCompatibility?'familias':'faenas'} (${currentFaenas.length})`;}
   }
   function openProductModal(id:string) {
     const product=catalog.find(p=>p.id===id);if(!modal||!product)return;
     previousFocus=document.activeElement as HTMLElement;
     const img=byId('pm-image') as HTMLImageElement|null;
-    if(img){img.src=product.imagen||'';img.alt=product.nombre;img.style.display=product.imagen?'block':'none';}
-    setText('pm-brand',product.fabricante||'E-TELECOM');
+    if(img){img.src=product.imagen||'';img.alt=product.imagen_pendiente?'Icono de familia: fotografía pendiente':product.nombre;img.style.display=product.imagen?'block':'none';}
+    setText('pm-brand',product.fabricante||(product.solo_cotizacion?'MARCA POR CONFIRMAR':'E-TELECOM'));
     setText('pm-type',product.tipo.toUpperCase());
     setText('pm-title',product.nombre);
     setText('pm-system',product.tecnologia+(product.version?' · '+product.version:''));
@@ -148,11 +149,15 @@ import productos from "../data/productos.json";
     (product.caracteristicas||[]).forEach(f=>{const li=document.createElement('li');li.textContent=f;features?.append(li);});
     if(section)section.hidden=!(product.caracteristicas||[]).length;
     const specs=byId('pm-specs');specs?.replaceChildren();
-    const info:[string,string][]=[['Fabricante',product.fabricante],['Modelo',product.modelo||product.nombre],['Banda de frecuencia',product.banda],['Rango de frecuencia',product.frecuencia],['Tipo de equipo',product.tipo],['Sistema',product.tecnologia],['Gama',product.gama]];
+    const info:[string,string][] = product.solo_cotizacion
+      ? [['Fabricante',product.fabricante||'Por confirmar'],['SKU / código de parte',product.sku||product.modelo],['Familia',product.subcategoria||'Accesorios'],['Rango de frecuencia',product.frecuencia],['Modalidad comercial','Solo cotización'],['Especificaciones',product.revision_tecnica?'Revisión técnica pendiente':'Según lista técnica; confirmar variante'],['Fotografía',product.imagen_pendiente?'Pendiente':'Verificada']]
+      : [['Fabricante',product.fabricante],['Modelo',product.modelo||product.nombre],['Banda de frecuencia',product.banda],['Rango de frecuencia',product.frecuencia],['Tipo de equipo',product.tipo],['Sistema',product.tecnologia],['Gama',product.gama]];
     info.filter(([,v])=>Boolean(v)).forEach(([k,v])=>specs?.append(row(k,v)));
     const groupLabels:Record<string,string>={VHF_ANALOGO:'Faenas que operan con VHF análogo',MOTOTRBO_VHF:'Faenas que operan con MOTOTRBO VHF',TETRA_400:'Faenas que operan con TETRA 400 MHz',TETRA_800:'Faenas que operan con TETRA 800 MHz',P25_UHF:'Faenas que operan con P25 UHF',P25_VHF:'Faenas que operan con P25 VHF'};
-    setText('pm-compat-title',`Faenas de compatibilidad · ${product.tecnologia}${product.banda ? ' · '+product.banda : ''}`);
-    currentFaenas=product.faenas||[];expanded=false;
+    accessoryCompatibility=Boolean(product.solo_cotizacion && product.categoria==='accesorios');
+    setText('pm-compat-title',accessoryCompatibility?'Familias de radios indicadas':`Faenas de compatibilidad · ${product.tecnologia}${product.banda ? ' · '+product.banda : ''}`);
+    setText('pm-compat-note',accessoryCompatibility?'Familias de referencia informadas en la lista técnica. Confirma el modelo exacto, conector, banda, versión y certificación antes de adquirir el accesorio.':'Faenas informadas por E-Telecom para este equipo. La operación efectiva requiere validar frecuencia, programación, licencias y autorización de cada faena.');
+    currentFaenas=accessoryCompatibility?(product.compatibilidad||[]):(product.faenas||[]);expanded=false;
     const compat=byId('pm-compat-section');if(compat)compat.hidden=!currentFaenas.length;
     renderFaenas();
     modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.classList.add('pm-no-scroll');
