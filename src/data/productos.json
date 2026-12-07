@@ -3154,7 +3154,7 @@
     "categoria": "accesorios",
     "tipo": "Antena base",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-base.svg",
+    "imagen": "https://www.seguridad-nonex.com/6882-large_default/ant-150d6-9-antena-base-vhf-de-4-dipolos-rango-de-frecuencia-138-174-mhz.jpg",
     "descripcion": "Antena base 4 DIP. CERRADOS, material ALUMINIO, rango 138-174 VHF MHz, ganancia indicada 6 / 9, montaje EX-RDD5451A",
     "caracteristicas": [
       "Código de parte: ANT150D6-9",
@@ -3174,8 +3174,9 @@
     "subcategoria": "Antenas base",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.seguridad-nonex.com/radiocomunicacion/7783-ant-150d6-9-antena-base-vhf-de-4-dipolos-rango-de-frecuencia-138-174-mhz.html"
   },
   {
     "id": "accesorio-general-rfu-500",
@@ -4029,7 +4030,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.buytwowayradios.com/media/catalog/product/cache/2/thumbnail/1000x/9df78eab33525d08d6e5fb8d27136e95/t/r/tram-1116-2.jpg",
     "descripcion": "3/8 ONDA NMO ANTENA, 108-970MHZ",
     "caracteristicas": [
       "Código de parte: 1116",
@@ -4049,8 +4050,9 @@
     "subcategoria": "Antenas móviles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.buytwowayradios.com/tram-1116.html"
   },
   {
     "id": "accesorio-tram-browning-1120",
@@ -4116,7 +4118,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.buytwowayradios.com/media/catalog/product/cache/207e23213cf636ccdef205098cf3c8a3/2/7/27ec8f81-441b-4290-8b49-250c1926947d_1.jpg",
     "descripcion": "ANTENA 5/8 ONDA CON RESORTE 3 DB DE GANANCIA, 136-174 MHz SIN MONTAJE",
     "caracteristicas": [
       "Código de parte: 1153-S",
@@ -4136,8 +4138,9 @@
     "subcategoria": "Antenas móviles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.buytwowayradios.com/tram-1153-s.html"
   },
   {
     "id": "accesorio-tram-browning-1177-e",
