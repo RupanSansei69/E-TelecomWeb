@@ -14390,7 +14390,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de programación",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://www.euroworker.no/images/detailed/10/MOtorola_PMKN4016.jpg",
     "descripcion": "Cable de alineación, prueba y programación para repetidores y móviles",
     "caracteristicas": [
       "Código de parte: PMKN4016",
@@ -14416,7 +14416,7 @@
       "DGM8000/8000e 8500/8500e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -14425,7 +14425,7 @@
     "categoria": "accesorios",
     "tipo": "Cable / accesorio de conexión",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://www.euroworker.no/images/detailed/12/motorola-PMKN4018A-cable-map-universal.png",
     "descripcion": "Cable universal con conector para accesorios móviles traseros",
     "caracteristicas": [
       "Código de parte: PMKN4018",
@@ -14451,7 +14451,7 @@
       "DGM8000/8000e 8500/8500e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -14563,7 +14563,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de programación",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://www.cezar.ua/local/goodimg/motorola-PMKN4117.jpg",
     "descripcion": "Cable de programación, prueba y alineación",
     "caracteristicas": [
       "Código de parte: PMKN4117",
@@ -14587,7 +14587,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -14596,7 +14596,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de programación",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://www.atlanticradiocorp.com/cdn/shop/files/MKN4128A_A.png?crop=center&height=430&v=1778769305&width=430",
     "descripcion": "Cable de programación con TTR",
     "caracteristicas": [
       "Código de parte: PMKN4128",
@@ -14622,7 +14622,7 @@
       "R2"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -14631,7 +14631,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de programación",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://surplusradios.com/cdn/shop/files/71WlVhcySmL.jpg?v=1755719226&width=1445",
     "descripcion": "Cable de programación frontal para móviles",
     "caracteristicas": [
       "Código de parte: PMKN4147",
@@ -14656,7 +14656,7 @@
       "DEM400"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
