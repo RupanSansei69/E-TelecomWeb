@@ -5097,7 +5097,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/rad4227.webp",
     "descripcion": "Kit de antena VHF de 1/4 onda. 146-172 MHz. Ganancia de 3 dB.",
     "caracteristicas": [
       "Código de parte: RAD4227",
@@ -5122,8 +5122,9 @@
       "DGM8000/8000e 8500/8500e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-rad4227/"
   },
   {
     "id": "accesorio-motorola-rae4004arb",
@@ -5295,7 +5296,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aae20x503.webp",
     "descripcion": "Antena ATU-6DS 450-485 MHz / 3.5 \"",
     "caracteristicas": [
       "Código de parte: AAE20X503",
@@ -5320,8 +5321,9 @@
       "VX-264"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-aae20x503/"
   },
   {
     "id": "accesorio-motorola-aae23x501",
@@ -5605,7 +5607,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aag42x501.webp",
     "descripcion": "ATV-6XL Antena VHF sin sintonizar 7 \"",
     "caracteristicas": [
       "Código de parte: AAG42X501",
@@ -5630,8 +5632,9 @@
       "VX-264"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-aag42x501/"
   },
   {
     "id": "accesorio-motorola-an000350a01",
@@ -5705,7 +5708,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/an000415a01.webp",
     "descripcion": "Antena látigo 8/900 (806-941 MHz)",
     "caracteristicas": [
       "Código de parte: AN000415A01",
@@ -5728,8 +5731,9 @@
       "ION"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-an000415a01/"
   },
   {
     "id": "accesorio-vertex-cz083an005",
@@ -7953,7 +7957,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aak50x501.webp",
     "descripcion": "MH-37A4B-1 Micrófono de auriculares Single Wire Surveillance",
     "caracteristicas": [
       "Código de parte: AAK50X501",
@@ -7978,8 +7982,9 @@
       "VX-264"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-aak50x501/"
   },
   {
     "id": "accesorio-motorola-aal82x501",
@@ -7987,7 +7992,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aal82x501.webp",
     "descripcion": "MH-100 3.5MM EARPIECE para RSM Audio Jack",
     "caracteristicas": [
       "Código de parte: AAL82X501",
@@ -8012,8 +8017,9 @@
       "VX-264"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-aal82x501/"
   },
   {
     "id": "accesorio-motorola-aal83x501",
@@ -8089,7 +8095,7 @@
     "categoria": "accesorios",
     "tipo": "Kit de vigilancia",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aal85x501.webp",
     "descripcion": "MH-103A4B Kit de vigilancia de 3 hilos",
     "caracteristicas": [
       "Código de parte: AAL85X501",
@@ -8114,8 +8120,9 @@
       "VX-264"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-aal85x501/"
   },
   {
     "id": "accesorio-motorola-aarln4885",
@@ -9439,7 +9446,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmln6047.webp",
     "descripcion": "Adaptador de audio con conector Molex",
     "caracteristicas": [
       "Código de parte: PMLN6047",
@@ -9463,8 +9470,9 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-pmln6047/"
   },
   {
     "id": "accesorio-motorola-pmln6095",
@@ -14838,7 +14846,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de programación",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmkn4294.webp",
     "descripcion": "Cable de programación USB-A a USB-C",
     "caracteristicas": [
       "Código de parte: PMKN4294",
@@ -14861,8 +14869,9 @@
       "X10d"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-pmkn4294/"
   },
   {
     "id": "accesorio-motorola-pmkn4311",
@@ -15101,7 +15110,7 @@
     "categoria": "accesorios",
     "tipo": "Adaptador de carga",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aak45x501.webp",
     "descripcion": "Adaptador de montaje del cargador del vehículo VCM-5 - Cargador / baterías UNI",
     "caracteristicas": [
       "Código de parte: AAK45X501",
@@ -15126,8 +15135,9 @@
       "VX-264"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-aak45x501/"
   },
   {
     "id": "accesorio-vertex-cz083c018",
@@ -15840,7 +15850,7 @@
     "categoria": "accesorios",
     "tipo": "Base de carga",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmpn4613.webp",
     "descripcion": "Base de carga IMPRES 2 con kit de montaje",
     "caracteristicas": [
       "Código de parte: PMPN4613",
@@ -15863,8 +15873,9 @@
       "ION"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-pmpn4613/"
   },
   {
     "id": "accesorio-motorola-ps000150a32",
@@ -19400,7 +19411,7 @@
     "categoria": "accesorios",
     "tipo": "Estuche",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/rln5716.webp",
     "descripcion": "Remplazo correa para estuches de cuero",
     "caracteristicas": [
       "Código de parte: RLN5716",
@@ -19423,8 +19434,9 @@
       "DEP450"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-rln5716/"
   },
   {
     "id": "accesorio-motorola-rln6302",
@@ -19778,7 +19790,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono parlante remoto",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aaf52x501.webp",
     "descripcion": "Micrófono de altavoz compacto MH-360S para VX-210A, VX-160, VX180 y VX-450.",
     "caracteristicas": [
       "Código de parte: AAF52X501",
@@ -19803,8 +19815,9 @@
       "VX-264"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-aaf52x501/"
   },
   {
     "id": "accesorio-motorola-aaf53x501",
@@ -19812,7 +19825,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono parlante remoto",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aaf53x501.webp",
     "descripcion": "MH-450S Micrófono para altavoz con clip de solapa y 3.5mm Ear Phone Jack",
     "caracteristicas": [
       "Código de parte: AAF53X501",
@@ -19837,8 +19850,9 @@
       "VX-264"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-aaf53x501/"
   },
   {
     "id": "accesorio-vertex-cz084aua01",
