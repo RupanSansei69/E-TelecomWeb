@@ -5655,7 +5655,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.mobileteam.fr/images/produits/motorola-an000351a01.jpg",
     "descripcion": "Antena Stubby corta (440-490 MHz)",
     "caracteristicas": [
       "Código de parte: AN000351A01",
@@ -5679,7 +5679,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -9026,7 +9026,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://thietbibuudien.vn/uploads/products/PMLN4444.jpg",
     "descripcion": "Mag One auricular con micrófono en línea PTT/Mic/VOX switch",
     "caracteristicas": [
       "Código de parte: PMLN4444",
@@ -9051,7 +9051,7 @@
       "EP450"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -10588,7 +10588,7 @@
     "categoria": "accesorios",
     "tipo": "Diadema",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.atlanticradiocorp.com/cdn/shop/files/PMLN6852Aa.png?v=1741204437",
     "descripcion": "Diadema detrás de la cabeza heavy duty con micrófono de cancelación de ruido",
     "caracteristicas": [
       "Código de parte: PMLN6852",
@@ -10615,7 +10615,7 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -10624,7 +10624,7 @@
     "categoria": "accesorios",
     "tipo": "Diadema",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.zoro.com/static/cms/product/large/Z1wyGwjcpEx_.JPG",
     "descripcion": "Diadema detrás de la cabeza heavy duty con micrófono de cancelación de ruido",
     "caracteristicas": [
       "Código de parte: PMLN6853",
@@ -10648,7 +10648,7 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -10657,7 +10657,7 @@
     "categoria": "accesorios",
     "tipo": "Diadema",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.radiodepot.com/cdn/shop/products/PMLN6854.png?v=1749847202",
     "descripcion": "Diadema reforzado detrás de la cabeza, compatible con casco, micrófono de brazo con cancelación de ruido, PPT (NRR 24db)",
     "caracteristicas": [
       "Código de parte: PMLN6854",
@@ -10682,7 +10682,7 @@
       "R2"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -10977,7 +10977,7 @@
     "categoria": "accesorios",
     "tipo": "Diadema",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.atlanticradiocorp.com/cdn/shop/products/motorola-pmln7464-headset-for-two-way-radio-191649.jpg?v=1691991359&width=645",
     "descripcion": "Diadema atrás de la cabeza heavy duty, con micrófono de pluma con cancelación de ruido",
     "caracteristicas": [
       "Código de parte: PMLN7464",
@@ -11001,7 +11001,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -11010,7 +11010,7 @@
     "categoria": "accesorios",
     "tipo": "Diadema",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://cdn.shopify.com/s/files/1/0652/5779/9923/files/shop-business.motorolasolutions_aeb95025-c833-49f9-b294-e98375f3b320.avif?v=1758071412",
     "descripcion": "Diadema atrás de la cabeza heavy duty, con micrófono de pluma con cancelación de ruido. TIA-4950",
     "caracteristicas": [
       "Código de parte: PMLN7465",
@@ -11034,7 +11034,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -11043,7 +11043,7 @@
     "categoria": "accesorios",
     "tipo": "Diadema",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.mobileteam-online.de/images/produits/motorola-pmln7466a.png",
     "descripcion": "Diadema arriba de la cabeza heavy duty con micrófono de cancelación de ruido",
     "caracteristicas": [
       "Código de parte: PMLN7466",
@@ -11070,7 +11070,7 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -11112,7 +11112,7 @@
     "categoria": "accesorios",
     "tipo": "Diadema",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.magnumelectronics.com/web/image/product.template/123549/image_1024?unique=10af826",
     "descripcion": "Diadema reforzado sobre la cabeza con doble auricular y micrófono de brazo articulado con cancelación de ruido. Usar con PMLN8502",
     "caracteristicas": [
       "Código de parte: PMLN7468",
@@ -11137,7 +11137,7 @@
       "R2"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -12928,7 +12928,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-baterias.svg",
+    "imagen": "https://www.batterymall.com/cdn/shop/files/Motorola-HNN9008A-1500mAh-Battery-3.jpg?v=1754385183&width=1024",
     "descripcion": "Batería NiMh alta Capacidad (Estandar con radio)",
     "caracteristicas": [
       "Código de parte: HNN9008",
@@ -12948,7 +12948,7 @@
     "subcategoria": "Baterías",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -13324,7 +13324,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-baterias.svg",
+    "imagen": "https://www.radiodepot.com/cdn/shop/products/Motorola_PMNN4476_Front_800x.png?v=1620228360",
     "descripcion": "Especificaciones técnicas pendientes de confirmación.",
     "caracteristicas": [
       "Código de parte: PMNN4476",
@@ -13348,7 +13348,7 @@
       "EP350MX"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": true
   },
   {
@@ -13687,7 +13687,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-baterias.svg",
+    "imagen": "https://www.magnumelectronics.com/web/image/product.template/153211/image_1920?unique=ca6b058",
     "descripcion": "Batería IMPRES de iones de litio de 4400 mAh IP68 TIA4950",
     "caracteristicas": [
       "Código de parte: PMNN4805",
@@ -13710,7 +13710,7 @@
       "ION"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -20103,7 +20103,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono parlante remoto",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.radiodepot.com/cdn/shop/products/pmmn4008-full_kit_1024x.png?v=1749847051",
     "descripcion": "Micrófono de parlante remoto",
     "caracteristicas": [
       "Código de parte: PMMN4008",
@@ -20128,7 +20128,7 @@
       "EP450"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
