@@ -6327,7 +6327,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmad4051.webp",
     "descripcion": "Antena VHF (150-174MHZ)",
     "caracteristicas": [
       "Código de parte: PMAD4051",
@@ -7068,7 +7068,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmae4020.webp",
     "descripcion": "Antena UHF (450-470MHZ), 9 cm.",
     "caracteristicas": [
       "Código de parte: PMAE4020",
@@ -8963,7 +8963,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln4294.webp",
     "descripcion": "Audífono y micrófono PTT de solapa",
     "caracteristicas": [
       "Código de parte: PMLN4294",
@@ -8992,7 +8992,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln4443.webp",
     "descripcion": "Receptor Mag One ear con interruptor Mic/PTT/VOX",
     "caracteristicas": [
       "Código de parte: PMLN4443",
@@ -9060,7 +9060,7 @@
     "categoria": "accesorios",
     "tipo": "Diadema",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln4445.webp",
     "descripcion": "Diadema con PTT y Vox Mago one",
     "caracteristicas": [
       "Código de parte: PMLN4445",
@@ -9141,7 +9141,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln5001.webp",
     "descripcion": "Auricular tipo D de carcasa con micrófono PTT.",
     "caracteristicas": [
       "Código de parte: PMLN5001",
@@ -9174,7 +9174,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln5011a.webp",
     "descripcion": "Transductor liviano para la sien",
     "caracteristicas": [
       "Código de parte: PMLN5011",
@@ -11549,7 +11549,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmmn4001.webp",
     "descripcion": "Auricular con micrófono de brazo flexible",
     "caracteristicas": [
       "Código de parte: PMMN4001",
@@ -13089,7 +13089,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-baterias.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmnn4071ar.webp",
     "descripcion": "Batería NiMh 1200 mAh Mag One",
     "caracteristicas": [
       "Código de parte: PMNN4071",
@@ -17488,7 +17488,7 @@
     "categoria": "accesorios",
     "tipo": "Estuche",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln4742.webp",
     "descripcion": "Estuche cuero duro",
     "caracteristicas": [
       "Código de parte: PMLN4742",
@@ -17520,7 +17520,7 @@
     "categoria": "accesorios",
     "tipo": "Clip / presilla",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln4743.webp",
     "descripcion": "Clip con resorte de 2\"",
     "caracteristicas": [
       "Código de parte: PMLN4743",
@@ -20651,7 +20651,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono parlante remoto",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmmn4077.webp",
     "descripcion": "Micrófono parlante remoto",
     "caracteristicas": [
       "Código de parte: PMMN4077",
