@@ -3711,7 +3711,7 @@
     "categoria": "accesorios",
     "tipo": "Antena base",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-base.svg",
+    "imagen": "https://image.vendsmartllc.com/wm/t/Tram-1400-Aluminum-6dBd-Gain-VHF-135MHz-174MHz-Base-Station-Antenna_8405a248-ef53-451f-b1a5-244fad206b02_1.ec22686b6f3ba77fc234df8fd7c9c8ee.jpeg",
     "descripcion": "ANTENA BASE ALUMINIO, 136-174 MHz, 10' TALL, 6DBD GAIN, 5 MHz BANDWIDTH",
     "caracteristicas": [
       "Código de parte: 1400",
@@ -3731,8 +3731,9 @@
     "subcategoria": "Antenas base",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://vendsmartllc.com/product/tram-1400-aluminum-6dbd-gain-vhf-135mhz-174mhz-base-station-antenna"
   },
   {
     "id": "accesorio-tram-browning-1450",
@@ -6120,7 +6121,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv7630634638848712261%2Fproducts%2FNAF5037A.antenna01.JPG&width=475",
     "descripcion": "Antenna whip 800",
     "caracteristicas": [
       "Código de parte: NAF5037",
@@ -6140,8 +6141,9 @@
     "subcategoria": "Antenas portátiles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://shop.motorolasolutions.com/806-870-mhz-whip-antenna/product/NAF5037A"
   },
   {
     "id": "accesorio-motorola-naf5087",
@@ -6149,7 +6151,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv8090825695226734053%2Fproducts%2FNAF5087B.antenna01.JPG&width=475",
     "descripcion": "Antena whip 800 MHz 1/2 onda - Intrínsecamente Seguro. FM",
     "caracteristicas": [
       "Código de parte: NAF5087",
@@ -6172,8 +6174,9 @@
       "DGP 6100+"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://shop.motorolasolutions.com/whip-antenna-is/product/NAF5087B"
   },
   {
     "id": "accesorio-motorola-pmad4012",
@@ -12014,7 +12017,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://cdn11.bigcommerce.com/s-djmambqcxp/images/stencil/1280x1280/products/236/521/Rln5318-Acoustic-Tube-Earpiece-Surveillance-Kit-for-Motorola-Cp200-Two-Way-Radios__45906.1778696411.jpg?c=1",
     "descripcion": "Auricular de 2 conectores con micrófono y PTT combinado (negro)",
     "caracteristicas": [
       "Código de parte: RLN5318",
@@ -12038,8 +12041,9 @@
       "EP450"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.radiotronics.com.au/products/motorola-rln5318/"
   },
   {
     "id": "accesorio-motorola-rln5411",
@@ -12047,7 +12051,7 @@
     "categoria": "accesorios",
     "tipo": "Diadema",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.radiodepot.com/cdn/shop/products/RLN5411.png?v=1749847204&width=1024",
     "descripcion": "Diadema ultra liviana para colocar detrás de la cabeza",
     "caracteristicas": [
       "Código de parte: RLN5411",
@@ -12071,8 +12075,9 @@
       "EP450"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.radiodepot.com/products/motorola-rln5411-headset"
   },
   {
     "id": "accesorio-motorola-rln5500",
@@ -12184,7 +12189,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.magnumelectronics.com/web/image/product.template/123795/image_1024?unique=56aac4d",
     "descripcion": "Kit de bajo ruido (incluye audífonos de goma con tubo acústico)",
     "caracteristicas": [
       "Código de parte: RLN6232",
@@ -12209,8 +12214,9 @@
       "EP450"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.magnumelectronics.com/shop/rln6232a-motorola-rln6232-black-low-noise-kit-acoustic-tube-clip-123795"
   },
   {
     "id": "accesorio-motorola-rln6241",
@@ -12218,7 +12224,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.atlanticradiocorp.com/cdn/shop/files/RLN6241.png?v=1733169608",
     "descripcion": "Kit de bajo ruido, beige (incluye audífonos de goma con tubo acústico)",
     "caracteristicas": [
       "Código de parte: RLN6241",
@@ -12243,8 +12249,9 @@
       "EP450"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.atlanticradiocorp.com/products/motorola-rln6241"
   },
   {
     "id": "accesorio-motorola-rln6242",
@@ -14269,7 +14276,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de programación",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://cdn11.bigcommerce.com/s-fr3sadiqvm/images/stencil/1920w/products/126/396/PMDN4043__1-min__96231.1716043396.jpg?c=1",
     "descripcion": "Cable de programación",
     "caracteristicas": [
       "Código de parte: PMDN4043",
@@ -14293,8 +14300,9 @@
       "EP450"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.broadwaytwoway.com/motorola/motorola-accessories/motorola-programming-cables/"
   },
   {
     "id": "accesorio-motorola-pmkn4010",
@@ -15746,7 +15754,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador individual",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://anico.cdn.shoprenter.hu/custom/anico/image/cache/w1528h800q100/product/motorola-pmln7110a-jpg.jpg.webp?lastmod=1720609285.1730301717",
     "descripcion": "Cargador estándar de una sola unidad, EUR",
     "caracteristicas": [
       "Código de parte: PMLN7110",
@@ -15770,8 +15778,9 @@
       "SL500"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.anico-hamshop.eu/motorola-pmln7110a"
   },
   {
     "id": "accesorio-motorola-pmln7120",
