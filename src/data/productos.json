@@ -3682,7 +3682,7 @@
     "categoria": "accesorios",
     "tipo": "Duplexor",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-duplexores.svg",
+    "imagen": "https://cdnimages.opentip.com/full/TES/TES-25387.jpg",
     "descripcion": "Duplexor 4 cavidades, ajuste en fabrica, separación mínima 0.6 MHz, frecuencia 148-174 MHz, conector N-H. BpBr",
     "caracteristicas": [
       "Código de parte: TPRD1554",
@@ -3702,8 +3702,9 @@
     "subcategoria": "Duplexores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.opentip.com/Telewave-TPRD-1554-144-174-MHz-Duplexer-p-12523436.html"
   },
   {
     "id": "accesorio-tram-browning-1400",
@@ -3975,7 +3976,7 @@
     "categoria": "accesorios",
     "tipo": "Antena base",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-base.svg",
+    "imagen": "https://qualityandprice.co/cdn/shop/files/DB224E-l.png?v=1737987454&width=1000",
     "descripcion": "Antena base 4 DIP. CERRADOS, material ALUMINIO, rango 138-150 MHz, ganancia indicada 6 / 9, montaje DB-5001",
     "caracteristicas": [
       "Código de parte: DB224E",
@@ -3995,8 +3996,9 @@
     "subcategoria": "Antenas base",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://qualityandprice.co/products/antena-repetidora-andrew-db224e-vhf"
   },
   {
     "id": "accesorio-tram-browning-1115",
@@ -16488,7 +16490,7 @@
     "categoria": "accesorios",
     "tipo": "Convertidor DC-DC",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-convertidores-dc-dc.svg",
+    "imagen": "https://static.dxengineering.com/global/images/prod/xlarge/asr-n2412-12_oh_xl.jpg",
     "descripcion": "CONVERTIDOR DC-DC, 22-32 VDC, SALIDA 13.8 VDC, 9 A. CONT., 12 A. MAX.",
     "caracteristicas": [
       "Código de parte: N2412-12",
@@ -16508,8 +16510,9 @@
     "subcategoria": "Convertidores DC-DC",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.dxengineering.com/parts/asr-n2412-12"
   },
   {
     "id": "accesorio-astron-n2412-24",
@@ -16546,7 +16549,7 @@
     "categoria": "accesorios",
     "tipo": "Duplexor",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-duplexores.svg",
+    "imagen": "https://cdn11.bigcommerce.com/s-qa2gntuigq/images/stencil/1280x1280/products/76130/54080/q2220e-2__96159.1774889212.jpg?c=1",
     "descripcion": "Duplexor 4 cavidades, ajuste en fabrica, separación mínima 500 KHZ, frecuencia 138-174 MHz, conector N-F. 350W, 70dB, RACK MOUNT",
     "caracteristicas": [
       "Código de parte: Q2220E",
@@ -16566,8 +16569,9 @@
     "subcategoria": "Duplexores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.radioparts.com/sinclair-q2220e"
   },
   {
     "id": "accesorio-telewave-tprd1454",
@@ -16575,7 +16579,7 @@
     "categoria": "accesorios",
     "tipo": "Duplexor",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-duplexores.svg",
+    "imagen": "https://theantennafarm.com/images/virtuemart/product/smTPRD-TPCDsm.jpg",
     "descripcion": "Duplexor 4 cavidades, ajuste en fabrica, separación mínima 0.6 MHz, frecuencia 118-148 MHz, conector N-H. BpBr",
     "caracteristicas": [
       "Código de parte: TPRD1454",
@@ -16595,8 +16599,9 @@
     "subcategoria": "Duplexores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://theantennafarm.com/products/4672-telewave-tprd-1454"
   },
   {
     "id": "accesorio-telewave-tprd4544",
@@ -16604,7 +16609,7 @@
     "categoria": "accesorios",
     "tipo": "Duplexor",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-duplexores.svg",
+    "imagen": "https://www.talleycom.com/images/TELTPRD-4544_full.jpg",
     "descripcion": "Duplexor 4 cavidades, ajuste en fabrica, separación mínima 5 MHz, frecuencia 450-470 MHz, conector N-H. BpBr",
     "caracteristicas": [
       "Código de parte: TPRD4544",
@@ -16624,8 +16629,9 @@
     "subcategoria": "Duplexores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.talleycom.com/viewProduct?rlProdNum=TELTPRD-4544"
   },
   {
     "id": "accesorio-astron-bb30m",
