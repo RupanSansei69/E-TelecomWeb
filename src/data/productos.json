@@ -3741,7 +3741,7 @@
     "categoria": "accesorios",
     "tipo": "Antena base",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-base.svg",
+    "imagen": "https://d2j6dbq0eux0bg.cloudfront.net/images/28784045/3124113446.jpg",
     "descripcion": "ANTENA BASE ALUMINIO, 400-500 MHz, 42\" TALL, 5 DBD GAIN, 10 MHz BANDWIDTH",
     "caracteristicas": [
       "Código de parte: 1450",
@@ -3761,8 +3761,9 @@
     "subcategoria": "Antenas base",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.chattradio.com/TRAM-1450-UHF-400-500-5DB-GAIN-BASE-p471836841"
   },
   {
     "id": "accesorio-tram-browning-1480",
@@ -3944,7 +3945,7 @@
     "categoria": "accesorios",
     "tipo": "Antena base",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-base.svg",
+    "imagen": "https://theantennafarm.com/images/virtuemart/product/ANT450D6-9.jpg",
     "descripcion": "Antena base 5 DIP. CERRADOS, material ALUMINIO, rango 406-512 UHF MHz, ganancia indicada 6 / 9, montaje EXRDE4950A",
     "caracteristicas": [
       "Código de parte: ANT450D6-9",
@@ -3964,8 +3965,9 @@
     "subcategoria": "Antenas base",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://theantennafarm.com/products/4278-telewave-ant450d6-9"
   },
   {
     "id": "accesorio-andrew-db224e",
@@ -14490,7 +14492,7 @@
     "categoria": "accesorios",
     "tipo": "Cable / accesorio de conexión",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://cdn11.bigcommerce.com/s-jvzgq00uxx/images/stencil/original/products/1691/2964/Motorola-MOTOTRBO-Portable-Telemetry-Cable-PMKN4040A_v1__61450.1738008667.jpg?c=1",
     "descripcion": "Cable de telemetría portátil",
     "caracteristicas": [
       "Código de parte: PMKN4040",
@@ -14516,8 +14518,9 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://airacomsystems.com/motorola-dp4000e-software/motorola-mototrbo-portable-telemetry-cable-pmkn4040a/"
   },
   {
     "id": "accesorio-motorola-pmkn4071",
