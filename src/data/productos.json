@@ -8965,7 +8965,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://cdn11.bigcommerce.com/s-qa2gntuigq/images/stencil/1280x1280/products/26509/35527/ntn2575a__95795.1774886273.jpg?c=1",
     "descripcion": "Remplazo cable auricular inalámbrico 9,5\"",
     "caracteristicas": [
       "Código de parte: NTN2575",
@@ -8989,7 +8989,7 @@
       "DGM8000/8000e 8500/8500e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -15982,7 +15982,7 @@
     "categoria": "accesorios",
     "tipo": "Adaptador de carga",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/rln6349.webp",
     "descripcion": "Adaptador. RVA50",
     "caracteristicas": [
       "Código de parte: RLN6349",
@@ -16002,7 +16002,7 @@
     "subcategoria": "Cargadores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -16011,7 +16011,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador / accesorio de carga",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.motorolasolutions.com/content/dam/msi/images/business/products/accessories/v_-_x/wpln4139_r/wpln4139_lg.jpg",
     "descripcion": "Cargador rápido Euro",
     "caracteristicas": [
       "Código de parte: WPLN4139",
@@ -16035,7 +16035,7 @@
       "R2"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
