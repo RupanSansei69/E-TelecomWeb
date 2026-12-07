@@ -12767,7 +12767,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://eradiostore.com/images/detailed/3/motorola-rln6556-2.png",
     "descripcion": "Kit de accesorios bluetooth con auricular flexible y base de carga con fuente de alimentación",
     "caracteristicas": [
       "Código de parte: RLN6556",
@@ -12798,8 +12798,9 @@
       "SL8550 e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://eradiostore.com/motorola-rln6556-bluetooth-accessory-kit.html"
   },
   {
     "id": "accesorio-motorola-rmn5058",
@@ -15558,7 +15559,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador múltiple",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.bhphotovideo.com/images/images2500x2500/motorola_pmln6384a_multi_unit_charger_1000250.jpg",
     "descripcion": "Cargador Multiple RVA50 220V",
     "caracteristicas": [
       "Código de parte: PMLN6384",
@@ -15578,8 +15579,9 @@
     "subcategoria": "Cargadores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.bhphotovideo.com/c/product/1000250-REG/motorola_pmln6384a_multi_unit_charger.html"
   },
   {
     "id": "accesorio-motorola-pmln6597",
