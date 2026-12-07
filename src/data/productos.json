@@ -6201,7 +6201,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv5524391765202007650%2Fproducts%2FPMAD4013A.antenna01.JPG&width=475",
     "descripcion": "Antena corta VHF 155-174 MHz",
     "caracteristicas": [
       "Código de parte: PMAD4013",
@@ -6224,7 +6224,7 @@
       "EP350MX"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -6871,7 +6871,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://landoradios.com/cdn/shop/files/download.jpg?v=1743448593",
     "descripcion": "VHF 136-155 MHz Whip Antena",
     "caracteristicas": [
       "Código de parte: PMAD4164",
@@ -6894,7 +6894,7 @@
       "X10d"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -7133,7 +7133,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://motorola-eshop.cz/1295-large_default/antena-uhf-430-470-mhz-stubby-pmae4023b.jpg",
     "descripcion": "Antena UHF stubby combinada con GPS, 430-470 MHz - Intrínsecamente Segura (FM)",
     "caracteristicas": [
       "Código de parte: PMAE4023",
@@ -7157,7 +7157,7 @@
       "DGP 6100"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -7531,7 +7531,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://images.globalindustrial.com/images/pdp/UM2_PMAE4117-1.webp?t=1748947930334",
     "descripcion": "UHF 400-470 MHz Whip Antena",
     "caracteristicas": [
       "Código de parte: PMAE4117",
@@ -7554,7 +7554,7 @@
       "X10d"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -13357,7 +13357,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-baterias.svg",
+    "imagen": "https://bearcom.com/sites/default/files/styles/large/public/accessory/PMNN4488A.battery02.jpg.webp?itok=XmiVZg51",
     "descripcion": "IMPRES Hi-Cap 3000 mAh. Para usar con PMLN7296",
     "caracteristicas": [
       "Código de parte: PMNN4488",
@@ -13382,7 +13382,7 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -14734,7 +14734,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de programación",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://btw.com.au/wp-content/uploads/2021/06/motorola_pmkn4230.png",
     "descripcion": "Cable de datos y programación con certificado UL",
     "caracteristicas": [
       "Código de parte: PMKN4230",
@@ -14757,7 +14757,7 @@
       "ION"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
