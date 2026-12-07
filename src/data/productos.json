@@ -6298,7 +6298,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv6492244273003862851%2Fproducts%2FPMAD4049A.antenna01.jpg&width=475",
     "descripcion": "Antena helicoidal VHF 146-174 MHz",
     "caracteristicas": [
       "Código de parte: PMAD4049",
@@ -6318,7 +6318,7 @@
     "subcategoria": "Antenas portátiles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -7002,7 +7002,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv5652211433195128060%2Fproducts%2FPMAE4006A.antenna01.JPG&width=475",
     "descripcion": "Antena corta de 9 cm UHF 465-495 MHz",
     "caracteristicas": [
       "Código de parte: PMAE4006",
@@ -7026,7 +7026,7 @@
       "EP350MX"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
