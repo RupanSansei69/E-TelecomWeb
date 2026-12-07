@@ -4154,7 +4154,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://cdnx.jumpseller.com/radioclub/image/50917183/resize/540/540?1721441998=",
     "descripcion": "ANTENA UHF 5DBD, 490-512 MHz, 200W, COIL W/METAL BASE, 5/8 OVER 1/2 WAVE, 31\"",
     "caracteristicas": [
       "Código de parte: 1177-E",
@@ -4174,7 +4174,7 @@
     "subcategoria": "Antenas móviles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
