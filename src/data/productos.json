@@ -3597,7 +3597,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-hln9414a.webp",
     "descripcion": "Clip para colgar universal",
     "caracteristicas": [
       "Código de parte: HLN9414",
@@ -4261,7 +4261,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-had4006a.webp",
     "descripcion": "136-144 MHz 1/4 onda, montaje de techo",
     "caracteristicas": [
       "Código de parte: HAD4006",
@@ -4299,7 +4299,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-had4007a.webp",
     "descripcion": "Especificaciones técnicas pendientes de confirmación.",
     "caracteristicas": [
       "Código de parte: HAD4007",
@@ -4337,7 +4337,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-had4008a.webp",
     "descripcion": "Especificaciones técnicas pendientes de confirmación.",
     "caracteristicas": [
       "Código de parte: HAD4008",
@@ -4375,7 +4375,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-had4009a.webp",
     "descripcion": "162-174 MHz 1/4 onda montaje de techo",
     "caracteristicas": [
       "Código de parte: HAD4009",
@@ -4413,7 +4413,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-had4022a.webp",
     "descripcion": "Especificaciones técnicas pendientes de confirmación.",
     "caracteristicas": [
       "Código de parte: HAD4022",
@@ -8681,7 +8681,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-nntn8361.webp",
     "descripcion": "Eartips, reemplazo masivo",
     "caracteristicas": [
       "Código de parte: NNTN8361",
@@ -11902,7 +11902,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln5037a.webp",
     "descripcion": "Tubos para oidos para auriculares pack 10",
     "caracteristicas": [
       "Código de parte: RLN5037",
@@ -13255,7 +13255,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-baterias.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmnn4461.webp",
     "descripcion": "Batería de repuesto Li-ion 1800",
     "caracteristicas": [
       "Código de parte: PMNN4461",
@@ -14098,7 +14098,7 @@
     "categoria": "accesorios",
     "tipo": "Cable / accesorio de conexión",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-hkn4137.webp",
     "descripcion": "12 volt cable de baja potencia a batería",
     "caracteristicas": [
       "Código de parte: HKN4137",
@@ -14138,7 +14138,7 @@
     "categoria": "accesorios",
     "tipo": "Cable / accesorio de conexión",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-hkn4191b.webp",
     "descripcion": "12 volt cable de fuente de poder a batería",
     "caracteristicas": [
       "Código de parte: HKN4191",
@@ -14178,7 +14178,7 @@
     "categoria": "accesorios",
     "tipo": "Cable / accesorio de conexión",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-hkn4192b.webp",
     "descripcion": "12 volt cable 20 pies 1-45W",
     "caracteristicas": [
       "Código de parte: HKN4192",
@@ -14216,7 +14216,7 @@
     "categoria": "accesorios",
     "tipo": "Cable / accesorio de conexión",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-hkn9327br.webp",
     "descripcion": "Cable de detección de encendido",
     "caracteristicas": [
       "Código de parte: HKN9327",
@@ -14285,7 +14285,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de programación",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmkn4010.webp",
     "descripcion": "Cable de programación de accesorios traseros para repetidores y móviles",
     "caracteristicas": [
       "Código de parte: PMKN4010",
@@ -14862,7 +14862,7 @@
     "categoria": "accesorios",
     "tipo": "Cable / accesorio de conexión",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rkn4136.webp",
     "descripcion": "Cable sensor de ignicion",
     "caracteristicas": [
       "Código de parte: RKN4136",
@@ -15658,7 +15658,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador vehicular / de viaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln6716-1.webp",
     "descripcion": "Cargador de viaje vehicular",
     "caracteristicas": [
       "Código de parte: PMLN6716",
@@ -15759,7 +15759,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador / accesorio de carga",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln7120-1.webp",
     "descripcion": "Cargador de unidad dual de repuesto",
     "caracteristicas": [
       "Código de parte: PMLN7120",
@@ -18281,7 +18281,7 @@
     "categoria": "accesorios",
     "tipo": "Clip / presilla",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln6246.webp",
     "descripcion": "Clip giratorio para operaciones críticas y operaciones mejoradas",
     "caracteristicas": [
       "Código de parte: PMLN6246",
@@ -19824,7 +19824,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-hmn4098a.webp",
     "descripcion": "Teléfono de estilo telefónico IMPRES",
     "caracteristicas": [
       "Código de parte: HMN4098",
@@ -19859,7 +19859,7 @@
     "categoria": "accesorios",
     "tipo": "Parlante externo",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-hsn8145.webp",
     "descripcion": "Parlante externo 7,5 W",
     "caracteristicas": [
       "Código de parte: HSN8145",
@@ -19931,7 +19931,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmkn4033a.webp",
     "descripcion": "Cable de extensión de micrófono para rmn5052-10ft",
     "caracteristicas": [
       "Código de parte: PMKN4033",
@@ -19966,7 +19966,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmkn4034a.webp",
     "descripcion": "Cable de extensión de micrófono para rmn5052-20ft",
     "caracteristicas": [
       "Código de parte: PMKN4034",
@@ -20001,7 +20001,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmkn4174a.webp",
     "descripcion": "Extensión de cable recto 5 metros para cabezal de control móvil",
     "caracteristicas": [
       "Código de parte: PMKN4174",
@@ -20070,7 +20070,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln7131a-1.webp",
     "descripcion": "Kit de actualización para cabezal remoto con cable 3 metros.",
     "caracteristicas": [
       "Código de parte: PMLN7131",
@@ -20683,7 +20683,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmmn4089a.webp",
     "descripcion": "Microfono keypad",
     "caracteristicas": [
       "Código de parte: PMMN4089",
@@ -20717,7 +20717,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmmn4090a.webp",
     "descripcion": "Microfono compacto",
     "caracteristicas": [
       "Código de parte: PMMN4090",
@@ -20751,7 +20751,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmmn4091a.webp",
     "descripcion": "Microfono Heavy Duty",
     "caracteristicas": [
       "Código de parte: PMMN4091",
@@ -20818,7 +20818,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmmn4097.webp",
     "descripcion": "Micrófono móvil con puerta de enlace bluetooth",
     "caracteristicas": [
       "Código de parte: PMMN4097",
@@ -20852,7 +20852,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmmn4098a.webp",
     "descripcion": "Micrófono de escritorio",
     "caracteristicas": [
       "Código de parte: PMMN4098",
@@ -21148,7 +21148,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio PTT",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln4856a.webp",
     "descripcion": "PTT de pie",
     "caracteristicas": [
       "Código de parte: RLN4856",
@@ -21183,7 +21183,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio PTT",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln4857a.webp",
     "descripcion": "PTT de Pusbutton",
     "caracteristicas": [
       "Código de parte: RLN4857",
@@ -21219,7 +21219,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio PTT",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln5926a.webp",
     "descripcion": "PTT Pushbotton",
     "caracteristicas": [
       "Código de parte: RLN5926",
@@ -21290,7 +21290,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln6544-1.webp",
     "descripcion": "Micrófono inalámbrico de largo alcance con batería y clip",
     "caracteristicas": [
       "Código de parte: RLN6544",
@@ -21324,7 +21324,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono parlante remoto",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln6551b-1.webp",
     "descripcion": "Micrófono parlante remoto de largo alcance con Bluetooth y cargador vehicular",
     "caracteristicas": [
       "Código de parte: RLN6551",
@@ -21359,7 +21359,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono parlante remoto",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln6552b-1.webp",
     "descripcion": "Micrófono parlante remoto de largo alcance con Bluetooth sin cargador vehicular",
     "caracteristicas": [
       "Código de parte: RLN6552",
@@ -21470,7 +21470,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rmn5050a-1.webp",
     "descripcion": "Micrófono de escritorio",
     "caracteristicas": [
       "Código de parte: RMN5050",
@@ -21505,7 +21505,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rmn5052a.webp",
     "descripcion": "Micrófono compacto",
     "caracteristicas": [
       "Código de parte: RMN5052",
@@ -21540,7 +21540,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rmn5053a.webp",
     "descripcion": "Microfono trabajo pesado IMPRES",
     "caracteristicas": [
       "Código de parte: RMN5053",
@@ -21575,7 +21575,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rmn5054b.webp",
     "descripcion": "Visor de micrófono IMPRES",
     "caracteristicas": [
       "Código de parte: RMN5054",
@@ -21643,7 +21643,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rmn5127c.webp",
     "descripcion": "Micrófono IMPRES con teclado de navegación (pantalla alfanumérica)",
     "caracteristicas": [
       "Código de parte: RMN5127",
@@ -21676,7 +21676,7 @@
     "categoria": "accesorios",
     "tipo": "Parlante externo",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rsn4001a.webp",
     "descripcion": "Parlante externo 13 W",
     "caracteristicas": [
       "Código de parte: RSN4001",
@@ -21712,7 +21712,7 @@
     "categoria": "accesorios",
     "tipo": "Parlante externo",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rsn4002a.webp",
     "descripcion": "Bocina externa 13 W",
     "caracteristicas": [
       "Código de parte: RSN4002",
@@ -21747,7 +21747,7 @@
     "categoria": "accesorios",
     "tipo": "Parlante externo",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rsn4003a.webp",
     "descripcion": "Bocina externa 7. 5 W",
     "caracteristicas": [
       "Código de parte: RSN4003",
@@ -21782,7 +21782,7 @@
     "categoria": "accesorios",
     "tipo": "Parlante externo",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rsn4004a.webp",
     "descripcion": "Bocina externa 5 W",
     "caracteristicas": [
       "Código de parte: RSN4004",
@@ -22317,7 +22317,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-ftn6083.webp",
     "descripcion": "Montaje en tablero",
     "caracteristicas": [
       "Código de parte: FTN6083",
@@ -22531,7 +22531,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-hln5391a.webp",
     "descripcion": "Clip colgante, requerido para el cargador vehicular",
     "caracteristicas": [
       "Código de parte: HLN5391",
@@ -22566,7 +22566,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-hln9073b.webp",
     "descripcion": "Clip para colgar micrófono",
     "caracteristicas": [
       "Código de parte: HLN9073",
@@ -22771,7 +22771,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmkn4143a.webp",
     "descripcion": "Cable de montaje remoto móvil de 3 metros para usar con PMLN6404",
     "caracteristicas": [
       "Código de parte: PMKN4143",
@@ -22804,7 +22804,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmkn4144a.webp",
     "descripcion": "Cable de montaje remoto móvil de 5 metros para usar con PMLN6404",
     "caracteristicas": [
       "Código de parte: PMKN4144",
@@ -22837,7 +22837,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln5072a.webp",
     "descripcion": "Kit de hardware para conector trasero",
     "caracteristicas": [
       "Código de parte: PMLN5072",
@@ -22938,7 +22938,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln4836ar.webp",
     "descripcion": "PTT externo con pedal de emergencia",
     "caracteristicas": [
       "Código de parte: RLN4836",
@@ -23038,7 +23038,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln6466.webp",
     "descripcion": "Kit de unión de bajo perfil",
     "caracteristicas": [
       "Código de parte: RLN6466",
@@ -23074,7 +23074,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln6467.webp",
     "descripcion": "Kit de union de alto perfil",
     "caracteristicas": [
       "Código de parte: RLN6467",
@@ -23109,7 +23109,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln6468.webp",
     "descripcion": "Kit de union con bloqueo",
     "caracteristicas": [
       "Código de parte: RLN6468",
@@ -23212,7 +23212,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-otros-accesorios.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-ntn8988a.webp",
     "descripcion": "Almohadillas adhesivas (90 unid) para adhesión segura a la oreja",
     "caracteristicas": [
       "Código de parte: NTN8988",
