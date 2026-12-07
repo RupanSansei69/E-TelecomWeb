@@ -4183,7 +4183,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://static.wixstatic.com/media/ae36f8_53f1e4eaa017462e9e19c2e056912353~mv2.png/v1/fill/w_400%2Ch_400%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/ae36f8_53f1e4eaa017462e9e19c2e056912353~mv2.png",
     "descripcion": "ANTENA UHF 5DBD, 470-490 MHz, 200W, COIL W/METAL BASE, 5/8 OVER 1/2 WAVE, 31\"",
     "caracteristicas": [
       "Código de parte: 1177D",
@@ -4203,7 +4203,7 @@
     "subcategoria": "Antenas móviles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -5839,7 +5839,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://criticalcomm.cl/wp-content/uploads/2025/09/Antena-Portatil-CZ089AN004-600x600.png",
     "descripcion": "Antena UHF 440-470 MHz",
     "caracteristicas": [
       "Código de parte: CZ089AN004",
@@ -5862,7 +5862,7 @@
       "VX-80"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -5903,7 +5903,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://criticalcomm.cl/wp-content/uploads/2025/09/Antena-Portatil-CZ089AN006-600x600.png",
     "descripcion": "Antena VHF 150-174 MHz",
     "caracteristicas": [
       "Código de parte: CZ089AN006",
@@ -5926,7 +5926,7 @@
       "VX-80"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -8245,7 +8245,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://criticalcomm.cl/wp-content/uploads/2025/09/Audifono-PTT-CZ084AUA02-600x600.png",
     "descripcion": "MHz-201B Audífono PTT en línea",
     "caracteristicas": [
       "Código de parte: CZ084AUA02",
@@ -8268,7 +8268,7 @@
       "VX-80"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -10981,7 +10981,7 @@
     "categoria": "accesorios",
     "tipo": "Kit de vigilancia",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.batterybrokers.com/web/image/product.product/5161/image_1024/%5BPMLN7269%5D%20Motorola%20PMLN7269%20Two%20Wire%20Surveillance%20Kit%3A%20PMLN7269A?unique=2c73fb6",
     "descripcion": "Kit de vigilancia IMPRES, 2 hilos con tubo acústico transparente de desconexión rápida. Negro",
     "caracteristicas": [
       "Código de parte: PMLN7269ANS",
@@ -11004,7 +11004,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
