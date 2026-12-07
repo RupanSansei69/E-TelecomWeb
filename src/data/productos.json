@@ -13155,7 +13155,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-baterias.svg",
+    "imagen": "https://www.radiodepot.com/cdn/shop/products/Motorola_PMNN4080_Front.png?v=1749847057&width=1025",
     "descripcion": "Batería de alta capacidad de 2150 mAh 7. 4V Li-Ion",
     "caracteristicas": [
       "Código de parte: PMNN4080",
@@ -13179,7 +13179,7 @@
       "EP350MX"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -13751,7 +13751,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-baterias.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmnn4889.webp",
     "descripcion": "Batería Li-Ion 3200mAh IMPRES IP67",
     "caracteristicas": [
       "Código de parte: PMNN4889",
@@ -13774,7 +13774,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -14699,7 +14699,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de programación",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmkn4163.webp",
     "descripcion": "Cable de programación USB para Mic. móvil con salida BT (PMMN4097)",
     "caracteristicas": [
       "Código de parte: PMKN4163",
@@ -14725,7 +14725,7 @@
       "DGM8000/8000e 8500/8500e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -18389,7 +18389,7 @@
     "categoria": "accesorios",
     "tipo": "Estuche",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmln7040.webp",
     "descripcion": "Estuche de cuero suave con clip de cinturón giratorio de 1.5 \"",
     "caracteristicas": [
       "Código de parte: PMLN7040",
@@ -18413,7 +18413,7 @@
       "SL8550 e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
