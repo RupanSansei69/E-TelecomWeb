@@ -16768,7 +16768,7 @@
     "categoria": "accesorios",
     "tipo": "Fuente de poder",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fuentes-de-poder.svg",
+    "imagen": "https://www.voxer.cl/cdn/shop/files/RS20A-AD-3-p.png?v=1746753714&width=1445",
     "descripcion": "FUENTE DE PODER ASTRON 20 AMP 220V.",
     "caracteristicas": [
       "Código de parte: RS-20A-220",
@@ -16788,7 +16788,7 @@
     "subcategoria": "Fuentes de poder",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
