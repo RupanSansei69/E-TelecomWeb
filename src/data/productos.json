@@ -5324,7 +5324,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://cdn.shopify.com/s/files/1/0062/0845/4744/files/ATU-6A_d21d2919-0f03-4550-a36e-4327bff2c832.png?v=1759173908&width=2048",
     "descripcion": "ATU-6A 400-430 MHz / Marrón / 6.5 \"/ VX10UA / 600/800/900",
     "caracteristicas": [
       "Código de parte: AAE23X501",
@@ -5349,8 +5349,9 @@
       "VX-264"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://shop.app/products/8521338224814/motorola-atu-6a-uhf-400-430-mhz-whip-antenna-for-portable-radios-aae23x501"
   },
   {
     "id": "accesorio-motorola-aae23x502",
@@ -5391,7 +5392,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aae23x503.webp",
     "descripcion": "Especificaciones técnicas pendientes de confirmación.",
     "caracteristicas": [
       "Código de parte: AAE23X503",
@@ -5416,8 +5417,9 @@
       "VX-264"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": true
+    "imagen_pendiente": false,
+    "revision_tecnica": true,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-aae23x503/"
   },
   {
     "id": "accesorio-motorola-aae23x504",
@@ -5460,7 +5462,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aae23x506.webp",
     "descripcion": "Antena ATU-6B 420-450 MHz",
     "caracteristicas": [
       "Código de parte: AAE23X506",
@@ -5483,8 +5485,9 @@
       "EVX-261"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-aae23x506/"
   },
   {
     "id": "accesorio-motorola-aae24x501",
