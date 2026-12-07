@@ -4656,7 +4656,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://www.voxer.cl/cdn/shop/files/descarga-1-1.webp?v=1751227202&width=1445",
     "descripcion": "Antena 806–941 MHz, 1/4 onda",
     "caracteristicas": [
       "Código de parte: HAF4019",
@@ -4680,8 +4680,9 @@
       "DGM8000/8000e 8500/8500e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.voxer.cl/products/motorola-haf4019-antena-806-941-mhz-1-4-onda-para-dgm-4100-6100-8000-8000e-8500-8500e-precio-iva"
   },
   {
     "id": "accesorio-motorola-haf4025",
@@ -5357,7 +5358,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aae23x502.webp",
     "descripcion": "Antena ATU-6C 440-470 MHz",
     "caracteristicas": [
       "Código de parte: AAE23X502",
@@ -5380,8 +5381,9 @@
       "EVX-261"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-aae23x502/"
   },
   {
     "id": "accesorio-motorola-aae23x503",
@@ -5423,7 +5425,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aae23x504.webp",
     "descripcion": "Antena ATU-6F UHF 490-512 MHz",
     "caracteristicas": [
       "Código de parte: AAE23X504",
@@ -5448,8 +5450,9 @@
       "VX-264"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-aae23x504/"
   },
   {
     "id": "accesorio-motorola-aae23x506",
@@ -5489,7 +5492,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aae24x501.webp",
     "descripcion": "Antena ATV-8A 134-150 MHz / Sable / 6 \"",
     "caracteristicas": [
       "Código de parte: AAE24X501",
@@ -5514,8 +5517,9 @@
       "VX-264"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-aae24x501/"
   },
   {
     "id": "accesorio-motorola-aae24x502",
@@ -5523,7 +5527,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aae24x502.webp",
     "descripcion": "Antena ATV-8B 150-163 MHz / Sable / 6 \"",
     "caracteristicas": [
       "Código de parte: AAE24X502",
@@ -5548,8 +5552,9 @@
       "VX-264"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-aae24x502/"
   },
   {
     "id": "accesorio-motorola-aae24x503",
@@ -5557,7 +5562,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/aae24x503.webp",
     "descripcion": "Antena ATV-8C 162-174 MHz / Sable / 6 \"",
     "caracteristicas": [
       "Código de parte: AAE24X503",
@@ -5582,8 +5587,9 @@
       "VX-264"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-aae24x503/"
   },
   {
     "id": "accesorio-motorola-aag42x501",
@@ -15369,7 +15375,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador individual",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://k-radio.ru/upload/iblock/4b5/4b50957370b1467e168ac70b2e95b0bd.jpg",
     "descripcion": "Cargador individual 240 volt enchufe europeo",
     "caracteristicas": [
       "Código de parte: NNTN8273",
@@ -15389,8 +15395,9 @@
     "subcategoria": "Cargadores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://k-radio.ru/catalog/motorola_nntn8273/"
   },
   {
     "id": "accesorio-motorola-nntn8460",
@@ -15502,7 +15509,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador individual",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmln5397.webp",
     "descripcion": "Cargador rápido de escritorio. Euro",
     "caracteristicas": [
       "Código de parte: PMLN5397",
@@ -15525,8 +15532,9 @@
       "DEP250"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-pmln5397/"
   },
   {
     "id": "accesorio-motorola-pmln6384",
