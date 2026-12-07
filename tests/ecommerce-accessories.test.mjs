@@ -37,6 +37,6 @@ test("licencias conservan activaciones y restricciones sin stock ficticio",()=>{
 });
 test("imágenes enlazadas conservan respaldo local y origen oficial",()=>{
  const items=catalog.filter(p=>p.imagen_oficial);
- assert.equal(items.length,5);
+ assert.ok(items.length>=14);
  for(const item of items){assert.equal(new URL(item.imagen_oficial).hostname,"www.motorolasolutions.com");assert.equal(new URL(item.fuente_imagen).hostname,"www.motorolasolutions.com");assert.ok(item.imagen_oficial.endsWith(".png"));assert.ok(existsSync(new URL("../public"+item.imagen,import.meta.url)));}
 });

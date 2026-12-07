@@ -2685,7 +2685,9 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/accessories/mototrbo-r7-accessories/PMMN4131A/pmmn4131a.01.png",
+    "fuente_imagen": "https://www.motorolasolutions.com/en_xl/products/two-way-radio-accessories/audio-accessories/remote-speaker-microphones/pmmn4131.html"
   },
   {
     "id": "accesorio-motorola-pmmn4140",
@@ -2786,7 +2788,9 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/accessories/mototrbo-r7-accessories/PMLN8342A/pmln8342a.png",
+    "fuente_imagen": "https://www.motorolasolutions.com/en_xl/products/two-way-radio-accessories/audio-accessories/surveillance-accessories/pmln8342.html"
   },
   {
     "id": "accesorio-motorola-pmln8337",
@@ -2819,7 +2823,9 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/accessories/mototrbo-r7-accessories/pmln8337a.png",
+    "fuente_imagen": "https://www.motorolasolutions.com/en_xl/products/two-way-radio-accessories/audio-accessories/earpieces/pmln8337.html"
   },
   {
     "id": "accesorio-motorola-pmae4069",
@@ -2856,7 +2862,9 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/dt/products/mototrbo-dmr/pmae4069_antenna_front.png",
+    "fuente_imagen": "https://www.motorolasolutions.com/en_xa/products/mototrbo/portable-radios/mototrbo-r2.html"
   },
   {
     "id": "accesorio-motorola-pmae4070",
@@ -2893,7 +2901,9 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/assets/pmae4070_antenna_front.png",
+    "fuente_imagen": "https://www.motorolasolutions.com/es_xl/products/two-way-radio-accessories/ion-accessories/pmae4070.html"
   },
   {
     "id": "accesorio-motorola-pmad4116",
@@ -18365,7 +18375,9 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/accessories/mototrbo-r7-accessories/images/pmln7008a-spin.png",
+    "fuente_imagen": "https://www.motorolasolutions.com/en_xu/products/mototrbo/portable-radios/mototrbo-r7-series.html"
   },
   {
     "id": "accesorio-motorola-pmln7040",
@@ -18723,7 +18735,9 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/accessories/mototrbo-r7-accessories/images/pmln8303a.png",
+    "fuente_imagen": "https://www.motorolasolutions.com/en_xu/products/mototrbo/portable-radios/mototrbo-r7-series.html"
   },
   {
     "id": "accesorio-motorola-pmln8304",
@@ -18755,7 +18769,9 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/accessories/mototrbo-r7-accessories/images/non-display-leathercase.png",
+    "fuente_imagen": "https://www.motorolasolutions.com/en_xu/products/mototrbo/portable-radios/mototrbo-r7-series.html"
   },
   {
     "id": "accesorio-motorola-pmln8427",
@@ -18788,7 +18804,9 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/body-worn-cameras/pmln8427.png",
+    "fuente_imagen": "https://www.motorolasolutions.com/en_xa/products/mototrbo/portable-radios/mototrbo-r2.html"
   },
   {
     "id": "accesorio-motorola-pmln8433",
