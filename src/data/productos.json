@@ -6033,7 +6033,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.batterybrokers.com/images/detailed/25/HAF4017.jpg",
     "descripcion": "Antena 3DB colinear 762-870MHZ",
     "caracteristicas": [
       "Código de parte: HAF4017A",
@@ -6053,8 +6053,9 @@
     "subcategoria": "Antenas portátiles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.batterybrokers.com/motorola-haf4017a.html"
   },
   {
     "id": "accesorio-motorola-nad6502",
@@ -13860,7 +13861,7 @@
     "categoria": "accesorios",
     "tipo": "Cable coaxial",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-coaxiales.svg",
+    "imagen": "https://www.dxhamradiosupply.com/v/vspfiles/photos/B9913-25DX-2.jpg?v-cache=1707306960",
     "descripcion": "CABLE COAXIAL BELDEN, TIPO RG-8/U, 50 OHMS BAJAS PÉRDIDAS. METRO",
     "caracteristicas": [
       "Código de parte: 9913",
@@ -13880,8 +13881,9 @@
     "subcategoria": "Cables coaxiales",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.dxhamradiosupply.com/Belden-9913-RG8U-50-OHM-Low-Loss-Semi-Solid-150FT-p/b9913-150dx.htm"
   },
   {
     "id": "accesorio-andrew-commscope-cnt-400",
@@ -13889,7 +13891,7 @@
     "categoria": "accesorios",
     "tipo": "Cable coaxial",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-coaxiales.svg",
+    "imagen": "https://www.andrew.com/globalassets/digizuite/24225-cinta-black.jpg",
     "descripcion": "CABLE COAXIAL ANDREW/COMMSCOPE, TIPO RG/8 TRENZADO DE 50 OHMS, CUBIERTO PE NEGRO. METRO.",
     "caracteristicas": [
       "Código de parte: CNT-400",
@@ -13909,8 +13911,9 @@
     "subcategoria": "Cables coaxiales",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.andrew.com/products/fiber-power-rf-connectivity-accessories/rf-connectivity/coaxial-cables/itemcnt-400/"
   },
   {
     "id": "accesorio-heliax-ldf450a",
@@ -13918,7 +13921,7 @@
     "categoria": "accesorios",
     "tipo": "Cable coaxial",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-coaxiales.svg",
+    "imagen": "https://customcableconnection.com/cdn/shop/products/ldf4-50a-2.jpg?v=1576516987",
     "descripcion": "CABLE COAXIAL HELIAX 1/2\", COBRE CORRUGADO 50 OHMS. METRO",
     "caracteristicas": [
       "Código de parte: LDF450A",
@@ -13938,8 +13941,9 @@
     "subcategoria": "Cables coaxiales",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://customcableconnection.com/products/ldf4-50a-heliax"
   },
   {
     "id": "accesorio-motorola-30009477001",
