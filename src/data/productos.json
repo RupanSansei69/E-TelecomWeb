@@ -11551,7 +11551,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.atlanticradiocorp.com/cdn/shop/files/PMLN7851Aa.png?height=1400&v=1764623137",
     "descripcion": "Auricular Bluetooth con PTT para operaciones críticas inalámbricas",
     "caracteristicas": [
       "Código de parte: PMLN8792",
@@ -11574,7 +11574,7 @@
       "ION"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -23999,7 +23999,7 @@
     "categoria": "repuestos",
     "tipo": "Tapa / cubierta",
     "tecnologia": "REPUESTOS",
-    "imagen": "/images/accesorios/pendiente-repuestos-y-consumibles.svg",
+    "imagen": "https://shop.d2n.com.au/cdn/shop/files/Motorola-PMLN8122-Dust-Cover.jpg?v=1744675146",
     "descripcion": "Repuesto cubierta antipolvo. Pack 10. PMMN4128, PMMN4140",
     "caracteristicas": [
       "Código de parte: PMLN8122",
@@ -24023,7 +24023,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
