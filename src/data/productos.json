@@ -3183,7 +3183,7 @@
     "categoria": "accesorios",
     "tipo": "Conector",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-conectores-y-adaptadores.svg",
+    "imagen": "https://recursos.iloxtelecom.com/sources/proveedores/images/brands/rf%20industries%2Cltd/01-medium-rfu-500-1.webp",
     "descripcion": "CONECTOR PL-259 (UHF-MACHO) PARA RG-213/RG-8U (RFI).",
     "caracteristicas": [
       "Código de parte: RFU-500",
@@ -3203,7 +3203,7 @@
     "subcategoria": "Conectores y adaptadores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -3855,7 +3855,7 @@
     "categoria": "accesorios",
     "tipo": "Antena base",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-base.svg",
+    "imagen": "https://www.atlanticradiocorp.com/cdn/shop/files/1487a.png?v=1747419900",
     "descripcion": "ANTENA BASE FIBRA DE VIDRIO 134-174 AJUSTABLE 5 MHz ANCHO BANDA GANANCIA 4,5 DBD",
     "caracteristicas": [
       "Código de parte: 1487",
@@ -3875,7 +3875,7 @@
     "subcategoria": "Antenas base",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -16136,7 +16136,7 @@
     "categoria": "accesorios",
     "tipo": "Conector",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-conectores-y-adaptadores.svg",
+    "imagen": "https://media.rfparts.com/media/catalog/product/cache/1/image/1000x1000/9df78eab33525d08d6e5fb8d27136e95/r/f/rfn1001-s.jpg",
     "descripcion": "CONECTOR N-MACHO PARA RG8 9913, CNT-400 PERMITE RG58 AGREGAR RFU530",
     "caracteristicas": [
       "Código de parte: RFN-1001-S",
@@ -16156,7 +16156,7 @@
     "subcategoria": "Conectores y adaptadores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -16165,7 +16165,7 @@
     "categoria": "accesorios",
     "tipo": "Conector",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-conectores-y-adaptadores.svg",
+    "imagen": "https://carolinamicrowave.com/5668-large_default/rf-industries-rfn-1002-1n.jpg",
     "descripcion": "CONECTOR N-MACHO PARA RG-213/RG-8U. RG-214",
     "caracteristicas": [
       "Código de parte: RFN-1002-1N",
@@ -16185,7 +16185,7 @@
     "subcategoria": "Conectores y adaptadores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -16194,7 +16194,7 @@
     "categoria": "accesorios",
     "tipo": "Conector",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-conectores-y-adaptadores.svg",
+    "imagen": "https://www.voxer.cl/cdn/shop/files/RFN1028SI-AD-1-p.png?v=1747657222",
     "descripcion": "CONECTOR N-HEMBRA PARA RG-213/RG-8U CRIMP",
     "caracteristicas": [
       "Código de parte: RFN-1028SI",
@@ -16214,7 +16214,7 @@
     "subcategoria": "Conectores y adaptadores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -16223,7 +16223,7 @@
     "categoria": "accesorios",
     "tipo": "Adaptador",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-conectores-y-adaptadores.svg",
+    "imagen": "https://www.voxer.cl/cdn/shop/files/RFN10351-AD-2-p_1.png?v=1747662020&width=1445",
     "descripcion": "CONECTOR ADAPTADOR UHF HEMBRA A N MACHO",
     "caracteristicas": [
       "Código de parte: RFN-1035-1",
@@ -16243,7 +16243,7 @@
     "subcategoria": "Conectores y adaptadores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -16281,7 +16281,7 @@
     "categoria": "accesorios",
     "tipo": "Conector",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-conectores-y-adaptadores.svg",
+    "imagen": "https://media.rfparts.com/media/catalog/product/r/f/rfu505.jpg",
     "descripcion": "CONECTOR UHF MACHO RG-58",
     "caracteristicas": [
       "Código de parte: RFU-505",
@@ -16301,7 +16301,7 @@
     "subcategoria": "Conectores y adaptadores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -16339,7 +16339,7 @@
     "categoria": "accesorios",
     "tipo": "Adaptador",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-conectores-y-adaptadores.svg",
+    "imagen": "https://c.cdnmp.net/179020903/p/l/8/rf-industries-ltd-rfu-532-adaptador-en-angulo-recto-de-conector-uhf~9213658.jpg",
     "descripcion": "ADAPTADOR EN A/R DE CONECTOR UHF MACHO (PL-259) A UHF HEMBRA.",
     "caracteristicas": [
       "Código de parte: RFU-532",
@@ -16359,7 +16359,7 @@
     "subcategoria": "Conectores y adaptadores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -16368,7 +16368,7 @@
     "categoria": "accesorios",
     "tipo": "Conector",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-conectores-y-adaptadores.svg",
+    "imagen": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/717/MFG_RFU-600-1.jpg",
     "descripcion": "CONECTOR MINI-UHF MACHO PARA RG58. (CRIMP ON, RFI).",
     "caracteristicas": [
       "Código de parte: RFU-600-1",
@@ -16388,7 +16388,7 @@
     "subcategoria": "Conectores y adaptadores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -16397,7 +16397,7 @@
     "categoria": "accesorios",
     "tipo": "Conector",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-conectores-y-adaptadores.svg",
+    "imagen": "https://cdn11.bigcommerce.com/s-qa2gntuigq/images/stencil/1280x1280/products/66779/48248/rfu-527__20247.1774888549.jpg?c=1",
     "descripcion": "CONECTORUHF HEMBRA RG-58 Y RG142",
     "caracteristicas": [
       "Código de parte: RFU527",
@@ -16417,7 +16417,7 @@
     "subcategoria": "Conectores y adaptadores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
