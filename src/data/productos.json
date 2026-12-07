@@ -5254,7 +5254,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-8505816k24.webp",
     "descripcion": "Antena UHF heliflex stubby, 403-440 MHz",
     "caracteristicas": [
       "Código de parte: 8505816K24",
@@ -5944,7 +5944,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-had9742.webp",
     "descripcion": "Antena corta 146-172 MHz",
     "caracteristicas": [
       "Código de parte: HAD9742",
@@ -5978,7 +5978,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-had9743.webp",
     "descripcion": "Antena corta 162-174 MHz",
     "caracteristicas": [
       "Código de parte: HAD9743",
@@ -6041,7 +6041,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-nad6502.webp",
     "descripcion": "Antena heliflex 146-174 MHz",
     "caracteristicas": [
       "Código de parte: NAD6502",
@@ -6168,7 +6168,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmad4012.webp",
     "descripcion": "Antena corta VHF 136-155 MHz",
     "caracteristicas": [
       "Código de parte: PMAD4012",
@@ -6233,7 +6233,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmad4014.webp",
     "descripcion": "Antena standard VHF 136-155 MHz",
     "caracteristicas": [
       "Código de parte: PMAD4014",
@@ -6266,7 +6266,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmad4042a.webp",
     "descripcion": "Antena helicoidal VHF 136-155 MHz",
     "caracteristicas": [
       "Código de parte: PMAD4042",
@@ -6935,7 +6935,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmae4002.webp",
     "descripcion": "Antena corta UHF 403-433 MHz",
     "caracteristicas": [
       "Código de parte: PMAE4002",
@@ -6968,7 +6968,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmae4003a.webp",
     "descripcion": "Antena corta UHF 438-470 MHz",
     "caracteristicas": [
       "Código de parte: PMAE4003",
@@ -7035,7 +7035,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmae4016.webp",
     "descripcion": "Antena tipo látigo UHF 438-470 MHz",
     "caracteristicas": [
       "Código de parte: PMAE4016",
@@ -9771,7 +9771,7 @@
     "categoria": "accesorios",
     "tipo": "Kit de vigilancia",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln6445.webp",
     "descripcion": "Kit vigilancia beige",
     "caracteristicas": [
       "Código de parte: PMLN6445",
@@ -9838,7 +9838,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln6531a.webp",
     "descripcion": "Auricular receptor con microfono, PTT y VOX",
     "caracteristicas": [
       "Código de parte: PMLN6531",
@@ -9873,7 +9873,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln6532a.webp",
     "descripcion": "Auricular con microfono y PTT",
     "caracteristicas": [
       "Código de parte: PMLN6532",
@@ -9908,7 +9908,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln6533a.webp",
     "descripcion": "Auricular con MIC/PTT combinado",
     "caracteristicas": [
       "Código de parte: PMLN6533",
@@ -9942,7 +9942,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln6534a.webp",
     "descripcion": "Auricular con micrófono, PTT y VOX",
     "caracteristicas": [
       "Código de parte: PMLN6534",
@@ -9977,7 +9977,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln6535a.webp",
     "descripcion": "Auricular con micrófono y PTT",
     "caracteristicas": [
       "Código de parte: PMLN6535",
@@ -10011,7 +10011,7 @@
     "categoria": "accesorios",
     "tipo": "Kit de vigilancia",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln6536.webp",
     "descripcion": "Kit vigilancia con desconectado rápido, negro",
     "caracteristicas": [
       "Código de parte: PMLN6536",
@@ -10045,7 +10045,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln6537a.webp",
     "descripcion": "Auricular con micrófono, PTT y VOX",
     "caracteristicas": [
       "Código de parte: PMLN6537",
@@ -10112,7 +10112,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln6541a.webp",
     "descripcion": "Auricular liviano con micrófono y PTT",
     "caracteristicas": [
       "Código de parte: PMLN6541",
@@ -10145,7 +10145,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln6542.webp",
     "descripcion": "Auricular ultra liviano con micrófono y PTT",
     "caracteristicas": [
       "Código de parte: PMLN6542",
@@ -12067,7 +12067,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln5500.webp",
     "descripcion": "Clip retenedor de accesorios",
     "caracteristicas": [
       "Código de parte: RLN5500",
@@ -12957,7 +12957,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-baterias.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-nntn4497dr.webp",
     "descripcion": "Batería de alta capacidad de litio ion (Li-Ion)",
     "caracteristicas": [
       "Código de parte: NNTN4497",
@@ -12990,7 +12990,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-baterias.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-nntn4851a.webp",
     "descripcion": "Batería de alta capacidad (NiMh)",
     "caracteristicas": [
       "Código de parte: NNTN4851",
@@ -13222,7 +13222,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-baterias.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmnn4458ar.webp",
     "descripcion": "Batería MagOne Li-Ion de 2050 mAh",
     "caracteristicas": [
       "Código de parte: PMNN4458",
@@ -15395,7 +15395,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador / accesorio de carga",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-nntn8460a.webp",
     "descripcion": "Cargador de inserción (EP450)",
     "caracteristicas": [
       "Código de parte: NNTN8460",
@@ -15692,7 +15692,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador vehicular / de viaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmln7089a.webp",
     "descripcion": "Cargador de viaje",
     "caracteristicas": [
       "Código de parte: PMLN7089",
@@ -16858,7 +16858,7 @@
     "categoria": "accesorios",
     "tipo": "Correa / cinturón",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-4280483b03.webp",
     "descripcion": "Remplazo 2,5\" cinturón giratorio",
     "caracteristicas": [
       "Código de parte: 4280483B03",
@@ -16890,7 +16890,7 @@
     "categoria": "accesorios",
     "tipo": "Correa / cinturón",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-4280483b04.webp",
     "descripcion": "Remplazo 3\" cinturón giratorio",
     "caracteristicas": [
       "Código de parte: 4280483B04",
@@ -17181,7 +17181,7 @@
     "categoria": "accesorios",
     "tipo": "Clip / presilla",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-hln8255b.webp",
     "descripcion": "Clip para cinturón de 7 cm con resorte",
     "caracteristicas": [
       "Código de parte: HLN8255",
@@ -17214,7 +17214,7 @@
     "categoria": "accesorios",
     "tipo": "Estuche",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-hln9701b.webp",
     "descripcion": "Estuche de nylon con sujetador para cinturón",
     "caracteristicas": [
       "Código de parte: HLN9701",
@@ -19248,7 +19248,7 @@
     "categoria": "accesorios",
     "tipo": "Estuche",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln5384b.webp",
     "descripcion": "Estuche cuero con sujetador para cinturón giratorio de 6. 4 cm",
     "caracteristicas": [
       "Código de parte: RLN5384",
@@ -19281,7 +19281,7 @@
     "categoria": "accesorios",
     "tipo": "Estuche",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln5385b.webp",
     "descripcion": "Estuche cuero con sujetador para cinturón giratorio de 7. 6 cm",
     "caracteristicas": [
       "Código de parte: RLN5385",
@@ -19314,7 +19314,7 @@
     "categoria": "accesorios",
     "tipo": "Clip / presilla",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln5644a.webp",
     "descripcion": "Clip para cinturon 2,5\"",
     "caracteristicas": [
       "Código de parte: RLN5644",
@@ -19525,7 +19525,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de transporte",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-tdn9373a.webp",
     "descripcion": "Base para colgar radio a paneles de puerta de 6,9 cm hasta 8 cm",
     "caracteristicas": [
       "Código de parte: TDN9373",
@@ -20137,7 +20137,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono parlante remoto",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmmn4013.webp",
     "descripcion": "Micrófono parlante remoto con conector para accesorio de audio",
     "caracteristicas": [
       "Código de parte: PMMN4013",
@@ -20246,7 +20246,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono parlante remoto",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmmn4029.webp",
     "descripcion": "Micrófono parlante remoto con especificaciones de IP57",
     "caracteristicas": [
       "Código de parte: PMMN4029",
@@ -20785,7 +20785,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono parlante remoto",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmmn4092.webp",
     "descripcion": "Micrófono parlante remoto",
     "caracteristicas": [
       "Código de parte: PMMN4092",
