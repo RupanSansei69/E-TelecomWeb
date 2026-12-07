@@ -5894,7 +5894,7 @@
       "VX-80"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
+    "imagen_pendiente": true,
     "revision_tecnica": false
   },
   {
@@ -8064,7 +8064,7 @@
     "categoria": "accesorios",
     "tipo": "Kit de vigilancia",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.amerizonwireless.com/media/catalog/product/a/a/aal84x001_1_1.jpg?bg-color=255%2C255%2C255&canvas=700%3A700&fit=bounds&height=700&quality=80&width=700",
     "descripcion": "MH-102A4B 2 Kit de vigilancia de cables",
     "caracteristicas": [
       "Código de parte: AAL84X501",
@@ -8089,7 +8089,7 @@
       "VX-264"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -8300,7 +8300,7 @@
       "VX-80"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
+    "imagen_pendiente": true,
     "revision_tecnica": false
   },
   {
@@ -14953,7 +14953,7 @@
     "categoria": "accesorios",
     "tipo": "Fuente de alimentación",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/25012022002.webp",
     "descripcion": "Fuente de alimentacion para cargadores de dos unidades. EURO",
     "caracteristicas": [
       "Código de parte: 25012022002",
@@ -14979,7 +14979,7 @@
       "DGM8000/8000e 8500/8500e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -19895,7 +19895,7 @@
       "VX-80"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
+    "imagen_pendiente": true,
     "revision_tecnica": false
   },
   {
@@ -21897,7 +21897,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://sestecom.com/1974-large_default/base-nmo-locha-empotrar-cable-rg58-conector-mini-uhf-0180351a98.jpg",
     "descripcion": "Montaje perforado con conector Mini UHF",
     "caracteristicas": [
       "Código de parte: 0180351A98",
@@ -21917,7 +21917,7 @@
     "subcategoria": "Montaje e instalación",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -22262,7 +22262,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://cdn11.bigcommerce.com/s-qa2gntuigq/images/stencil/500x659/products/24697/33237/3080384m45_1__41081.1774886165.jpg?c=1",
     "descripcion": "Montaje Magnético Cable 12 Pies (RG58A/U) Mini UHF Crimp",
     "caracteristicas": [
       "Código de parte: 3080384M45",
@@ -22282,7 +22282,7 @@
     "subcategoria": "Montaje e instalación",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -22700,7 +22700,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pman4004.webp",
     "descripcion": "Combo GPS+RF, solo base, montaje perforado, mini-U",
     "caracteristicas": [
       "Código de parte: PMAN4004",
@@ -22724,7 +22724,7 @@
       "DGM8000/8000e 8500/8500e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
