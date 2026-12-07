@@ -16376,7 +16376,7 @@
     "categoria": "accesorios",
     "tipo": "Conector",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-conectores-y-adaptadores.svg",
+    "imagen": "https://www.alteccomputacion.com/tienda/9200-large_default/adaptador-reductor-para-cable-rg-58u-rg-142-requiere-conector-rfu-500-o-rfu-501.jpg",
     "descripcion": "REDUCTOR PARA INSTALAR CONECTOR PL-259 EN CABLE RG-58.",
     "caracteristicas": [
       "Código de parte: RFU-530",
@@ -16396,7 +16396,7 @@
     "subcategoria": "Conectores y adaptadores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -17434,7 +17434,7 @@
     "categoria": "accesorios",
     "tipo": "Funda",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://cdn11.bigcommerce.com/s-qa2gntuigq/images/stencil/1280x1280/products/29260/37699/pmhn4429a-2__83583.1774886425.jpg?c=1",
     "descripcion": "Funda antipolvo, GCAI Mini",
     "caracteristicas": [
       "Código de parte: PMHN4429",
@@ -17457,7 +17457,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
