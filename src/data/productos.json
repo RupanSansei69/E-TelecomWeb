@@ -11242,7 +11242,9 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/products/mototrbo/mototrbo-ion/pmln8086-headset.png",
+    "fuente_imagen": "https://www.motorolasolutions.com/es_xl/products/two-way-radio-accessories/ion-accessories/pmln8086.html"
   },
   {
     "id": "accesorio-motorola-pmln8120",
@@ -13611,7 +13613,9 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/body-worn-cameras/pmnn4600.01-slim-battery.png",
+    "fuente_imagen": "https://www.motorolasolutions.com/en_xa/products/mototrbo/portable-radios/mototrbo-r2.html"
   },
   {
     "id": "accesorio-motorola-pmnn4803",
@@ -18937,7 +18941,9 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/body-worn-cameras/pmln8502-audio.png",
+    "fuente_imagen": "https://www.motorolasolutions.com/en_xa/products/mototrbo/portable-radios/mototrbo-r2.html"
   },
   {
     "id": "accesorio-motorola-pmln8600",
