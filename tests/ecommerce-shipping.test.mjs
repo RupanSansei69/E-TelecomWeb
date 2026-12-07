@@ -18,6 +18,6 @@ test("desactivar despacho gratuito no inventa un cobro", () => {
  assert.throws(()=>resolveDelivery(getShippingPolicy(),"unknown"),/INVALID_DELIVERY_METHOD/);
 });
 test("licencias y servicios no reciben etiqueta de despacho físico", () => {
- for (const categoria of ["portatiles","moviles","satelitales","repetidores","accesorios"]) assert.equal(isPhysicalProduct({categoria}),true);
+ for (const categoria of ["portatiles","moviles","satelitales","repetidores","accesorios","repuestos"]) assert.equal(isPhysicalProduct({categoria}),true);
  for (const categoria of ["licencias","instalaciones","servicios",undefined]) assert.equal(isPhysicalProduct({categoria}),false);
 });

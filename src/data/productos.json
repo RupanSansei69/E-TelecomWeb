@@ -2470,7 +2470,9 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/accessories/mototrbo-r7-accessories/PMNN4807A/pmnn4807a_slim_01_1290.png",
+    "fuente_imagen": "https://www.motorolasolutions.com/es_xl/products/two-way-radio-accessories/batteries/impres/pmnn4807.html"
   },
   {
     "id": "accesorio-motorola-pmnn4809",
@@ -2502,7 +2504,9 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/accessories/mototrbo-r7-accessories/pmnn4809a/pmnn4809_lipo.01_1290.png",
+    "fuente_imagen": "https://www.motorolasolutions.com/es_xl/products/two-way-radio-accessories/batteries/impres/pmnn4809.html"
   },
   {
     "id": "accesorio-motorola-pmnn4810",
@@ -2534,7 +2538,9 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/accessories/mototrbo-r7-accessories/PMNN4810A/pmnn4810_hicapul.01_1290.png",
+    "fuente_imagen": "https://www.motorolasolutions.com/es_xl/products/two-way-radio-accessories/batteries/impres/pmnn4810.html"
   },
   {
     "id": "accesorio-motorola-pmpn4577",
@@ -2644,7 +2650,9 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/products/two-way-radios/mototrbo/portable-radios/mototrbo-ion-radio/pmmn4128/rsm1.png",
+    "fuente_imagen": "https://www.motorolasolutions.com/en_xl/products/two-way-radio-accessories/audio-accessories/remote-speaker-microphones/pmmn4128.html"
   },
   {
     "id": "accesorio-motorola-pmmn4131",
@@ -2743,7 +2751,9 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/accessories/mototrbo-r7-accessories/pmln8341a.png",
+    "fuente_imagen": "https://www.motorolasolutions.com/en_xl/products/two-way-radio-accessories/audio-accessories/surveillance-accessories/pmln8341.html"
   },
   {
     "id": "accesorio-motorola-pmln8342",

@@ -423,13 +423,15 @@ const categorias = [
 
                     <img
 
-                      src={producto.imagen}
+                      src={import.meta.env.DEV ? (producto.imagen_oficial ?? producto.imagen) : producto.imagen}
+                      data-fallback={producto.imagen}
+                      referrerpolicy="no-referrer"
 
-                      alt={producto.imagen_pendiente ? "Icono de familia: fotografía pendiente" : producto.nombre}
+                      alt={producto.imagen_pendiente && !(import.meta.env.DEV && producto.imagen_oficial) ? "Icono de familia: fotografía pendiente" : producto.nombre}
 
                       loading="lazy"
 
-                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
+                      onerror="if(this.dataset.fallback && this.getAttribute('src') !== this.dataset.fallback){this.src=this.dataset.fallback;this.alt='Fotografía pendiente';}else{this.style.display='none'; this.nextElementSibling.style.display='flex'}"
 
                     />
 
@@ -865,6 +867,7 @@ const categorias = [
         descripcion: string;
         gama?: string;
         sku?: string;
+        imagen_oficial?: string;
         licencia_incluida_en?: string[];
         subcategoria?: string;
         compatibilidad?: string[];
@@ -1092,7 +1095,9 @@ const categorias = [
 
           const thumbnailImage = document.createElement("img");
 
-          thumbnailImage.src = product.imagen;
+          thumbnailImage.referrerPolicy = "no-referrer";
+          thumbnailImage.src = import.meta.env.DEV ? (product.imagen_oficial ?? product.imagen) : product.imagen;
+          thumbnailImage.onerror = () => { thumbnailImage.onerror = null; thumbnailImage.src = product.imagen; };
 
           thumbnailImage.alt = product.nombre;
 

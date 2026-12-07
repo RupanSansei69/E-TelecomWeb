@@ -110,7 +110,7 @@ import productos from "../data/productos.json";
 
 </style>
 <script>
-  type Producto = {banda:string;gama:string;id:string;nombre:string;categoria:string;tipo:string;tecnologia:string;imagen:string;descripcion:string;caracteristicas:string[];frecuencia:string;fabricante:string;modelo:string;version:string;faenas:string[];grupo_compatibilidad?:string;sku?:string;subcategoria?:string;compatibilidad?:string[];solo_cotizacion?:boolean;imagen_pendiente?:boolean;revision_tecnica?:boolean};
+  type Producto = {banda:string;gama:string;id:string;nombre:string;categoria:string;tipo:string;tecnologia:string;imagen:string;descripcion:string;caracteristicas:string[];frecuencia:string;fabricante:string;modelo:string;version:string;faenas:string[];grupo_compatibilidad?:string;sku?:string;subcategoria?:string;compatibilidad?:string[];solo_cotizacion?:boolean;imagen_pendiente?:boolean;imagen_oficial?:string;revision_tecnica?:boolean};
   const modal = document.getElementById('producto-modal');
   const dialog = modal?.querySelector<HTMLElement>('.pm-dialog');
   const catalog = JSON.parse(document.getElementById('pm-product-data')?.textContent || '[]') as Producto[];
@@ -139,7 +139,7 @@ import productos from "../data/productos.json";
     const product=catalog.find(p=>p.id===id);if(!modal||!product)return;
     previousFocus=document.activeElement as HTMLElement;
     const img=byId('pm-image') as HTMLImageElement|null;
-    if(img){img.src=product.imagen||'';img.alt=product.imagen_pendiente?'Icono de familia: fotografía pendiente':product.nombre;img.style.display=product.imagen?'block':'none';}
+    if(img){img.referrerPolicy='no-referrer';img.onerror=()=>{img.onerror=null;img.src=product.imagen;img.alt='Fotografía pendiente';};img.src=(import.meta.env.DEV?product.imagen_oficial:undefined)||product.imagen||'';img.alt=product.imagen_pendiente&&!(import.meta.env.DEV&&product.imagen_oficial)?'Icono de familia: fotografía pendiente':product.nombre;img.style.display=product.imagen?'block':'none';}
     setText('pm-brand',product.fabricante||(product.solo_cotizacion?'MARCA POR CONFIRMAR':'E-TELECOM'));
     setText('pm-type',product.tipo.toUpperCase());
     setText('pm-title',product.nombre);
@@ -150,13 +150,13 @@ import productos from "../data/productos.json";
     if(section)section.hidden=!(product.caracteristicas||[]).length;
     const specs=byId('pm-specs');specs?.replaceChildren();
     const info:[string,string][] = product.solo_cotizacion
-      ? [['Fabricante',product.fabricante||'Por confirmar'],['SKU / código de parte',product.sku||product.modelo],['Familia',product.subcategoria||'Accesorios'],['Rango de frecuencia',product.frecuencia],['Modalidad comercial','Solo cotización'],['Especificaciones',product.revision_tecnica?'Revisión técnica pendiente':'Según lista técnica; confirmar variante'],['Fotografía',product.imagen_pendiente?'Pendiente':'Verificada']]
+      ? [['Fabricante',product.fabricante||'Por confirmar'],['SKU / código de parte',product.sku||product.modelo],['Familia',product.subcategoria||'Accesorios'],['Rango de frecuencia',product.frecuencia],['Modalidad comercial','Solo cotización'],['Especificaciones',product.revision_tecnica?'Revisión técnica pendiente':'Según lista técnica; confirmar variante'],['Fotografía',product.categoria==='licencias'?'Ilustración digital':product.imagen_pendiente?(import.meta.env.DEV&&product.imagen_oficial?'Imagen oficial enlazada (prueba)':'Pendiente'):'Verificada']]
       : [['Fabricante',product.fabricante],['Modelo',product.modelo||product.nombre],['Banda de frecuencia',product.banda],['Rango de frecuencia',product.frecuencia],['Tipo de equipo',product.tipo],['Sistema',product.tecnologia],['Gama',product.gama]];
     info.filter(([,v])=>Boolean(v)).forEach(([k,v])=>specs?.append(row(k,v)));
     const groupLabels:Record<string,string>={VHF_ANALOGO:'Faenas que operan con VHF análogo',MOTOTRBO_VHF:'Faenas que operan con MOTOTRBO VHF',TETRA_400:'Faenas que operan con TETRA 400 MHz',TETRA_800:'Faenas que operan con TETRA 800 MHz',P25_UHF:'Faenas que operan con P25 UHF',P25_VHF:'Faenas que operan con P25 VHF'};
-    accessoryCompatibility=Boolean(product.solo_cotizacion && product.categoria==='accesorios');
+    accessoryCompatibility=Boolean(product.solo_cotizacion && ['accesorios','repuestos','licencias'].includes(product.categoria));
     setText('pm-compat-title',accessoryCompatibility?(product.categoria==='licencias'?'Modelos con activación opcional según listado':'Familias de radios indicadas'):`Faenas de compatibilidad · ${product.tecnologia}${product.banda ? ' · '+product.banda : ''}`);
-    setText('pm-compat-note',accessoryCompatibility?'Familias de referencia informadas en la lista técnica. Confirma el modelo exacto, conector, banda, versión y certificación antes de adquirir el accesorio.':'Faenas informadas por E-Telecom para este equipo. La operación efectiva requiere validar frecuencia, programación, licencias y autorización de cada faena.');
+    setText('pm-compat-note',accessoryCompatibility?(product.categoria==='licencias'?'Activaciones opcionales según matriz; confirmar versión, requisitos y condiciones comerciales. Las activaciones incluidas figuran en las características.':'Familias de referencia informadas en la lista técnica. Confirma el modelo exacto, conector, banda, versión y certificación antes de adquirir el accesorio.'):'Faenas informadas por E-Telecom para este equipo. La operación efectiva requiere validar frecuencia, programación, licencias y autorización de cada faena.');
     currentFaenas=accessoryCompatibility?(product.compatibilidad||[]):(product.faenas||[]);expanded=false;
     const compat=byId('pm-compat-section');if(compat)compat.hidden=!currentFaenas.length;
     renderFaenas();
