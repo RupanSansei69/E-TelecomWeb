@@ -2586,7 +2586,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador múltiple",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmpn4289.webp",
+    "imagen": "https://www.atlanticradiocorp.com/cdn/shop/files/PMPN4289B.png?v=1740075537",
     "descripcion": "Cargador rápido de unidades múltiples IMPRES 2 con 1 pantalla, enchufe EURO",
     "caracteristicas": [
       "Código de parte: PMPN4289",
@@ -2616,7 +2616,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -3411,7 +3411,7 @@
     "categoria": "accesorios",
     "tipo": "Pechera",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-hln6602a.webp",
+    "imagen": "https://www.twowayradio.com/media/catalog/product/cache/76105e9a8e00a0cdde56803e93d25bd9/h/l/hln6602-1.jpg",
     "descripcion": "Pechera Universal con soporte de radio, lápiz y velcro de seguridad",
     "caracteristicas": [
       "Código de parte: HLN6602",
@@ -3446,7 +3446,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -3562,7 +3562,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://twowayradiogear.com/cdn/shop/products/motorola-gmmn4065-visor-microphone-mobile-radio-accessory.jpg?v=1743435754&width=2000",
+    "imagen": "https://dojiw2m9tvv09.cloudfront.net/108611/product/F_279252.jpg?44=&t=1778137012",
     "descripcion": "Microfono visor",
     "caracteristicas": [
       "Código de parte: GMMN4065",
@@ -3589,7 +3589,7 @@
       "EM400"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
