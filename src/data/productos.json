@@ -15055,7 +15055,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador vehicular / de viaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.voxer.cl/cdn/shop/files/3080384G15.jpg?v=1780516430&width=533",
     "descripcion": "Adaptador para carga vehicular",
     "caracteristicas": [
       "Código de parte: 3080384G15",
@@ -15078,7 +15078,7 @@
       "DEP250"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -15921,7 +15921,7 @@
     "categoria": "accesorios",
     "tipo": "Adaptador de carga",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://www.voxer.cl/cdn/shop/files/descarga_c087cc0c-781e-4aa2-8ebc-b54f4c34f17a.jpg?v=1780503811&width=533",
     "descripcion": "Adaptador para encendedor de repuesto",
     "caracteristicas": [
       "Código de parte: PS000514A01",
@@ -15944,7 +15944,7 @@
       "ION"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -23730,7 +23730,7 @@
     "categoria": "repuestos",
     "tipo": "Repuesto / consumible",
     "tecnologia": "REPUESTOS",
-    "imagen": "/images/accesorios/pendiente-repuestos-y-consumibles.svg",
+    "imagen": "https://www.voxer.cl/cdn/shop/files/descarga_7e976b0a-e779-465a-ae52-2c61bb90d006.jpg?v=1780505031&width=533",
     "descripcion": "Correa de repuesto",
     "caracteristicas": [
       "Código de parte: HW003289A01",
@@ -23753,7 +23753,7 @@
       "ION"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
