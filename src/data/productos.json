@@ -3561,7 +3561,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://twowayradiogear.com/cdn/shop/products/motorola-gmmn4065-visor-microphone-mobile-radio-accessory.jpg?v=1743435754&width=2000",
     "descripcion": "Microfono visor",
     "caracteristicas": [
       "Código de parte: GMMN4065",
@@ -3637,7 +3637,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://productos.kunturyperu.com/1666-medium_default/radio-portatil-de-dos-vias-.jpg",
     "descripcion": "Auricular solo de recepción con tubo translúcido y punta de goma (para PMMN4127)",
     "caracteristicas": [
       "Código de parte: PMLN7560",
@@ -3797,7 +3797,7 @@
     "categoria": "accesorios",
     "tipo": "Antena base",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-base.svg",
+    "imagen": "https://s.ecrater.com/stores/372429/5745feb0895b7_372429b.jpg",
     "descripcion": "Especificaciones técnicas pendientes de confirmación.",
     "caracteristicas": [
       "Código de parte: 1481",
