@@ -15560,7 +15560,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador múltiple",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://twowayradiogear.ca/cdn/shop/products/PMLN6597_Shopify.jpg?v=1659633229&width=2000",
     "descripcion": "Cargador multiuso. US",
     "caracteristicas": [
       "Código de parte: PMLN6597",
@@ -15583,7 +15583,7 @@
       "EP350MX"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -15889,7 +15889,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador múltiple",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv6006869189539344013%2Fproducts%2FRLN6309A.image01.chargers.jpg&width=475",
     "descripcion": "Cargador multiple. RVA50",
     "caracteristicas": [
       "Código de parte: RLN6309",
@@ -15909,7 +15909,7 @@
     "subcategoria": "Cargadores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -18212,7 +18212,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de transporte",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://cdn.shopify.com/s/files/1/0901/6842/6761/files/Motorola-PMLN5956-1-grey.png?v=1746178818",
     "descripcion": "Protector giratorio",
     "caracteristicas": [
       "Código de parte: PMLN5956",
@@ -18236,7 +18236,7 @@
       "SL8550 e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -20034,7 +20034,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://www.magnumelectronics.com/web/image/product.template/152391/image_1024?unique=c87080f",
     "descripcion": "Kit de remplazo cable espiral para micrófono-parlante remoto para PMMN4025, PMMN4046 y PMMN4050",
     "caracteristicas": [
       "Código de parte: PMKN4234",
@@ -20061,7 +20061,7 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
