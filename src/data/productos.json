@@ -7368,7 +7368,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmae4091.webp",
     "descripcion": "Kit de antena UHF corta para el rango de 450-490 MHz",
     "caracteristicas": [
       "Código de parte: PMAE4091",
@@ -7391,7 +7391,7 @@
       "SL 8050"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -7400,7 +7400,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmae4092.webp",
     "descripcion": "Kit de antena UHF corta para el rango 480-527 MHz",
     "caracteristicas": [
       "Código de parte: PMAE4092",
@@ -7423,7 +7423,7 @@
       "SL 8050"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -8278,7 +8278,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv8713281332060335659%2Fproducts%2FHKLN4424A.earpiece01.jpg&width=475",
     "descripcion": "Auricular giratorio cp",
     "caracteristicas": [
       "Código de parte: HKLN4424",
@@ -8298,7 +8298,7 @@
     "subcategoria": "Audio y vigilancia",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -10078,7 +10078,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmln6538.webp",
     "descripcion": "Audífono liviano con micrófono giratorio",
     "caracteristicas": [
       "Código de parte: PMLN6538",
@@ -10103,7 +10103,7 @@
       "R2"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -10378,7 +10378,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmln6761.webp",
     "descripcion": "Auriculares ultradelgados detrás de la cabeza",
     "caracteristicas": [
       "Código de parte: PMLN6761",
@@ -10402,7 +10402,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -13424,7 +13424,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-baterias.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmnn4490.webp",
     "descripcion": "TIA IMPRES Volt bajo 2900 mAh - TIA4950 / UL",
     "caracteristicas": [
       "Código de parte: PMNN4490",
@@ -13447,7 +13447,7 @@
       "DEP 500e / 570e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
