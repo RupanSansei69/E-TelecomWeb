@@ -18314,7 +18314,7 @@
     "categoria": "accesorios",
     "tipo": "Clip / presilla",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.atlanticradiocorp.com/cdn/shop/files/PMLN6743A.png?crop=center&height=430&v=1761243061&width=430",
     "descripcion": "Clip giratorio de repuesto para rsm inalámbrico de largo alcance",
     "caracteristicas": [
       "Código de parte: PMLN6743",
@@ -18339,7 +18339,7 @@
       "DGM5000/5000e 5500/5500e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -18521,7 +18521,7 @@
     "categoria": "accesorios",
     "tipo": "Clip / presilla",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.atakom.com.tr/motorola-pmln7296-bel-kemer-klipsi-1572-59-O.jpg",
     "descripcion": "Clip de cinturón con alerta vibrante utilizado con batería PMNN4488",
     "caracteristicas": [
       "Código de parte: PMLN7296",
@@ -18546,7 +18546,7 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -18619,7 +18619,7 @@
     "categoria": "accesorios",
     "tipo": "Estuche",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://shopwiscomm.com/cdn/shop/products/unnamed_01e37c44-2033-48c5-95f4-5a4b32bebf5b.png?v=1676928418&width=1445",
     "descripcion": "Especificaciones técnicas pendientes de confirmación.",
     "caracteristicas": [
       "Código de parte: PMLN8299",
@@ -18642,7 +18642,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": true
   },
   {
@@ -18951,7 +18951,7 @@
     "categoria": "accesorios",
     "tipo": "Clip / presilla",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.atlanticradiocorp.com/cdn/shop/files/PMLN8600Ad.png?v=1746623105",
     "descripcion": "Belt clip 2''",
     "caracteristicas": [
       "Código de parte: PMLN8600",
@@ -18974,7 +18974,7 @@
       "X10d"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -18983,7 +18983,7 @@
     "categoria": "accesorios",
     "tipo": "Estuche",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://shopwiscomm.com/cdn/shop/files/shop-business.motorolasolutions_7d90643e-0976-4593-8f73-880dcf97eaad.png?v=1746410879&width=533",
     "descripcion": "Estuche de cuero rígido, presilla giratoria de 3'' para cinturón (LKP)",
     "caracteristicas": [
       "Código de parte: PMLN8662",
@@ -19006,7 +19006,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -19015,7 +19015,7 @@
     "categoria": "accesorios",
     "tipo": "Estuche",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.datamatik.no/media/produkt/pmln8663a.png?height=600&mode=Pad&paddingWidth=50&scale=upscalecanvas&width=600",
     "descripcion": "Estuche de cuero rígido, presilla fija de 3'' para cinturón (LKP)",
     "caracteristicas": [
       "Código de parte: PMLN8663",
@@ -19038,7 +19038,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -19047,7 +19047,7 @@
     "categoria": "accesorios",
     "tipo": "Estuche",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://shopwiscomm.com/cdn/shop/files/shop-business.motorolasolutions_f7421e4f-682e-4c74-8641-eabff0f172be.png?v=1746411329",
     "descripcion": "Estuche de nylon con presilla fija 3'' para cinturón (LKP)",
     "caracteristicas": [
       "Código de parte: PMLN8664",
@@ -19070,7 +19070,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -19079,7 +19079,7 @@
     "categoria": "accesorios",
     "tipo": "Estuche",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.atlanticradiocorp.com/cdn/shop/files/PMLN8665Ab.png?v=1755723365",
     "descripcion": "Estuche de cuero rígido, presilla giratoria de 3'' para cinturón (NKP)",
     "caracteristicas": [
       "Código de parte: PMLN8665",
@@ -19102,7 +19102,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -19111,7 +19111,7 @@
     "categoria": "accesorios",
     "tipo": "Estuche",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://shopwiscomm.com/cdn/shop/files/shop-business.motorolasolutions_1585eba4-b8a9-4bb2-a0e0-aede9d93d5e0.png?v=1746411749",
     "descripcion": "Estuche de cuero rígido, presilla fija de 3'' para cinturón (NKP)",
     "caracteristicas": [
       "Código de parte: PMLN8666",
@@ -19134,7 +19134,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -19143,7 +19143,7 @@
     "categoria": "accesorios",
     "tipo": "Estuche",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.datamatik.no/media/produkt/pmln8667a.png?height=600&mode=Pad&paddingWidth=50&scale=upscalecanvas&width=600",
     "descripcion": "Estuche de nylon con presilla fija 3'' para cinturón (NKP)",
     "caracteristicas": [
       "Código de parte: PMLN8667",
@@ -19166,7 +19166,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
