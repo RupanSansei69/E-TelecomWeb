@@ -21926,7 +21926,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://cdnx.jumpseller.com/radioclub/image/50917524/resize/540/540?1754498259=",
     "descripcion": "MONTAJE MAGNETO, 3-1/2\" CROMADO ZINC, W/ 17' RG-58 W/PL-259/MINI UHF",
     "caracteristicas": [
       "Código de parte: 1237-MUHF",
@@ -21946,8 +21946,9 @@
     "subcategoria": "Montaje e instalación",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.radioclub.cl/tram-browning-1237-muhf-montaje-magnetico-3-12-cromado-zinc-w-17-rg-58-wpl-259mini-uhf"
   },
   {
     "id": "accesorio-tram-browning-1239",
@@ -21955,7 +21956,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://cdnx.jumpseller.com/radioclub/image/50917645/resize/540/540?1721442160=",
     "descripcion": "MONTAJE MAGNETO, 3-1/2\" CROMADO ZINC, W/ 17' RG-58 W/PL-259/MINI UHF",
     "caracteristicas": [
       "Código de parte: 1239",
@@ -21975,8 +21976,9 @@
     "subcategoria": "Montaje e instalación",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.radioclub.cl/tram-browning-1239-montaje-magnetico-3-12-cromado-zinc-w-17-rg-58-wpl-259mini-uhf"
   },
   {
     "id": "accesorio-tram-browning-1240",
@@ -21984,7 +21986,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://cdnx.jumpseller.com/radioclub/image/50917772/resize/540/540?1721442174=",
     "descripcion": "MONTAJE MAGNETICO 3/4\"NNO 5M DE CABLE RG-58A/U, CONECTOR MACHO UHF (PL-259)",
     "caracteristicas": [
       "Código de parte: 1240",
@@ -22004,8 +22006,9 @@
     "subcategoria": "Montaje e instalación",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.radioclub.cl/tram-browning-1240-montaje-magnetico-34nno-5m-de-cable-rg-58au-conector-macho-uhf-pl-259"
   },
   {
     "id": "accesorio-tram-browning-1240-muhf",
@@ -22013,7 +22016,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://cdnx.jumpseller.com/radioclub/image/50917871/resize/540/540?1721442136=",
     "descripcion": "MONTAJE MAGNETO, 5\" ACERO CROMADO, W/ 17' RG-58 W/PL-259/MINI UHF",
     "caracteristicas": [
       "Código de parte: 1240-MUHF",
@@ -22033,8 +22036,9 @@
     "subcategoria": "Montaje e instalación",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.radioclub.cl/tram-browning-1240-muhf-montaje-magneto-5-acero-cromado-w-17-rg-58-wpl-259mini-uhf"
   },
   {
     "id": "accesorio-tram-browning-1249",
@@ -22042,7 +22046,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://cdnx.jumpseller.com/radioclub/image/50917901/resize/540/540?1721442042=",
     "descripcion": "MONTAJE ESPEJO RETROVISOR CON CABLE 17\" RG-58",
     "caracteristicas": [
       "Código de parte: 1249",
@@ -22062,8 +22066,9 @@
     "subcategoria": "Montaje e instalación",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.radioclub.cl/tram-browning-1249-montaje-espejo-retrovisor-con-cable-17-rg-58"
   },
   {
     "id": "accesorio-tram-browning-1249-muhf",
