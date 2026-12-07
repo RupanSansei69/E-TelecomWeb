@@ -14548,7 +14548,7 @@
     "categoria": "accesorios",
     "tipo": "Cable / accesorio de conexión",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://motorola-eshop.cz/3155-home_default/portable-impres-non-pc-adapter-pmkn4071a.jpg",
     "descripcion": "Cable conector portable NON-PC",
     "caracteristicas": [
       "Código de parte: PMKN4071",
@@ -14574,7 +14574,7 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -21510,7 +21510,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-microfonos-y-parlantes.svg",
+    "imagen": "https://cdn11.bigcommerce.com/s-x1sv5q2jxe/images/stencil/1280x1280/products/35404/37927/rln6562b-4__32029.1718809910.jpg?c=1",
     "descripcion": "MPR inalámbrico para operaciones críticas con batería, clip y cargador dual *Serie DEP500 sólo versión e",
     "caracteristicas": [
       "Código de parte: RLN6562",
@@ -21541,7 +21541,7 @@
       "SL8550 e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
