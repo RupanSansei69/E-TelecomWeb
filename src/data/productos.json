@@ -7659,7 +7659,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmaf4009.webp",
     "descripcion": "Antena Stubby 800 MHz (806-870MHZ)",
     "caracteristicas": [
       "Código de parte: PMAF4009",
@@ -7683,7 +7683,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -7692,7 +7692,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmaf4010.webp",
     "descripcion": "Antena Stubby 800/900 MHz (896-941MHZ)",
     "caracteristicas": [
       "Código de parte: PMAF4010",
@@ -7716,7 +7716,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -7725,7 +7725,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmaf4011.webp",
     "descripcion": "Antena de látigo flexible de 800 MHz (806-870MHZ)",
     "caracteristicas": [
       "Código de parte: PMAF4011",
@@ -7749,7 +7749,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -7758,7 +7758,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmaf4012.webp",
     "descripcion": "Antena flexible de látigo de 900 MHz (896-941MHZ)",
     "caracteristicas": [
       "Código de parte: PMAF4012",
@@ -7782,7 +7782,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -10213,7 +10213,7 @@
     "categoria": "accesorios",
     "tipo": "Kit de vigilancia",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.motorolasolutions.com/content/dam/msi/images/en_xp/products/accessories/PMLN6754A_surveillance_kits02.jpg",
     "descripcion": "Kit de vigilancia de 3 hilos IMPRES con tubo translúcido de desconexión rápida, negro",
     "caracteristicas": [
       "Código de parte: PMLN6754",
@@ -10237,7 +10237,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -10246,7 +10246,7 @@
     "categoria": "accesorios",
     "tipo": "Kit de vigilancia",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.atlanticradiocorp.com/cdn/shop/files/PMLN6755A.png?v=1756132261",
     "descripcion": "Kit de vigilancia de 3 hilos IMPRES con tubo translúcido de desconexión rápida, beige",
     "caracteristicas": [
       "Código de parte: PMLN6755",
@@ -10270,7 +10270,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -12239,7 +12239,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln6242a.webp",
     "descripcion": "Accesorio de tubo acústico de desconexión rápida",
     "caracteristicas": [
       "Código de parte: RLN6242",
@@ -12276,7 +12276,7 @@
       "SL8550 e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -13023,7 +13023,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-baterias.svg",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-nntn8560.webp",
     "descripcion": "Batería IMPRES Li-Ion, 2500 mAh, sumergible (IP67) - TIA4950 / UL * Serie NO e",
     "caracteristicas": [
       "Código de parte: NNTN8560",
@@ -13047,7 +13047,7 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -14320,7 +14320,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de programación",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://www.batterydistributors.com/images/detailed/41/pmkn4012b-1.jpg",
     "descripcion": "Cable de programación USB",
     "caracteristicas": [
       "Código de parte: PMKN4012",
@@ -14346,7 +14346,7 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -14355,7 +14355,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de programación",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://cdn11.bigcommerce.com/s-jvzgq00uxx/images/stencil/1280x1280/products/1384/2963/Motorola-MOTOTRBO-Portable-Programming-Test-and-Alignment-Cable-DP4000-Series-PMKN4013C_v1__29257.1767866287.jpg?c=1",
     "descripcion": "Cable de programación, prueba y alineación",
     "caracteristicas": [
       "Código de parte: PMKN4013",
@@ -14381,7 +14381,7 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -14530,7 +14530,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de programación",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://trboradio.ar/radio/cables-programacion/motorola/cable-de-programacion-motorola-dep550-pmkn4115/cable-de-programacion-motorola-dep550-pmkn4115-1.webp",
     "descripcion": "Cable de programación USB",
     "caracteristicas": [
       "Código de parte: PMKN4115",
@@ -14554,7 +14554,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
