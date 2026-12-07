@@ -16102,7 +16102,7 @@
     "categoria": "accesorios",
     "tipo": "Conector",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-conectores-y-adaptadores.svg",
+    "imagen": "https://www.comservco.com/images/detailed/1/motorola-hln9457a.png",
     "descripcion": "Conector móvil 16 pins",
     "caracteristicas": [
       "Código de parte: HLN9457",
@@ -16127,7 +16127,7 @@
       "DEM400"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -17390,7 +17390,7 @@
     "categoria": "accesorios",
     "tipo": "Estuche",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://eradiostore.com/images/thumbnails/570/570/detailed/2/motorola-pmln4421b.png",
     "descripcion": "Estuche cuero con sujetador",
     "caracteristicas": [
       "Código de parte: PMLN4421",
@@ -17413,7 +17413,7 @@
       "A8"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -17923,7 +17923,7 @@
     "categoria": "accesorios",
     "tipo": "Estuche",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://www.dmr24.com/media/c4/g0/38/1679605413/pmln5846a-front.jpg?ts=1679605413",
     "descripcion": "Estuche de cuero duro 3\" giratorio para radio sin pantalla",
     "caracteristicas": [
       "Código de parte: PMLN5846",
@@ -17947,7 +17947,7 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -22905,7 +22905,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-montaje-e-instalacion.svg",
+    "imagen": "https://www.foxtrotcommunications.com.au/cdn/shop/files/rln4779a.jpg?v=1759994517&width=533",
     "descripcion": "Soporte de montaje de bloqueo de teclas (VHF, UHF, 200 MHz & 700 MHz)",
     "caracteristicas": [
       "Código de parte: RLN4779",
@@ -22929,7 +22929,7 @@
       "EM400"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
