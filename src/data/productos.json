@@ -17225,7 +17225,7 @@
     "categoria": "accesorios",
     "tipo": "Clip / presilla",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "https://unicomgdl.com.mx/wp-content/uploads/elementor/thumbs/CZ083CL05-ori5bpck3cl6rlnbqtqnllz52mtmn8qml5373k80n4.png",
     "descripcion": "Belt clip VZ Series (con FNBZ181LI)",
     "caracteristicas": [
       "Código de parte: CZ083CL05",
@@ -17248,7 +17248,7 @@
       "VZ-30"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
