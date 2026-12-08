@@ -4,6 +4,7 @@ on:
     branches: [ecommerce-independiente]
     paths:
       - '.github/workflows/extract-last-catalog-photos.yml'
+      - 'scripts/extract_catalog_photos.py'
 permissions:
   contents: write
 concurrency:
@@ -20,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install pymupdf pillow
+      - run: python -m pip install 'pymupdf==1.26.7' pillow
       - name: Record existing test failures
         run: |
           node --test --test-reporter=tap tests/ecommerce-accessories.test.mjs > /tmp/baseline.tap || true
