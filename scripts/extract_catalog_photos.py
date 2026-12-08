@@ -1,4 +1,4 @@
-"""Extract two manufacturer-catalog photos. Run from repository root.
+"""Extract three verified catalog photos. Run from repository root.
 Requires: python -m pip install pymupdf pillow
 Run: python scripts/extract_catalog_photos.py
 Review the output before committing. No existing photos are overwritten.
@@ -14,13 +14,14 @@ ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "src/data/productos.json"
 TARGET = ROOT / "public/images/accesorios"
 SOURCES = [
-    ("CZ083AN006", "https://grupopv-public.s3.amazonaws.com/assets/pdf/documents/radios/vertex-standard/vz-30/vz-30.pdf", (0.126, 0.466, 0.171, 0.635)),
-    ("PMLN4468", "https://grupopv-public.s3.amazonaws.com/assets/pdf/documents/brochures/comunicacionestarascas/radios/motorola/mag-one-a8.pdf", (0.562, 0.810, 0.641, 0.900)),
+    ("CZ083AN006", 2, "https://grupopv-public.s3.amazonaws.com/assets/pdf/documents/radios/vertex-standard/vz-30/vz-30.pdf", (0.126, 0.466, 0.171, 0.635)),
+    ("PMLN4468", 2, "https://grupopv-public.s3.amazonaws.com/assets/pdf/documents/brochures/comunicacionestarascas/radios/motorola/mag-one-a8.pdf", (0.562, 0.810, 0.641, 0.900)),
+    ("CZ083AUA02", 3, "https://manuals.plus/m/c5776b28e5e3071b34cc691dd5b5d3d44f293c80ef19ecf2f977ee87edf1723a.pdf", (0.532, 0.305, 0.742, 0.365)),
 ]
 data = json.loads(CATALOG.read_text(encoding="utf-8"))
 TARGET.mkdir(parents=True, exist_ok=True)
 changes = []
-for sku, url, bounds in SOURCES:
+for sku, page_index, url, bounds in SOURCES:
     row = next((p for p in data if p.get("sku") == sku), None)
     if not row or "/pendiente-" not in row.get("imagen", ""):
         continue
@@ -34,7 +35,7 @@ for sku, url, bounds in SOURCES:
         if not pdf.startswith(b"%PDF") or len(pdf) > 15_000_000:
             raise ValueError("Invalid source PDF")
         with fitz.open(stream=pdf, filetype="pdf") as doc:
-            page = doc[2]
+            page = doc[page_index]
             w, h = page.rect.width, page.rect.height
             clip = fitz.Rect(bounds[0]*w, bounds[1]*h, bounds[2]*w, bounds[3]*h)
             pix = page.get_pixmap(matrix=fitz.Matrix(5, 5), clip=clip, alpha=False)
@@ -49,7 +50,7 @@ for sku, url, bounds in SOURCES:
         canvas.paste(img, ((800-img.width)//2, (800-img.height)//2))
         canvas.save(output, "WEBP", quality=93)
         row["imagen"] = "/images/accesorios/" + filename
-        row["fuente_imagen"] = url + "#page=3"
+        row["fuente_imagen"] = url + "#page=" + str(page_index + 1)
         row["imagen_pendiente"] = True
         changes.append(sku)
         print("Extracted", sku, output)
