@@ -3495,7 +3495,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono parlante remoto",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.zoro.com/static/cms/product/large/Z-0J5vfo5oy.JPG",
+    "imagen": "https://www.motorolasolutions.com/content/dam/msi/images/accessories/remote-speaker-mics/pmmn4021a.png",
     "descripcion": "Micrófono parlante remoto con conector para accesorio de audio",
     "caracteristicas": [
       "Código de parte: PMMN4021",
@@ -3515,7 +3515,7 @@
     "subcategoria": "Micrófonos y parlantes",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -3524,7 +3524,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-hae4003a.webp",
+    "imagen": "https://cdn11.bigcommerce.com/s-qa2gntuigq/images/stencil/500x659/products/24656/33191/hae4003a_2__69022.1774886162.jpg?c=1",
     "descripcion": "450-470 MHz, 1/4 onda montaje de techo",
     "caracteristicas": [
       "Código de parte: HAE4003",
@@ -3553,7 +3553,7 @@
       "EM400"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -3598,7 +3598,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-hln9414a.webp",
+    "imagen": "https://www.radiodepot.com/cdn/shop/products/HLN9414.png?v=1749846955",
     "descripcion": "Clip para colgar universal",
     "caracteristicas": [
       "Código de parte: HLN9414",
@@ -3629,7 +3629,7 @@
       "EM400"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -3638,7 +3638,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://productos.kunturyperu.com/1666-medium_default/radio-portatil-de-dos-vias-.jpg",
+    "imagen": "https://www.tetra-funksysteme.de/images/product_images/original_images/Motorola%20PMLN7560A.jpg",
     "descripcion": "Auricular solo de recepción con tubo translúcido y punta de goma (para PMMN4127)",
     "caracteristicas": [
       "Código de parte: PMLN7560",
@@ -3673,7 +3673,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -14079,7 +14079,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de programación",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cables-y-programacion.svg",
+    "imagen": "https://www.electronisys.cl/image/cache/catalog/img_productos/CZ110-500x500.jpg",
     "descripcion": "Cable programacion CZ-110 VZ Series",
     "caracteristicas": [
       "Código de parte: CZ083CB003",
@@ -14102,7 +14102,7 @@
       "VZ-30"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
