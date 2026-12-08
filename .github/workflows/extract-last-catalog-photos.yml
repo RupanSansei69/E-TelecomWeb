@@ -1,0 +1,39 @@
+name: Extract last catalog photos
+on:
+  push:
+    branches: [ecommerce-independiente]
+    paths:
+      - '.github/workflows/extract-last-catalog-photos.yml'
+permissions:
+  contents: write
+concurrency:
+  group: catalog-photo-sync-ecommerce-independiente
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ecommerce-independiente
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pymupdf pillow
+      - run: python scripts/extract_catalog_photos.py
+      - run: node --test tests/ecommerce-accessories.test.mjs
+      - name: Commit only the two approved catalog crops
+        run: |
+          if git diff --quiet -- src/data/productos.json; then
+            echo "No extracted images"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/productos.json
+          for file in public/images/accesorios/cz083an006-catalogo.webp public/images/accesorios/pmln4468-catalogo.webp; do
+            if [ -f "$file" ]; then git add "$file"; fi
+          done
+          git commit -m "Incorpora fotografías de catálogo CZ083AN006 y PMLN4468"
+          git push origin HEAD:ecommerce-independiente
