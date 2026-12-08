@@ -5783,7 +5783,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "/images/accesorios/cz083an006-catalogo.webp",
     "descripcion": "VZ Series VHF Antenna 136-174MHz",
     "caracteristicas": [
       "Código de parte: CZ083AN006",
@@ -5807,7 +5807,8 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "fuente_imagen": "https://grupopv-public.s3.amazonaws.com/assets/pdf/documents/radios/vertex-standard/vz-30/vz-30.pdf#page=3"
   },
   {
     "id": "accesorio-vertex-cz089an003",
@@ -17512,7 +17513,7 @@
     "categoria": "accesorios",
     "tipo": "Estuche",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-fundas-clips-y-transporte.svg",
+    "imagen": "/images/accesorios/pmln4468-catalogo.webp",
     "descripcion": "Estuche neopreno gris",
     "caracteristicas": [
       "Código de parte: PMLN4468",
@@ -17536,7 +17537,8 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "fuente_imagen": "https://grupopv-public.s3.amazonaws.com/assets/pdf/documents/brochures/comunicacionestarascas/radios/motorola/mag-one-a8.pdf#page=3"
   },
   {
     "id": "accesorio-motorola-pmln4652",
