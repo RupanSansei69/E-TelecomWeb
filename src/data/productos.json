@@ -8195,7 +8195,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "/images/accesorios/cz083aua02-catalogo.webp",
     "descripcion": "MHz-201A en línea PTT Earbud",
     "caracteristicas": [
       "Código de parte: CZ083AUA02",
@@ -8219,7 +8219,8 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "fuente_imagen": "https://grupopv-public.s3.amazonaws.com/assets/pdf/catalogs/radios/motorola_2024.pdf#page=5"
   },
   {
     "id": "accesorio-vertex-cz083aua03",
