@@ -5750,7 +5750,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-portatiles.svg",
+    "imagen": "https://grupopv-public.s3.amazonaws.com/assets/img/catalog/thumbnails/motorola/accesorios/antenas/cz083an005.png",
     "descripcion": "VZ Series UHF Antenna 400-470MHz",
     "caracteristicas": [
       "Código de parte: CZ083AN005",
@@ -5774,7 +5774,8 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.ircomsa.grupopv.mx/motorola/accesorios/antenas/cz083an005/"
   },
   {
     "id": "accesorio-vertex-cz083an006",
@@ -8225,7 +8226,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-audio-y-vigilancia.svg",
+    "imagen": "https://static.wixstatic.com/media/08c13b_1f74a64110d64cd6b96e1f1fc77d7ed2~mv2.webp/v1/fill/w_800%2Ch_800%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/08c13b_1f74a64110d64cd6b96e1f1fc77d7ed2~mv2.webp",
     "descripcion": "MHz-202A G‐Hook Earbud",
     "caracteristicas": [
       "Código de parte: CZ083AUA03",
@@ -8249,7 +8250,8 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.americasis.com/producto/mhz-202a-auricular-para-vz-30"
   },
   {
     "id": "accesorio-vertex-cz084aua02",
@@ -23352,7 +23354,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-otros-accesorios.svg",
+    "imagen": "https://d2n.com.au/cdn/shop/files/Motorola-PMLN8671A.jpg?v=1750291138&width=3840",
     "descripcion": "NFC KIT",
     "caracteristicas": [
       "Código de parte: PMLN8671",
@@ -23377,7 +23379,8 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "fuente_imagen": "https://d2n.com.au/collections/motorola-portable-radio-accessories/products/motorola-pmln8671a"
   },
   {
     "id": "accesorio-motorola-15012157001",
