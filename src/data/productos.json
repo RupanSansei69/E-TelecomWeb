@@ -4241,7 +4241,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-antenas-moviles.svg",
+    "imagen": "https://i.ebayimg.com/images/g/er0AAeSwl~Fo3JWy/s-l1600.webp",
     "descripcion": "ANTENA 5/8 OVER 5/8 WAVE, 470-490 MHz, 200W, 5.5 dBd, 35\"",
     "caracteristicas": [
       "Código de parte: BR-173-D",
@@ -4262,7 +4262,8 @@
     "compatibilidad": [],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.ebay.com/itm/353856396504"
   },
   {
     "id": "accesorio-motorola-had4006",
