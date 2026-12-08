@@ -16,7 +16,7 @@ TARGET = ROOT / "public/images/accesorios"
 SOURCES = [
     ("CZ083AN006", 2, "https://grupopv-public.s3.amazonaws.com/assets/pdf/documents/radios/vertex-standard/vz-30/vz-30.pdf", (0.126, 0.466, 0.171, 0.635)),
     ("PMLN4468", 2, "https://grupopv-public.s3.amazonaws.com/assets/pdf/documents/brochures/comunicacionestarascas/radios/motorola/mag-one-a8.pdf", (0.562, 0.810, 0.641, 0.900)),
-    ("CZ083AUA02", 3, "https://manuals.plus/m/c5776b28e5e3071b34cc691dd5b5d3d44f293c80ef19ecf2f977ee87edf1723a.pdf", (0.532, 0.305, 0.742, 0.365)),
+    ("CZ083AUA02", 4, "https://grupopv-public.s3.amazonaws.com/assets/pdf/catalogs/radios/motorola_2024.pdf", (0.659, 0.775, 0.882, 0.833)),
 ]
 data = json.loads(CATALOG.read_text(encoding="utf-8"))
 TARGET.mkdir(parents=True, exist_ok=True)
@@ -31,8 +31,8 @@ for sku, page_index, url, bounds in SOURCES:
         if output.exists():
             raise RuntimeError("Refusing to overwrite an existing photo")
         with urlopen(Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as response:
-            pdf = response.read(15_000_001)
-        if not pdf.startswith(b"%PDF") or len(pdf) > 15_000_000:
+            pdf = response.read(80_000_001)
+        if not pdf.startswith(b"%PDF") or len(pdf) > 80_000_000:
             raise ValueError("Invalid source PDF")
         with fitz.open(stream=pdf, filetype="pdf") as doc:
             page = doc[page_index]
