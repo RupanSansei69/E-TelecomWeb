@@ -4308,7 +4308,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-had4007a.webp",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/had4007.webp",
     "descripcion": "Especificaciones técnicas pendientes de confirmación.",
     "caracteristicas": [
       "Código de parte: HAD4007",
@@ -4338,7 +4338,8 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": true
+    "revision_tecnica": true,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-had4007/"
   },
   {
     "id": "accesorio-motorola-had4008",
@@ -4346,7 +4347,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-had4008a.webp",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/had4008.webp",
     "descripcion": "Especificaciones técnicas pendientes de confirmación.",
     "caracteristicas": [
       "Código de parte: HAD4008",
@@ -4376,7 +4377,8 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": true
+    "revision_tecnica": true,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-had4008/"
   },
   {
     "id": "accesorio-motorola-had4009",
@@ -4384,7 +4386,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-had4009a.webp",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/had4009.webp",
     "descripcion": "162-174 MHz 1/4 onda montaje de techo",
     "caracteristicas": [
       "Código de parte: HAD4009",
@@ -4414,7 +4416,8 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-had4009/"
   },
   {
     "id": "accesorio-motorola-had4022",
@@ -4456,7 +4459,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-hae4002.webp",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/hae4002.webp",
     "descripcion": "403-430 MHz, 1/4 onda montaje de techo",
     "caracteristicas": [
       "Código de parte: HAE4002",
@@ -4484,7 +4487,8 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-hae4002/"
   },
   {
     "id": "accesorio-motorola-hae4004",
@@ -4558,7 +4562,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-hae6020.webp",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/hae6020.webp",
     "descripcion": "Antena combinada GPS UHF 1/4 onda 470-527 MHz",
     "caracteristicas": [
       "Código de parte: HAE6020",
@@ -4585,7 +4589,8 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-hae6020/"
   },
   {
     "id": "accesorio-motorola-hae6022",
@@ -4593,7 +4598,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-hae6022.webp",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/hae6022.webp",
     "descripcion": "Especificaciones técnicas pendientes de confirmación.",
     "caracteristicas": [
       "Código de parte: HAE6022",
@@ -4621,7 +4626,8 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": true
+    "revision_tecnica": true,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-hae6022/"
   },
   {
     "id": "accesorio-motorola-haf4013",
@@ -6798,7 +6804,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmad4145a.webp",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmad4145.webp",
     "descripcion": "Antena VHF corta (144-156MHZ) 5cm",
     "caracteristicas": [
       "Código de parte: PMAD4145",
@@ -6823,7 +6829,8 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-pmad4145/"
   },
   {
     "id": "accesorio-motorola-pmad4146",
@@ -6831,7 +6838,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmad4146a.webp",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmad4146.webp",
     "descripcion": "Antena VHF corta (156-174MHZ) 5cm",
     "caracteristicas": [
       "Código de parte: PMAD4146",
@@ -6856,7 +6863,8 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-pmad4146/"
   },
   {
     "id": "accesorio-motorola-pmad4147",
@@ -7262,7 +7270,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmae4076b.webp",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmae4076.webp",
     "descripcion": "Antena kit corta (420-445 MHz)",
     "caracteristicas": [
       "Código de parte: PMAE4076",
@@ -7286,7 +7294,8 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-pmae4076/"
   },
   {
     "id": "accesorio-motorola-pmae4077",
@@ -7492,7 +7501,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmae4094.webp",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmae4094.webp",
     "descripcion": "Antena UHF corta (420-445MHZ) 4. 5cm",
     "caracteristicas": [
       "Código de parte: PMAE4094",
@@ -7517,7 +7526,8 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-pmae4094/"
   },
   {
     "id": "accesorio-motorola-pmae4095",
@@ -7525,7 +7535,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmae4095.webp",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmae4095.webp",
     "descripcion": "Antena UHF corta (435-470MHZ) 4. 5cm",
     "caracteristicas": [
       "Código de parte: PMAE4095",
@@ -7550,7 +7560,8 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "fuente_imagen": "https://www.procomit.cl/producto/motorola-pmae4095/"
   },
   {
     "id": "accesorio-motorola-pmae4117",
