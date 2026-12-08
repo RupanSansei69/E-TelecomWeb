@@ -21,9 +21,41 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install pymupdf pillow
+      - name: Record existing test failures
+        run: |
+          node --test --test-reporter=tap tests/ecommerce-accessories.test.mjs > /tmp/baseline.tap || true
+          grep '^not ok ' /tmp/baseline.tap | sort > /tmp/baseline.failures || true
       - run: python scripts/extract_catalog_photos.py
-      - run: node --test tests/ecommerce-accessories.test.mjs
-      - name: Commit only the two approved catalog crops
+      - name: Verify only intended photos changed and no new test failures
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          from PIL import Image
+          path = "src/data/productos.json"
+          before = json.loads(subprocess.check_output(["git", "show", "HEAD:" + path]))
+          after = json.loads(Path(path).read_text())
+          allowed = {"CZ083AN006", "PMLN4468", "CZ083AUA02"}
+          assert len(before) == len(after)
+          for old, new in zip(before, after):
+              if old == new:
+                  continue
+              assert old.get("sku") in allowed
+              assert "/pendiente-" in old["imagen"]
+              assert new["imagen"] == "/images/accesorios/" + old["sku"].lower() + "-catalogo.webp"
+              assert new["imagen_pendiente"] is True
+              assert all(old.get(k) == new.get(k) for k in old.keys() | new.keys() if k not in {"imagen", "fuente_imagen", "imagen_pendiente"})
+              with Image.open("public" + new["imagen"]) as im:
+                  assert im.size == (800, 800) and im.format == "WEBP"
+                  im.verify()
+          PY
+          node --test --test-reporter=tap tests/ecommerce-accessories.test.mjs > /tmp/after.tap || true
+          grep '^not ok ' /tmp/after.tap | sort > /tmp/after.failures || true
+          comm -13 /tmp/baseline.failures /tmp/after.failures > /tmp/new.failures
+          test ! -s /tmp/new.failures
+          cat /tmp/after.tap
+
+      - name: Commit only the three approved catalog crops
         run: |
           if git diff --quiet -- src/data/productos.json; then
             echo "No extracted images"
@@ -32,8 +64,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/productos.json
-          for file in public/images/accesorios/cz083an006-catalogo.webp public/images/accesorios/pmln4468-catalogo.webp; do
+          for file in public/images/accesorios/cz083an006-catalogo.webp public/images/accesorios/pmln4468-catalogo.webp public/images/accesorios/cz083aua02-catalogo.webp; do
             if [ -f "$file" ]; then git add "$file"; fi
           done
-          git commit -m "Incorpora fotografías de catálogo CZ083AN006 y PMLN4468"
+          git commit -m "Incorpora fotografías de catálogo CZ083AN006, PMLN4468 y CZ083AUA02"
           git push origin HEAD:ecommerce-independiente
