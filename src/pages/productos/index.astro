@@ -423,11 +423,11 @@ const categorias = [
 
                     <img
 
-                      src={import.meta.env.DEV ? (producto.imagen_oficial ?? producto.imagen) : producto.imagen}
+                      src={import.meta.env.DEV ? (producto.imagen_oficial ?? ("imagen_prueba" in producto ? producto.imagen_prueba : undefined) ?? producto.imagen) : producto.imagen}
                       data-fallback={producto.imagen}
                       referrerpolicy="no-referrer"
 
-                      alt={producto.imagen_pendiente && !(import.meta.env.DEV && producto.imagen_oficial) ? "Icono de familia: fotografía pendiente" : producto.nombre}
+                      alt={producto.imagen_pendiente && !(import.meta.env.DEV && (producto.imagen_oficial || ("imagen_prueba" in producto && producto.imagen_prueba))) ? "Fotografía pendiente de revisión" : producto.nombre}
 
                       loading="lazy"
 
@@ -868,6 +868,7 @@ const categorias = [
         gama?: string;
         sku?: string;
         imagen_oficial?: string;
+        imagen_prueba?: string;
         licencia_incluida_en?: string[];
         subcategoria?: string;
         compatibilidad?: string[];
@@ -1096,7 +1097,7 @@ const categorias = [
           const thumbnailImage = document.createElement("img");
 
           thumbnailImage.referrerPolicy = "no-referrer";
-          thumbnailImage.src = import.meta.env.DEV ? (product.imagen_oficial ?? product.imagen) : product.imagen;
+          thumbnailImage.src = import.meta.env.DEV ? (product.imagen_oficial ?? product.imagen_prueba ?? product.imagen) : product.imagen;
           thumbnailImage.onerror = () => {
             const fallback = "/images/accesorios/fotografia-no-disponible.svg";
             if (product.imagen && thumbnailImage.getAttribute("src") !== product.imagen && thumbnailImage.getAttribute("src") !== fallback) {
