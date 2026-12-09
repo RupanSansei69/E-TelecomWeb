@@ -3712,7 +3712,7 @@
     "categoria": "accesorios",
     "tipo": "Antena base",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://image.vendsmartllc.com/wm/t/Tram-1400-Aluminum-6dBd-Gain-VHF-135MHz-174MHz-Base-Station-Antenna_8405a248-ef53-451f-b1a5-244fad206b02_1.ec22686b6f3ba77fc234df8fd7c9c8ee.jpeg",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "ANTENA BASE ALUMINIO, 136-174 MHz, 10' TALL, 6DBD GAIN, 5 MHz BANDWIDTH",
     "caracteristicas": [
       "Código de parte: 1400",
@@ -3732,9 +3732,11 @@
     "subcategoria": "Antenas base",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
+    "imagen_pendiente": true,
     "revision_tecnica": false,
-    "fuente_imagen": "https://vendsmartllc.com/product/tram-1400-aluminum-6dbd-gain-vhf-135mhz-174mhz-base-station-antenna"
+    "fuente_imagen": "https://vendsmartllc.com/product/tram-1400-aluminum-6dbd-gain-vhf-135mhz-174mhz-base-station-antenna",
+    "imagen_anterior": "https://image.vendsmartllc.com/wm/t/Tram-1400-Aluminum-6dBd-Gain-VHF-135MHz-174MHz-Base-Station-Antenna_8405a248-ef53-451f-b1a5-244fad206b02_1.ec22686b6f3ba77fc234df8fd7c9c8ee.jpeg",
+    "imagen_motivo_revision": "URL con marca de agua y fallo de carga"
   },
   {
     "id": "accesorio-tram-browning-1450",
@@ -3742,7 +3744,7 @@
     "categoria": "accesorios",
     "tipo": "Antena base",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://d2j6dbq0eux0bg.cloudfront.net/images/28784045/3124113446.jpg",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "ANTENA BASE ALUMINIO, 400-500 MHz, 42\" TALL, 5 DBD GAIN, 10 MHz BANDWIDTH",
     "caracteristicas": [
       "Código de parte: 1450",
@@ -3762,9 +3764,11 @@
     "subcategoria": "Antenas base",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
+    "imagen_pendiente": true,
     "revision_tecnica": false,
-    "fuente_imagen": "https://www.chattradio.com/TRAM-1450-UHF-400-500-5DB-GAIN-BASE-p471836841"
+    "fuente_imagen": "https://www.chattradio.com/TRAM-1450-UHF-400-500-5DB-GAIN-BASE-p471836841",
+    "imagen_anterior": "https://d2j6dbq0eux0bg.cloudfront.net/images/28784045/3124113446.jpg",
+    "imagen_motivo_revision": "Logo de distribuidor y fondo azul visibles en captura del catálogo"
   },
   {
     "id": "accesorio-tram-browning-1480",
@@ -3772,7 +3776,7 @@
     "categoria": "accesorios",
     "tipo": "Antena base",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://theantennafarm.com/images/virtuemart/product/tram1480.jpg",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "Especificaciones técnicas pendientes de confirmación.",
     "caracteristicas": [
       "Código de parte: 1480",
@@ -3793,7 +3797,9 @@
     "compatibilidad": [],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": true
+    "revision_tecnica": true,
+    "imagen_anterior": "https://theantennafarm.com/images/virtuemart/product/tram1480.jpg",
+    "imagen_motivo_revision": "Fallo de carga observado en catálogo y auditoría"
   },
   {
     "id": "accesorio-tram-browning-1481",
@@ -5880,7 +5886,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://productos.kunturyperu.com/1980-medium_default/cz072cl61-vertex-clip-para-cintur%C3%B3n-vx-80-para-fnb-z165li.jpg",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "Antena VHF 136-150 MHz",
     "caracteristicas": [
       "Código de parte: CZ089AN005",
@@ -5904,7 +5910,9 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "imagen_anterior": "https://productos.kunturyperu.com/1980-medium_default/cz072cl61-vertex-clip-para-cintur%C3%B3n-vx-80-para-fnb-z165li.jpg",
+    "imagen_motivo_revision": "La URL identifica un clip CZ072CL61, no la antena"
   },
   {
     "id": "accesorio-vertex-cz089an006",
@@ -8293,7 +8301,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://productos.kunturyperu.com/1978-medium_default/cz072cl61-vertex-clip-para-cintur%C3%B3n-vx-80-para-fnb-z165li.jpg",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "MHz-202B Audífono G-Hook",
     "caracteristicas": [
       "Código de parte: CZ084AUA03",
@@ -8317,7 +8325,9 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "imagen_anterior": "https://productos.kunturyperu.com/1978-medium_default/cz072cl61-vertex-clip-para-cintur%C3%B3n-vx-80-para-fnb-z165li.jpg",
+    "imagen_motivo_revision": "La URL identifica un clip CZ072CL61, no el auricular"
   },
   {
     "id": "accesorio-motorola-hkln4424",
@@ -9432,7 +9442,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://shop.motorolasolutions.com.au/uploads/products/13471.jpg",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "Mag one auricular giratorio con micrófono en línea y PTT.",
     "caracteristicas": [
       "Código de parte: PMLN5975",
@@ -9456,8 +9466,12 @@
       "DGP 8000 / 8000e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
-    "revision_tecnica": false
+    "imagen_pendiente": true,
+    "revision_tecnica": false,
+    "imagen_anterior": "https://shop.motorolasolutions.com.au/uploads/products/13471.jpg",
+    "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/en_xp/products/accessories/PMLN5975_earpiece.png",
+    "fuente_imagen": "https://www.motorolasolutions.com/es_xl/products/two-way-radio-accessories/audio-accessories/earpieces/pmln5975.html",
+    "imagen_motivo_revision": "Fotografía del fabricante para vista de prueba; autorización comercial por comprobar. Fondo: blanco"
   },
   {
     "id": "accesorio-motorola-pmln6047",
@@ -15199,7 +15213,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador / accesorio de carga",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://viva-telecom.org/images/vertex-standard/pv-05c/pv-05c_1445900000.jpg",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "PV‐05C 240V EU CHARGER",
     "caracteristicas": [
       "Código de parte: CZ083P003",
@@ -15228,7 +15242,9 @@
     "fuente_imagen": "https://viva-telecom.org/13461/vertex-standard/pv-05c/review/",
     "imagen_referencial": true,
     "imagen_sku_fuente": "CZ083P603",
-    "imagen_nota": "Fotografía referencial del modelo PV-05C europeo bajo código CZ083P603. Confirmar equivalencia exacta y autorización de uso comercial antes de publicación."
+    "imagen_nota": "Fotografía referencial del modelo PV-05C europeo bajo código CZ083P603. Confirmar equivalencia exacta y autorización de uso comercial antes de publicación.",
+    "imagen_anterior": "https://viva-telecom.org/images/vertex-standard/pv-05c/pv-05c_1445900000.jpg",
+    "imagen_motivo_revision": "SKU de origen diferente y permiso de uso comercial no comprobado"
   },
   {
     "id": "accesorio-vertex-cz083p009",
@@ -15612,7 +15628,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador múltiple",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.bhphotovideo.com/images/images2500x2500/motorola_pmln6384a_multi_unit_charger_1000250.jpg",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "Cargador Multiple RVA50 220V",
     "caracteristicas": [
       "Código de parte: PMLN6384",
@@ -15632,9 +15648,12 @@
     "subcategoria": "Cargadores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
+    "imagen_pendiente": true,
     "revision_tecnica": false,
-    "fuente_imagen": "https://www.bhphotovideo.com/c/product/1000250-REG/motorola_pmln6384a_multi_unit_charger.html"
+    "fuente_imagen": "https://www.motorolasolutions.com/es_xl/products/two-way-radio-accessories/charger-accessories/multi-unit-chargers/pmln6384.html",
+    "imagen_anterior": "https://www.bhphotovideo.com/images/images2500x2500/motorola_pmln6384a_multi_unit_charger_1000250.jpg",
+    "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/business/products/accessories/p_-_r/pmln6384/images/_staticfiles/pmln6384_lg.jpg",
+    "imagen_motivo_revision": "Fotografía del fabricante para vista de prueba; autorización comercial por comprobar. Fondo: gris degradado"
   },
   {
     "id": "accesorio-motorola-pmln6597",
@@ -19894,7 +19913,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono parlante remoto",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://productos.kunturyperu.com/1974-medium_default/cz072cl61-vertex-clip-para-cintur%C3%B3n-vx-80-para-fnb-z165li.jpg",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "MHz-101B Micrófono parlante remoto",
     "caracteristicas": [
       "Código de parte: CZ084AUA01",
@@ -19918,7 +19937,9 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "imagen_anterior": "https://productos.kunturyperu.com/1974-medium_default/cz072cl61-vertex-clip-para-cintur%C3%B3n-vx-80-para-fnb-z165li.jpg",
+    "imagen_motivo_revision": "La URL identifica un clip CZ072CL61, no el micrófono"
   },
   {
     "id": "accesorio-motorola-hmn4098",
