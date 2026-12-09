@@ -3770,9 +3770,10 @@
     "solo_cotizacion": true,
     "imagen_pendiente": true,
     "revision_tecnica": false,
-    "fuente_imagen": "https://www.chattradio.com/TRAM-1450-UHF-400-500-5DB-GAIN-BASE-p471836841",
+    "fuente_imagen": "https://www.radioclub.cl/tram-browning-1450-uhf-400-500-mhz-42-tall-5-dbd-gain-10-mhz-bandwidth-antena-base-aluminio",
     "imagen_anterior": "https://d2j6dbq0eux0bg.cloudfront.net/images/28784045/3124113446.jpg",
-    "imagen_motivo_revision": "Logo de distribuidor y fondo azul visibles en captura del catálogo"
+    "imagen_motivo_revision": "Fotografía de ficha del SKU inspeccionada visualmente y descargable; fondo blanco, sin logo de distribuidor visible. Uso comercial por confirmar; solo desarrollo.",
+    "imagen_prueba": "https://cdnx.jumpseller.com/radioclub/image/50891797/resize/1200/1200?1721441932"
   },
   {
     "id": "accesorio-tram-browning-1480",
@@ -3803,7 +3804,9 @@
     "imagen_pendiente": true,
     "revision_tecnica": true,
     "imagen_anterior": "https://theantennafarm.com/images/virtuemart/product/tram1480.jpg",
-    "imagen_motivo_revision": "Fallo de carga observado en catálogo y auditoría"
+    "imagen_motivo_revision": "Fotografía de ficha del SKU inspeccionada visualmente y descargable; fondo blanco, sin logo de distribuidor visible. Uso comercial por confirmar; solo desarrollo.",
+    "imagen_prueba": "https://cdnx.jumpseller.com/radioclub/image/59472040/resize/1200/1200?1737738262",
+    "fuente_imagen": "https://www.radioclub.cl/tram-browning-1480-antena-base-vhfuhf-omnidireccional-rango-de-frecuencia-144-148-430-450-mhz-precio-con-iva-incluido"
   },
   {
     "id": "accesorio-tram-browning-1481",
@@ -7052,7 +7055,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv5652211433195128060%2Fproducts%2FPMAE4006A.antenna01.JPG&width=475",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "Antena corta de 9 cm UHF 465-495 MHz",
     "caracteristicas": [
       "Código de parte: PMAE4006",
@@ -7076,8 +7079,12 @@
       "EP350MX"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
-    "revision_tecnica": false
+    "imagen_pendiente": true,
+    "revision_tecnica": false,
+    "imagen_anterior": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv5652211433195128060%2Fproducts%2FPMAE4006A.antenna01.JPG&width=475",
+    "imagen_prueba": "https://2wayradioparts.com/cdn/shop/products/PMAE4006_1__Motorola_Portables__Motorola_HT1550-XLS__HT1550-XLS_Antennas.png?v=1696566243&width=900",
+    "fuente_imagen": "https://2wayradioparts.com/products/pmae4006",
+    "imagen_motivo_revision": "Fotografía de ficha del SKU inspeccionada visualmente y descargable; fondo blanco, sin logo de distribuidor visible. Uso comercial por confirmar; solo desarrollo."
   },
   {
     "id": "accesorio-motorola-pmae4016",
@@ -11563,7 +11570,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv3632216674681173567%2Fproducts%2FPMLN8652A.png&width=475",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "Auricular de recepción, extra fuerte, con tubo translúcido con conector 3,5mm",
     "caracteristicas": [
       "Código de parte: PMLN8652",
@@ -11586,9 +11593,12 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
+    "imagen_pendiente": true,
     "revision_tecnica": false,
-    "fuente_imagen": "https://shop.motorolasolutions.com/receive-only-extra-loud-earpiece-35mm-jack/product/PMLN8652A"
+    "fuente_imagen": "https://www.datamatik.no/produkt/receive-only-extra-loud-earpiece-3.5mm-jack",
+    "imagen_anterior": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv3632216674681173567%2Fproducts%2FPMLN8652A.png&width=475",
+    "imagen_prueba": "https://www.datamatik.no/media/produkt/pmln8652a.png?width=600&height=600&mode=Pad&scale=upscalecanvas&paddingWidth=50",
+    "imagen_motivo_revision": "Fotografía de ficha del SKU inspeccionada visualmente y descargable; fondo blanco, sin logo de distribuidor visible. Uso comercial por confirmar; solo desarrollo."
   },
   {
     "id": "accesorio-motorola-pmln8792",
@@ -16224,7 +16234,7 @@
     "categoria": "accesorios",
     "tipo": "Conector",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.comservco.com/images/detailed/1/motorola-hln9457a.png",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "Conector móvil 16 pins",
     "caracteristicas": [
       "Código de parte: HLN9457",
@@ -16249,8 +16259,12 @@
       "DEM400"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
-    "revision_tecnica": false
+    "imagen_pendiente": true,
+    "revision_tecnica": false,
+    "imagen_anterior": "https://www.comservco.com/images/detailed/1/motorola-hln9457a.png",
+    "imagen_prueba": "https://northgeorgiacommunications.com/wp-content/uploads/2025/07/HLN9457A-front.jpg",
+    "fuente_imagen": "https://northgeorgiacommunications.com/product/hln9457-hln9457a-accessory-terminal-kit/",
+    "imagen_motivo_revision": "Fotografía de ficha del SKU inspeccionada visualmente y descargable; fondo blanco, sin logo de distribuidor visible. Uso comercial por confirmar; solo desarrollo."
   },
   {
     "id": "accesorio-general-rfn-1001-s",
