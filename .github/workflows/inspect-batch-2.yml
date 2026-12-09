@@ -21,7 +21,7 @@ jobs:
           from urllib.parse import urljoin
           from PIL import Image, ImageDraw
           from concurrent.futures import ThreadPoolExecutor
-          pages = json.loads('''{"1400":"https://www.radioclub.cl/tram-browning-1400-vhf-136-174-mhz-10-tall-6dbd-gain-5-mhz-bandwidth-antena-base-aluminio","1450":"https://www.radioclub.cl/tram-browning-1450-uhf-400-500-mhz-42-tall-5-dbd-gain-10-mhz-bandwidth-antena-base-aluminio","1480":"https://www.radioclub.cl/tram-browning-1480-antena-base-vhfuhf-omnidireccional-rango-de-frecuencia-144-148-430-450-mhz-precio-con-iva-incluido","PMAD4013":"https://2wayradioparts.com/products/pmad4013","PMAE4006":"https://2wayradioparts.com/products/pmae4006","NAF5037":"https://www.tessco.com/product/806-870-mhz-whip-antenna-1-2-wave-flexible-263606","PMLN8652":"https://www.datamatik.no/produkt/receive-only-extra-loud-earpiece-3.5mm-jack","PMKN4012":"https://haloidsolutions.com/collections/programming-cables/products/motorola-pmkn4012b-xpr-apx-programming-cable-pmkn4012","HLN9457":"https://northgeorgiacommunications.com/product/hln9457-hln9457a-accessory-terminal-kit/","PMAD4013-official":"https://www.motorolasolutions.com/en_xa/products/two-way-radio-accessories/project-25/audio-voice-accessories/pmad4013a.html","PMKN4012-official":"https://www.motorolasolutions.com/en_xa/products/two-way-radio-accessories/mototrbo/DP4000Ex-Atex-Series/replacement-items/pmkn4012b.html"}''')
+          pages = json.loads('''{"1116":"https://www.buytwowayradios.com/tram-1116.html","1180":"https://www.radioclub.cl/tram-browning-1180-doble-banda-vhf-144148-mhz-ganancia-3db-antena-y-6db-uhf-430-450-mhz-75w","1239":"https://www.radioclub.cl/tram-browning-1239-montaje-magnetico-3-12-cromado-zinc-w-17-rg-58-wpl-259mini-uhf","1400":"https://www.bridgecomsystems.com/products/tram-browning-vhf2m-aluminum-base-antenna-model-1400","1481":"https://www.bestbuy.com/product/tram-200-watt-dual-band-3-section-fiberglass-base-antenna-50-ohm-uhf-so-239-connector-17-ft-tall-white/JXK8Q3FWTV","1180-alt":"https://www.cyberpuerta.mx/Celulares-y-Telefonia/Radiocomunicacion/Accesorios-para-Radio/Antenas-para-Radio/Tram-Browning-Antena-Movil-1180-UHF-VHF-144-148-430-450MHz-3-6dB.html"}''')
           def work(kv):
               sku,url=kv
               try:
@@ -31,7 +31,7 @@ jobs:
                   for tag in soup.select('meta[property="og:image"],meta[property="og:image:secure_url"],meta[name="twitter:image"]'):
                       if tag.get('content'): candidates.append(tag['content'])
                   for tag in soup.select('img'):
-                      if re.search(re.escape(sku.split('-official')[0]),str(tag),re.I):
+                      if re.search(re.escape(sku.split('-')[0]),str(tag),re.I):
                           for key in ('src','data-src','data-original'):
                               if tag.get(key): candidates.append(tag[key])
                   out=[]
