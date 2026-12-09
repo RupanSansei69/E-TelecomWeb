@@ -431,7 +431,7 @@ const categorias = [
 
                       loading="lazy"
 
-                      onerror="if(this.dataset.fallback && this.getAttribute('src') !== this.dataset.fallback){this.src=this.dataset.fallback;this.alt='Fotografía pendiente';}else{this.style.display='none'; this.nextElementSibling.style.display='flex'}"
+                      onerror="if(this.dataset.fallback && this.getAttribute('src') !== this.dataset.fallback){this.src=this.dataset.fallback;this.alt='Fotografía del producto';}else{this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex'}"
 
                     />
 
@@ -443,7 +443,7 @@ const categorias = [
 
                     >
 
-                      <span>IMAGEN DEL PRODUCTO</span>
+                      <span>FOTOGRAFÍA NO DISPONIBLE</span>
 
                     </div>
 
@@ -1097,17 +1097,22 @@ const categorias = [
 
           thumbnailImage.referrerPolicy = "no-referrer";
           thumbnailImage.src = import.meta.env.DEV ? (product.imagen_oficial ?? product.imagen) : product.imagen;
-          thumbnailImage.onerror = () => { thumbnailImage.onerror = null; thumbnailImage.src = product.imagen; };
+          thumbnailImage.onerror = () => {
+            const fallback = "/images/accesorios/fotografia-no-disponible.svg";
+            if (product.imagen && thumbnailImage.getAttribute("src") !== product.imagen && thumbnailImage.getAttribute("src") !== fallback) {
+              thumbnailImage.src = product.imagen;
+            } else if (thumbnailImage.getAttribute("src") !== fallback) {
+              thumbnailImage.src = fallback;
+              thumbnailImage.alt = "Fotografía no disponible";
+            } else {
+              thumbnailImage.onerror = null;
+              thumbnailImage.style.display = "none";
+            }
+          };
 
           thumbnailImage.alt = product.nombre;
 
           thumbnailImage.loading = "lazy";
-
-          thumbnailImage.addEventListener("error", () => {
-
-            thumbnailImage.style.display = "none";
-
-          });
 
           thumbnail.append(thumbnailImage);
 
