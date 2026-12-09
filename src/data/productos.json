@@ -15199,13 +15199,14 @@
     "categoria": "accesorios",
     "tipo": "Cargador / accesorio de carga",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/pendiente-cargadores.svg",
+    "imagen": "https://viva-telecom.org/images/vertex-standard/pv-05c/pv-05c_1445900000.jpg",
     "descripcion": "PV‐05C 240V EU CHARGER",
     "caracteristicas": [
       "Código de parte: CZ083P003",
       "PV‐05C 240V EU CHARGER",
       "Compatibilidad indicada por familia de radio; confirmar variante, conector y certificación antes de cotizar.",
-      "Precio, disponibilidad y plazo de entrega sujetos a confirmación comercial."
+      "Precio, disponibilidad y plazo de entrega sujetos a confirmación comercial.",
+      "Imagen referencial del PV-05C europeo; código de la fotografía CZ083P603, sujeto a confirmación."
     ],
     "frecuencia": "",
     "fabricante": "VERTEX",
@@ -15223,7 +15224,11 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "fuente_imagen": "https://viva-telecom.org/13461/vertex-standard/pv-05c/review/",
+    "imagen_referencial": true,
+    "imagen_sku_fuente": "CZ083P603",
+    "imagen_nota": "Fotografía referencial del modelo PV-05C europeo bajo código CZ083P603. Confirmar equivalencia exacta y autorización de uso comercial antes de publicación."
   },
   {
     "id": "accesorio-vertex-cz083p009",
