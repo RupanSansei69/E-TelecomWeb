@@ -8434,7 +8434,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
+    "imagen": "https://cdnimg.webstaurantstore.com/images/products/large/826055/2788993.jpg",
     "descripcion": "Tubo acústico transparente, sin PVC",
     "caracteristicas": [
       "Código de parte: HKLN4608",
@@ -8458,7 +8458,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false,
     "imagen_anterior": "https://www.bhphotovideo.com/images/images2500x2500/motorola_hkln4608_replacement_acoustic_tube_and_1190825.jpg",
     "imagen_prueba": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-hkln4608.webp",
