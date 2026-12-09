@@ -1,0 +1,66 @@
+name: Audit catalog image quality
+on:
+  push:
+    branches: ['audit/catalog-image-quality-20261208']
+    paths: ['.github/workflows/audit-catalog-quality.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pillow requests
+      - name: Inspect source images
+        run: |
+          python - <<'PY'
+          import json, io, requests, threading
+          from pathlib import Path
+          from collections import Counter, defaultdict
+          from concurrent.futures import ThreadPoolExecutor
+          from urllib.parse import urlparse
+          from PIL import Image
+          items=[p for p in json.loads(Path('src/data/productos.json').read_text()) if p['categoria']!='licencias']
+          sources=list(dict.fromkeys(p['imagen'] for p in items))
+          locks=defaultdict(lambda:threading.BoundedSemaphore(3))
+          Image.MAX_IMAGE_PIXELS=35_000_000
+          def inspect(src):
+              try:
+                  if src.startswith('/'):
+                      raw=(Path('public') / src.lstrip('/')).read_bytes()
+                  else:
+                      with locks[urlparse(src).netloc]:
+                          with requests.get(src,headers={'User-Agent':'E-Telecom-Catalog-Image-Audit/1.0'},timeout=(5,9),stream=True) as r:
+                              r.raise_for_status()
+                              raw=bytearray()
+                              for chunk in r.iter_content(65536):
+                                  raw.extend(chunk)
+                                  if len(raw)>15_000_000: raise ValueError('size limit')
+                  with Image.open(io.BytesIO(raw)) as im:
+                      w,h=im.size
+                      im.thumbnail((160,160))
+                      im=im.convert('RGBA')
+                      a,b=im.size
+                      d=max(1,min(a,b)//20)
+                      edge=[im.getpixel((x,y)) for y in range(b) for x in range(a) if x<d or x>=a-d or y<d or y>=b-d]
+                      transparent=sum(p[3]<32 for p in edge)/len(edge)
+                      white=sum(min(p[:3])>=245 and max(p[:3])-min(p[:3])<=12 and p[3]>=245 for p in edge)/len(edge)
+                      bg='transparent' if transparent>=.70 else 'white' if white>=.80 else 'other_mixed'
+                      return {'w':w,'h':h,'bg':bg}
+              except Exception as e:
+                  return {'error':type(e).__name__}
+          result={}
+          with ThreadPoolExecutor(max_workers=16) as pool:
+              for src,v in zip(sources,pool.map(inspect,sources)):
+                  result[src]=v
+                  if len(result)%100==0: print('Inspected',len(result),'of',len(sources),flush=True)
+          rows=[(p,result[p['imagen']]) for p in items]
+          ok=[(p,v) for p,v in rows if 'error' not in v]
+          err=[(p,v) for p,v in rows if 'error' in v]
+          summary={'products':len(items),'unique_sources':len(sources),'readable':len(ok),'unreadable':len(err),'background':dict(Counter(v['bg'] for p,v in ok)),'below_800_either_dimension':sum(min(v['w'],v['h'])<800 for p,v in ok),'below_800_long_edge':sum(max(v['w'],v['h'])<800 for p,v in ok),'below_400_long_edge':sum(max(v['w'],v['h'])<400 for p,v in ok),'white_and_below_800':sum(v['bg']=='white' and min(v['w'],v['h'])<800 for p,v in ok),'errors_by_host':dict(Counter(urlparse(p['imagen']).netloc or 'local' for p,v in err)),'errors_by_type':dict(Counter(v['error'] for p,v in err)),'sample_low':[(p.get('sku',p['id']),v['w'],v['h']) for p,v in ok if max(v['w'],v['h'])<400][:15]}
+          print('AUDIT_RESULT:'+json.dumps(summary),flush=True)
+          PY
