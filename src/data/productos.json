@@ -3097,7 +3097,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de programación",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://ehubamerica.com/cdn/shop/files/PMKN4265A.webp?v=1779981701&width=1946",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "Cable de Programación Equipos R7",
     "caracteristicas": [
       "Código de parte: PMKN4265",
@@ -3120,8 +3120,12 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
-    "revision_tecnica": false
+    "imagen_pendiente": true,
+    "revision_tecnica": false,
+    "imagen_anterior": "https://ehubamerica.com/cdn/shop/files/PMKN4265A.webp?v=1779981701&width=1946",
+    "imagen_prueba": "https://almo-telecom.cl/wp-content/uploads/PMKN4265.png",
+    "fuente_imagen": "https://almo-telecom.cl/producto/pmkn4265/",
+    "imagen_motivo_revision": "Fotografía de ficha del SKU descargada e inspeccionada visualmente: fondo blanco, sin logo añadido de distribuidor visible. Uso comercial por confirmar; solo desarrollo."
   },
   {
     "id": "accesorio-astron-rs-35a-220",
@@ -6071,7 +6075,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.batterybrokers.com/images/detailed/25/HAF4017.jpg",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "Antena 3DB colinear 762-870MHZ",
     "caracteristicas": [
       "Código de parte: HAF4017A",
@@ -6091,9 +6095,12 @@
     "subcategoria": "Antenas portátiles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
+    "imagen_pendiente": true,
     "revision_tecnica": false,
-    "fuente_imagen": "https://www.batterybrokers.com/motorola-haf4017a.html"
+    "fuente_imagen": "https://www.radioclub.cl/haf4017a-antena-3db-colinear-762-870mhz",
+    "imagen_anterior": "https://www.batterybrokers.com/images/detailed/25/HAF4017.jpg",
+    "imagen_prueba": "https://cdnx.jumpseller.com/radioclub/image/60557958/resize/1200/1200?1740575963",
+    "imagen_motivo_revision": "Fotografía de ficha del SKU descargada e inspeccionada visualmente: fondo blanco, sin logo añadido de distribuidor visible. Uso comercial por confirmar; solo desarrollo."
   },
   {
     "id": "accesorio-motorola-nad6502",
@@ -6168,7 +6175,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv7630634638848712261%2Fproducts%2FNAF5037A.antenna01.JPG&width=475",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "Antenna whip 800",
     "caracteristicas": [
       "Código de parte: NAF5037",
@@ -6188,9 +6195,12 @@
     "subcategoria": "Antenas portátiles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
+    "imagen_pendiente": true,
     "revision_tecnica": false,
-    "fuente_imagen": "https://shop.motorolasolutions.com/806-870-mhz-whip-antenna/product/NAF5037A"
+    "fuente_imagen": "https://telserdevenezuela.com.ve/antena-motorola-para-radio-serie-xts-800-mhz-tipo-latigo-naf5037/",
+    "imagen_anterior": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv7630634638848712261%2Fproducts%2FNAF5037A.antenna01.JPG&width=475",
+    "imagen_prueba": "https://telserdevenezuela.com.ve/wp-content/uploads/2020/10/Antena-Motorola-para-radio-serie-XTS-800-MHz-tipo-latigo-NAF5037-NAF5037.jpg",
+    "imagen_motivo_revision": "Fotografía de ficha del SKU descargada e inspeccionada visualmente: fondo blanco, sin logo añadido de distribuidor visible. Uso comercial por confirmar; solo desarrollo."
   },
   {
     "id": "accesorio-motorola-naf5087",
@@ -6361,7 +6371,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv6492244273003862851%2Fproducts%2FPMAD4049A.antenna01.jpg&width=475",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "Antena helicoidal VHF 146-174 MHz",
     "caracteristicas": [
       "Código de parte: PMAD4049",
@@ -6381,8 +6391,12 @@
     "subcategoria": "Antenas portátiles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
-    "revision_tecnica": false
+    "imagen_pendiente": true,
+    "revision_tecnica": false,
+    "imagen_anterior": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv6492244273003862851%2Fproducts%2FPMAD4049A.antenna01.jpg&width=475",
+    "imagen_prueba": "https://equiposderadio.cl/536-home_default/pmad4049-antena-helicoidal-146-174-mhz.jpg",
+    "fuente_imagen": "https://equiposderadio.cl/portatiles/423-pmad4049-antena-helicoidal-146-174-mhz.html",
+    "imagen_motivo_revision": "Fotografía de ficha del SKU descargada e inspeccionada visualmente: fondo blanco, sin logo añadido de distribuidor visible. Uso comercial por confirmar; solo desarrollo."
   },
   {
     "id": "accesorio-motorola-pmad4051",
@@ -13008,7 +13022,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://equiposderadio.cl/635-large_default/cz089b002-bateria-de-litio-1600-mah-fnb-z165-vx80.jpg",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "Batería de ion de litio de 1600mAh FNB-Z165",
     "caracteristicas": [
       "Código de parte: CZ089B002",
@@ -13031,8 +13045,12 @@
       "VX-80"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
-    "revision_tecnica": false
+    "imagen_pendiente": true,
+    "revision_tecnica": false,
+    "imagen_anterior": "https://equiposderadio.cl/635-large_default/cz089b002-bateria-de-litio-1600-mah-fnb-z165-vx80.jpg",
+    "imagen_prueba": "https://cdnx.jumpseller.com/radioclub/image/77259223/resize/1200/1200?1780276056",
+    "fuente_imagen": "https://www.radioclub.cl/bateria-de-ion-de-litio-de-1600mah-fnb-z165-para-motorola-vertex-vx-80",
+    "imagen_motivo_revision": "Fotografía de ficha del SKU descargada e inspeccionada visualmente: fondo blanco, sin logo añadido de distribuidor visible. Uso comercial por confirmar; solo desarrollo."
   },
   {
     "id": "accesorio-motorola-hnn9008",
@@ -15318,7 +15336,7 @@
     "categoria": "accesorios",
     "tipo": "Base de carga",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://equiposderadio.cl/642-large_default/cz089c002-cargador-de-escritorio-vertex-vx-80.jpg",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "Base para cargador CV13",
     "caracteristicas": [
       "Código de parte: CZ089C002",
@@ -15341,8 +15359,12 @@
       "VX-80"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
-    "revision_tecnica": false
+    "imagen_pendiente": true,
+    "revision_tecnica": false,
+    "imagen_anterior": "https://equiposderadio.cl/642-large_default/cz089c002-cargador-de-escritorio-vertex-vx-80.jpg",
+    "imagen_prueba": "https://equiposderadio.cl/642-home_default/cz089c002-cargador-de-escritorio-vertex-vx-80.jpg",
+    "fuente_imagen": "https://equiposderadio.cl/para-equipos-de-radio/501-cz089c002-cargador-de-escritorio-vertex-vx-80.html",
+    "imagen_motivo_revision": "Fotografía de ficha del SKU descargada e inspeccionada visualmente: fondo blanco, sin logo añadido de distribuidor visible. Uso comercial por confirmar; solo desarrollo."
   },
   {
     "id": "accesorio-motorola-epnn7991",
@@ -18371,7 +18393,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de transporte",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://cdn.shopify.com/s/files/1/0901/6842/6761/files/Motorola-PMLN5956-1-grey.png?v=1746178818",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "Protector giratorio",
     "caracteristicas": [
       "Código de parte: PMLN5956",
@@ -18395,8 +18417,12 @@
       "SL8550 e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
-    "revision_tecnica": false
+    "imagen_pendiente": true,
+    "revision_tecnica": false,
+    "imagen_anterior": "https://cdn.shopify.com/s/files/1/0901/6842/6761/files/Motorola-PMLN5956-1-grey.png?v=1746178818",
+    "imagen_prueba": "https://cdn11.bigcommerce.com/s-x1sv5q2jxe/images/stencil/500x659/products/35270/16812/PMLN5956-600x350__25975__13937.1743608868.png?c=1",
+    "fuente_imagen": "https://trionics.com/carry-holster/",
+    "imagen_motivo_revision": "Fotografía de ficha del SKU descargada e inspeccionada visualmente: fondo blanco, sin logo añadido de distribuidor visible. Uso comercial por confirmar; solo desarrollo."
   },
   {
     "id": "accesorio-motorola-pmln6074",
