@@ -3738,9 +3738,10 @@
     "solo_cotizacion": true,
     "imagen_pendiente": true,
     "revision_tecnica": false,
-    "fuente_imagen": "https://vendsmartllc.com/product/tram-1400-aluminum-6dbd-gain-vhf-135mhz-174mhz-base-station-antenna",
+    "fuente_imagen": "https://www.bridgecomsystems.com/products/tram-browning-vhf2m-aluminum-base-antenna-model-1400",
     "imagen_anterior": "https://image.vendsmartllc.com/wm/t/Tram-1400-Aluminum-6dBd-Gain-VHF-135MHz-174MHz-Base-Station-Antenna_8405a248-ef53-451f-b1a5-244fad206b02_1.ec22686b6f3ba77fc234df8fd7c9c8ee.jpeg",
-    "imagen_motivo_revision": "URL con marca de agua y fallo de carga"
+    "imagen_motivo_revision": "Fotografía de ficha del modelo inspeccionada visualmente y accesible; fondo blanco, sin logo añadido de distribuidor visible. Uso comercial por confirmar; solo desarrollo.",
+    "imagen_prueba": "https://www.bridgecomsystems.com/cdn/shop/products/download_80_9d4fe806-a9ae-4808-8052-d6e8a7c8be0b.png?v=1527309102"
   },
   {
     "id": "accesorio-tram-browning-1450",
@@ -3814,7 +3815,7 @@
     "categoria": "accesorios",
     "tipo": "Antena base",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://s.ecrater.com/stores/372429/5745feb0895b7_372429b.jpg",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "Especificaciones técnicas pendientes de confirmación.",
     "caracteristicas": [
       "Código de parte: 1481",
@@ -3835,7 +3836,11 @@
     "compatibilidad": [],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": true
+    "revision_tecnica": true,
+    "imagen_anterior": "https://s.ecrater.com/stores/372429/5745feb0895b7_372429b.jpg",
+    "imagen_prueba": "https://cdnx.jumpseller.com/radioclub/image/63322234/resize/540/540?1768310471=",
+    "fuente_imagen": "https://www.radioclub.cl/tram-browning-1481-vhfuhf-144-148450-450-mhz-ganancia-83-db-vhf117-db-uhf-antena-base-colineal-doble-banda",
+    "imagen_motivo_revision": "Fotografía de ficha del modelo inspeccionada visualmente y accesible; fondo blanco, sin logo añadido de distribuidor visible. Uso comercial por confirmar; solo desarrollo."
   },
   {
     "id": "accesorio-tram-browning-1486",
@@ -4049,7 +4054,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.buytwowayradios.com/media/catalog/product/cache/2/thumbnail/1000x/9df78eab33525d08d6e5fb8d27136e95/t/r/tram-1116-2.jpg",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "3/8 ONDA NMO ANTENA, 108-970MHZ",
     "caracteristicas": [
       "Código de parte: 1116",
@@ -4069,9 +4074,12 @@
     "subcategoria": "Antenas móviles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
+    "imagen_pendiente": true,
     "revision_tecnica": false,
-    "fuente_imagen": "https://www.buytwowayradios.com/tram-1116.html"
+    "fuente_imagen": "https://www.buytwowayradios.com/tram-1116.html",
+    "imagen_anterior": "https://www.buytwowayradios.com/media/catalog/product/cache/2/thumbnail/1000x/9df78eab33525d08d6e5fb8d27136e95/t/r/tram-1116-2.jpg",
+    "imagen_prueba": "https://www.buytwowayradios.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/t/r/tram-1116.jpg",
+    "imagen_motivo_revision": "Fotografía de ficha del modelo inspeccionada visualmente y accesible; fondo blanco, sin logo añadido de distribuidor visible. Uso comercial por confirmar; solo desarrollo."
   },
   {
     "id": "accesorio-tram-browning-1120",
@@ -4225,7 +4233,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://cdn4.volusion.store/xlnsh-krhzs/v/vspfiles/photos/1180-3.jpg?v-cache=1738594042",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "ANTENA DOBLE BANDA, 3DB DE GANANCIA, (144/148 MHz) y 6DB (430-450 MHz). 75W",
     "caracteristicas": [
       "Código de parte: 1180",
@@ -4245,8 +4253,12 @@
     "subcategoria": "Antenas móviles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
-    "revision_tecnica": false
+    "imagen_pendiente": true,
+    "revision_tecnica": false,
+    "imagen_anterior": "https://cdn4.volusion.store/xlnsh-krhzs/v/vspfiles/photos/1180-3.jpg?v-cache=1738594042",
+    "imagen_prueba": "https://cdnx.jumpseller.com/radioclub/image/50917456/resize/1200/1200?1721442287",
+    "fuente_imagen": "https://www.radioclub.cl/tram-browning-1180-doble-banda-vhf-144148-mhz-ganancia-3db-antena-y-6db-uhf-430-450-mhz-75w",
+    "imagen_motivo_revision": "Fotografía de ficha del modelo inspeccionada visualmente y accesible; fondo blanco, sin logo añadido de distribuidor visible. Uso comercial por confirmar; solo desarrollo."
   },
   {
     "id": "accesorio-tram-browning-br-173-d",
