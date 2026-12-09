@@ -63,4 +63,7 @@ jobs:
           err=[(p,v) for p,v in rows if 'error' in v]
           summary={'products':len(items),'unique_sources':len(sources),'readable':len(ok),'unreadable':len(err),'background':dict(Counter(v['bg'] for p,v in ok)),'below_800_either_dimension':sum(min(v['w'],v['h'])<800 for p,v in ok),'below_800_long_edge':sum(max(v['w'],v['h'])<800 for p,v in ok),'below_400_long_edge':sum(max(v['w'],v['h'])<400 for p,v in ok),'white_and_below_800':sum(v['bg']=='white' and min(v['w'],v['h'])<800 for p,v in ok),'errors_by_host':dict(Counter(urlparse(p['imagen']).netloc or 'local' for p,v in err)),'errors_by_type':dict(Counter(v['error'] for p,v in err)),'sample_low':[(p.get('sku',p['id']),v['w'],v['h']) for p,v in ok if max(v['w'],v['h'])<400][:15]}
           print('AUDIT_RESULT:'+json.dumps(summary),flush=True)
+          print('AUDIT_ERRORS:'+json.dumps([{'id':p['id'],'sku':p.get('sku'),'name':p['nombre'],'url':p['imagen'],'error':v['error'],'official':p.get('imagen_oficial')} for p,v in err]),flush=True)
+          print('AUDIT_COLOR:'+json.dumps([{'id':p['id'],'sku':p.get('sku'),'name':p['nombre'],'url':p['imagen'],'official':p.get('imagen_oficial')} for p,v in ok if v['bg']=='other_mixed']),flush=True)
+          print('AUDIT_OFFICIAL:'+json.dumps([{'id':p['id'],'sku':p.get('sku'),'url':p['imagen_oficial'],'result':inspect(p['imagen_oficial'])} for p in items if p.get('imagen_oficial')]),flush=True)
           PY
