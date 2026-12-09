@@ -4058,7 +4058,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
+    "imagen": "https://surplusradios.com/cdn/shop/files/21yRVTD4g1L.jpg?v=1740512191&width=1946",
     "descripcion": "3/8 ONDA NMO ANTENA, 108-970MHZ",
     "caracteristicas": [
       "Código de parte: 1116",
@@ -4078,7 +4078,7 @@
     "subcategoria": "Antenas móviles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false,
     "fuente_imagen": "https://www.buytwowayradios.com/tram-1116.html",
     "imagen_anterior": "https://www.buytwowayradios.com/media/catalog/product/cache/2/thumbnail/1000x/9df78eab33525d08d6e5fb8d27136e95/t/r/tram-1116-2.jpg",
