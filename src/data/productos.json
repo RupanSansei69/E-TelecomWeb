@@ -6175,7 +6175,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
+    "imagen": "https://telserdevenezuela.com.ve/wp-content/uploads/2020/10/Antena-Motorola-para-radio-serie-XTS-800-MHz-tipo-latigo-NAF5037-NAF5037.jpg",
     "descripcion": "Antenna whip 800",
     "caracteristicas": [
       "Código de parte: NAF5037",
@@ -6195,7 +6195,7 @@
     "subcategoria": "Antenas portátiles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false,
     "fuente_imagen": "https://telserdevenezuela.com.ve/antena-motorola-para-radio-serie-xts-800-mhz-tipo-latigo-naf5037/",
     "imagen_anterior": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv7630634638848712261%2Fproducts%2FNAF5037A.antenna01.JPG&width=475",
