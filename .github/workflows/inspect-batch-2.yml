@@ -21,7 +21,7 @@ jobs:
           from urllib.parse import urljoin
           from PIL import Image, ImageDraw
           from concurrent.futures import ThreadPoolExecutor
-          pages = json.loads('''{"1116":"https://www.buytwowayradios.com/tram-1116.html","1180":"https://www.radioclub.cl/tram-browning-1180-doble-banda-vhf-144148-mhz-ganancia-3db-antena-y-6db-uhf-430-450-mhz-75w","1239":"https://www.radioclub.cl/tram-browning-1239-montaje-magnetico-3-12-cromado-zinc-w-17-rg-58-wpl-259mini-uhf","1400":"https://www.bridgecomsystems.com/products/tram-browning-vhf2m-aluminum-base-antenna-model-1400","1481":"https://www.bestbuy.com/product/tram-200-watt-dual-band-3-section-fiberglass-base-antenna-50-ohm-uhf-so-239-connector-17-ft-tall-white/JXK8Q3FWTV","1180-alt":"https://www.cyberpuerta.mx/Celulares-y-Telefonia/Radiocomunicacion/Accesorios-para-Radio/Antenas-para-Radio/Tram-Browning-Antena-Movil-1180-UHF-VHF-144-148-430-450MHz-3-6dB.html"}''')
+          pages = json.loads('''{"HAF4017A":"https://www.radioclub.cl/haf4017a-antena-3db-colinear-762-870mhz","NAF5037":"https://telserdevenezuela.com.ve/antena-motorola-para-radio-serie-xts-800-mhz-tipo-latigo-naf5037/","PMAD4049":"https://equiposderadio.cl/portatiles/423-pmad4049-antena-helicoidal-146-174-mhz.html","PMAD4013":"https://transradio.cl/accesorios/","PMKN4265":"https://almo-telecom.cl/producto/pmkn4265/","PMKN4265-alt":"https://www.radiodepot.com/products/motorola-pmkn4265-data-cable","PMNN4468":"https://www.motorolasolutions.com/es_xl/products/two-way-radio-accessories/batteries/standard/pmnn4468.html","PMLN5956":"https://trionics.com/carry-holster/","CZ089B002":"https://www.radioclub.cl/bateria-de-ion-de-litio-de-1600mah-fnb-z165-para-motorola-vertex-vx-80","CZ089B002-alt":"https://radiosdecomunicacion.com/producto/bateria-motorola-vertex-vx-80/","CZ089C002":"https://equiposderadio.cl/para-equipos-de-radio/501-cz089c002-cargador-de-escritorio-vertex-vx-80.html","PMLN8662":"https://www.actioncommunications.net/motorola/mototrbo-r5.htm","PMLN8664":"https://www.actioncommunications.net/motorola/mototrbo-r5.htm","PMLN8666":"https://www.actioncommunications.net/motorola/mototrbo-r5.htm"}''')
           def work(kv):
               sku,url=kv
               try:
@@ -29,7 +29,7 @@ jobs:
                   soup=BeautifulSoup(r.content,'html.parser')
                   candidates=[]
                   for tag in soup.select('meta[property="og:image"],meta[property="og:image:secure_url"],meta[name="twitter:image"]'):
-                      if tag.get('content'): candidates.append(tag['content'])
+                      if tag.get('content') and sku not in ('PMAD4013','PMLN8662','PMLN8664','PMLN8666'): candidates.append(tag['content'])
                   for tag in soup.select('img'):
                       if re.search(re.escape(sku.split('-')[0]),str(tag),re.I):
                           for key in ('src','data-src','data-original'):
