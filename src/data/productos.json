@@ -2548,7 +2548,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador individual",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmpn4577.webp",
     "descripcion": "Cargador IMPRES individual, enchufe EURO",
     "caracteristicas": [
       "Código de parte: PMPN4577",
@@ -2577,7 +2577,7 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false,
     "imagen_anterior": "https://www.radio-solutions.co.uk/media/catalog/product/cache/cf1a1b0cf7c9dce7919cd1e111d681e9/7/9/7933fd0ba1f893c7f13b993fb1e60e64c505ded4.jpg",
     "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/accessories/mototrbo-r7-accessories/PMPN4527A/pmpn4527a_rajang_suc_glamor1.png",
