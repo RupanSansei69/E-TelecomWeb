@@ -2548,7 +2548,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador individual",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.radio-solutions.co.uk/media/catalog/product/cache/cf1a1b0cf7c9dce7919cd1e111d681e9/7/9/7933fd0ba1f893c7f13b993fb1e60e64c505ded4.jpg",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "Cargador IMPRES individual, enchufe EURO",
     "caracteristicas": [
       "Código de parte: PMPN4577",
@@ -2577,8 +2577,12 @@
       "R7"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
-    "revision_tecnica": false
+    "imagen_pendiente": true,
+    "revision_tecnica": false,
+    "imagen_anterior": "https://www.radio-solutions.co.uk/media/catalog/product/cache/cf1a1b0cf7c9dce7919cd1e111d681e9/7/9/7933fd0ba1f893c7f13b993fb1e60e64c505ded4.jpg",
+    "imagen_oficial": "https://www.motorolasolutions.com/content/dam/msi/images/accessories/mototrbo-r7-accessories/PMPN4527A/pmpn4527a_rajang_suc_glamor1.png",
+    "fuente_imagen": "https://www.motorolasolutions.com/es_xl/products/two-way-radio-accessories/charger-accessories/single-unit-chargers/pmpn4576.html",
+    "imagen_motivo_revision": "Fotografía oficial de la base común en ficha que incluye PMPN4577 (enchufe europeo no mostrado). Uso comercial por confirmar; enlace solo para desarrollo."
   },
   {
     "id": "accesorio-motorola-pmpn4289",
@@ -8335,7 +8339,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv8713281332060335659%2Fproducts%2FHKLN4424A.earpiece01.jpg&width=475",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "Auricular giratorio cp",
     "caracteristicas": [
       "Código de parte: HKLN4424",
@@ -8355,8 +8359,12 @@
     "subcategoria": "Audio y vigilancia",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
-    "revision_tecnica": false
+    "imagen_pendiente": true,
+    "revision_tecnica": false,
+    "imagen_anterior": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv8713281332060335659%2Fproducts%2FHKLN4424A.earpiece01.jpg&width=475",
+    "imagen_prueba": "https://cdn11.bigcommerce.com/s-qa2gntuigq/images/stencil/1280x1280/products/26516/35539/hkln4424a__56368.1774886274.jpg?c=1",
+    "fuente_imagen": "https://www.radioparts.com/motorola-hkln4424a",
+    "imagen_motivo_revision": "Fotografía de HKLN4424A en ficha del distribuidor; fondo blanco, sin marca externa visible. Uso comercial por confirmar; enlace solo para desarrollo."
   },
   {
     "id": "accesorio-motorola-hkln4599",
@@ -8393,7 +8401,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.bhphotovideo.com/images/images2500x2500/motorola_hkln4608_replacement_acoustic_tube_and_1190825.jpg",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "Tubo acústico transparente, sin PVC",
     "caracteristicas": [
       "Código de parte: HKLN4608",
@@ -8417,8 +8425,12 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
-    "revision_tecnica": false
+    "imagen_pendiente": true,
+    "revision_tecnica": false,
+    "imagen_anterior": "https://www.bhphotovideo.com/images/images2500x2500/motorola_hkln4608_replacement_acoustic_tube_and_1190825.jpg",
+    "imagen_prueba": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-hkln4608.webp",
+    "fuente_imagen": "https://www.daywireless.com/motorola/rdv5100.htm",
+    "imagen_motivo_revision": "Fotografía de HKLN4608A en ficha del distribuidor; fondo blanco. Uso comercial por confirmar; enlace solo para desarrollo."
   },
   {
     "id": "accesorio-motorola-hmn8435",
@@ -15993,7 +16005,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador múltiple",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv6006869189539344013%2Fproducts%2FRLN6309A.image01.chargers.jpg&width=475",
+    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
     "descripcion": "Cargador multiple. RVA50",
     "caracteristicas": [
       "Código de parte: RLN6309",
@@ -16013,8 +16025,12 @@
     "subcategoria": "Cargadores",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": false,
-    "revision_tecnica": false
+    "imagen_pendiente": true,
+    "revision_tecnica": false,
+    "imagen_anterior": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv6006869189539344013%2Fproducts%2FRLN6309A.image01.chargers.jpg&width=475",
+    "imagen_prueba": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln6309.webp",
+    "fuente_imagen": "https://www.daywireless.com/motorola/rdv5100.htm",
+    "imagen_motivo_revision": "Fotografía de RLN6309A en ficha del distribuidor; fondo blanco. Uso comercial por confirmar; enlace solo para desarrollo."
   },
   {
     "id": "accesorio-motorola-rln6349",
