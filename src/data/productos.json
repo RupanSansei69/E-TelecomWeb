@@ -11596,7 +11596,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmln8652.webp",
     "descripcion": "Auricular de recepción, extra fuerte, con tubo translúcido con conector 3,5mm",
     "caracteristicas": [
       "Código de parte: PMLN8652",
@@ -11619,7 +11619,7 @@
       "R5"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false,
     "fuente_imagen": "https://www.datamatik.no/produkt/receive-only-extra-loud-earpiece-3.5mm-jack",
     "imagen_anterior": "https://shop.motorolasolutions.com/ccstore/v1/images/?height=475&source=%2Ffile%2Fv3632216674681173567%2Fproducts%2FPMLN8652A.png&width=475",
