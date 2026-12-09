@@ -7,7 +7,7 @@ import productos from "../data/productos.json";
     <div class="pm-layout">
       <div class="pm-visual">
         <span class="pm-visual-label">EQUIPAMIENTO PROFESIONAL</span>
-        <div class="pm-image-frame"><img id="pm-image" src="" alt="" /></div>
+        <div class="pm-image-frame"><img id="pm-image" alt="" style="display:none" /><span id="pm-image-placeholder" class="pm-image-placeholder">IMAGEN NO DISPONIBLE</span></div>
         <span class="pm-image-caption" id="pm-brand">E-TELECOM</span>
       </div>
       <div class="pm-content">
@@ -53,6 +53,8 @@ import productos from "../data/productos.json";
   .pm-image-frame{width:100%;min-height:0;flex:1;display:flex;justify-content:center;align-items:center}
 
   .pm-image-frame img{display:block;width:100%;max-width:330px;max-height:min(48vh,380px);object-fit:contain;filter:none}
+
+  .pm-image-placeholder{font-size:10px;letter-spacing:1.5px;color:#567b97;text-align:center;padding:15px}
 
   .pm-content{min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:50px 46px 38px;scrollbar-width:thin;scrollbar-color:#28618a #061f33}
 
@@ -139,7 +141,22 @@ import productos from "../data/productos.json";
     const product=catalog.find(p=>p.id===id);if(!modal||!product)return;
     previousFocus=document.activeElement as HTMLElement;
     const img=byId('pm-image') as HTMLImageElement|null;
-    if(img){img.referrerPolicy='no-referrer';img.onerror=()=>{img.onerror=null;img.src=product.imagen;img.alt='Fotografía pendiente';};img.src=(import.meta.env.DEV?product.imagen_oficial:undefined)||product.imagen||'';img.alt=product.imagen_pendiente&&!(import.meta.env.DEV&&product.imagen_oficial)?'Icono de familia: fotografía pendiente':product.nombre;img.style.display=product.imagen?'block':'none';}
+    const placeholder=byId('pm-image-placeholder');
+    if(img){
+      img.onload=null;img.onerror=null;img.removeAttribute('src');img.style.display='none';
+      if(placeholder)placeholder.style.display='block';
+      const sources=[...new Set([(import.meta.env.DEV?product.imagen_oficial:undefined),product.imagen].filter((src):src is string=>Boolean(src)))];
+      let index=0;
+      const loadNext=()=>{
+        img.style.display='none';
+        if(index>=sources.length){img.onload=null;img.onerror=null;img.removeAttribute('src');return;}
+        img.src=sources[index++];
+      };
+      img.referrerPolicy='no-referrer';img.alt=product.nombre;
+      img.onload=()=>{if(img.naturalWidth>0){img.style.display='block';if(placeholder)placeholder.style.display='none';}};
+      img.onerror=()=>{if(placeholder)placeholder.style.display='block';loadNext();};
+      loadNext();
+    }
     setText('pm-brand',product.fabricante||(product.solo_cotizacion?'MARCA POR CONFIRMAR':'E-TELECOM'));
     setText('pm-type',product.tipo.toUpperCase());
     setText('pm-title',product.nombre);
