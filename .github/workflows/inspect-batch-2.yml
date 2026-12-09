@@ -1,0 +1,64 @@
+name: Inspect second catalog correction batch
+on:
+  push:
+    branches: ['audit/catalog-image-quality-20261208']
+    paths: ['.github/workflows/inspect-batch-2.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pillow requests beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import requests, json, re, io, base64
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin
+          from PIL import Image, ImageDraw
+          from concurrent.futures import ThreadPoolExecutor
+          pages = json.loads('''{"1400":"https://www.radioclub.cl/tram-browning-1400-vhf-136-174-mhz-10-tall-6dbd-gain-5-mhz-bandwidth-antena-base-aluminio","1450":"https://www.radioclub.cl/tram-browning-1450-uhf-400-500-mhz-42-tall-5-dbd-gain-10-mhz-bandwidth-antena-base-aluminio","1480":"https://www.radioclub.cl/tram-browning-1480-antena-base-vhfuhf-omnidireccional-rango-de-frecuencia-144-148-430-450-mhz-precio-con-iva-incluido","PMAD4013":"https://2wayradioparts.com/products/pmad4013","PMAE4006":"https://2wayradioparts.com/products/pmae4006","NAF5037":"https://www.tessco.com/product/806-870-mhz-whip-antenna-1-2-wave-flexible-263606","PMLN8652":"https://www.datamatik.no/produkt/receive-only-extra-loud-earpiece-3.5mm-jack","PMKN4012":"https://haloidsolutions.com/collections/programming-cables/products/motorola-pmkn4012b-xpr-apx-programming-cable-pmkn4012","HLN9457":"https://northgeorgiacommunications.com/product/hln9457-hln9457a-accessory-terminal-kit/","PMAD4013-official":"https://www.motorolasolutions.com/en_xa/products/two-way-radio-accessories/project-25/audio-voice-accessories/pmad4013a.html","PMKN4012-official":"https://www.motorolasolutions.com/en_xa/products/two-way-radio-accessories/mototrbo/DP4000Ex-Atex-Series/replacement-items/pmkn4012b.html"}''')
+          def work(kv):
+              sku,url=kv
+              try:
+                  r=requests.get(url,timeout=12,headers={'User-Agent':'E-Telecom-Catalog-Audit/1.0'});r.raise_for_status()
+                  soup=BeautifulSoup(r.content,'html.parser')
+                  candidates=[]
+                  for tag in soup.select('meta[property="og:image"],meta[property="og:image:secure_url"],meta[name="twitter:image"]'):
+                      if tag.get('content'): candidates.append(tag['content'])
+                  for tag in soup.select('img'):
+                      if re.search(re.escape(sku.split('-official')[0]),str(tag),re.I):
+                          for key in ('src','data-src','data-original'):
+                              if tag.get(key): candidates.append(tag[key])
+                  out=[]
+                  for src in list(dict.fromkeys(urljoin(url,x) for x in candidates))[:7]:
+                      if not src.startswith('https://'):continue
+                      try:
+                          res=requests.get(src,timeout=8,stream=True);res.raise_for_status()
+                          raw=bytearray()
+                          for chunk in res.iter_content(65536):
+                              raw.extend(chunk)
+                              if len(raw)>10_000_000:raise ValueError('too big')
+                          im=Image.open(io.BytesIO(raw)); im.load()
+                          if min(im.size)<100:continue
+                          im.thumbnail((220,175))
+                          out.append((src,im.convert('RGBA')))
+                          if len(out)>=2:break
+                      except Exception:pass
+                  return sku,url,out
+              except Exception as e:return sku,url,[]
+          results=list(ThreadPoolExecutor(max_workers=6).map(work,pages.items()))
+          tiles=[]
+          for sku,page,images in results:
+              print('CANDIDATES:'+json.dumps({'sku':sku,'page':page,'urls':[u for u,i in images]}),flush=True)
+              for n,(url,im) in enumerate(images):
+                  tile=Image.new('RGB',(250,205),'white');tile.paste(im,((250-im.width)//2,10),im);ImageDraw.Draw(tile).text((8,185),sku+' #'+str(n),fill='black');tiles.append(tile)
+          if tiles:
+              sheet=Image.new('RGB',(750,205*((len(tiles)+2)//3)),'#eee')
+              for i,t in enumerate(tiles):sheet.paste(t,((i%3)*250,(i//3)*205))
+              b=io.BytesIO();sheet.save(b,'JPEG',quality=75);print('PREVIEW:'+base64.b64encode(b.getvalue()).decode())
+          PY
