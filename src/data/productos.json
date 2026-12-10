@@ -15336,7 +15336,7 @@
     "categoria": "accesorios",
     "tipo": "Base de carga",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
+    "imagen": "https://equiposderadio.cl/642-large_default/cz089c002-cargador-de-escritorio-vertex-vx-80.jpg",
     "descripcion": "Base para cargador CV13",
     "caracteristicas": [
       "Código de parte: CZ089C002",
@@ -15359,7 +15359,7 @@
       "VX-80"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false,
     "imagen_anterior": "https://equiposderadio.cl/642-large_default/cz089c002-cargador-de-escritorio-vertex-vx-80.jpg",
     "imagen_prueba": "https://equiposderadio.cl/642-home_default/cz089c002-cargador-de-escritorio-vertex-vx-80.jpg",
