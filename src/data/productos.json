@@ -4237,7 +4237,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
+    "imagen": "https://www.banoggle.com/media/catalog/product/cache/207e23213cf636ccdef205098cf3c8a3/5/b/5b60e37f-a218-4af7-b5ab-59ba07404f80_1.jpg",
     "descripcion": "ANTENA DOBLE BANDA, 3DB DE GANANCIA, (144/148 MHz) y 6DB (430-450 MHz). 75W",
     "caracteristicas": [
       "Código de parte: 1180",
@@ -4257,7 +4257,7 @@
     "subcategoria": "Antenas móviles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false,
     "imagen_anterior": "https://cdn4.volusion.store/xlnsh-krhzs/v/vspfiles/photos/1180-3.jpg?v-cache=1738594042",
     "imagen_prueba": "https://cdnx.jumpseller.com/radioclub/image/50917456/resize/1200/1200?1721442287",
