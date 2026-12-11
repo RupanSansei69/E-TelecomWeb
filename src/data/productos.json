@@ -3753,7 +3753,7 @@
     "categoria": "accesorios",
     "tipo": "Antena base",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
+    "imagen": "https://www.cyberpuerta.mx/img/product/L/CP-TRAMBROWNING-1450-1.jpg",
     "descripcion": "ANTENA BASE ALUMINIO, 400-500 MHz, 42\" TALL, 5 DBD GAIN, 10 MHz BANDWIDTH",
     "caracteristicas": [
       "Código de parte: 1450",
@@ -3773,7 +3773,7 @@
     "subcategoria": "Antenas base",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false,
     "fuente_imagen": "https://www.radioclub.cl/tram-browning-1450-uhf-400-500-mhz-42-tall-5-dbd-gain-10-mhz-bandwidth-antena-base-aluminio",
     "imagen_anterior": "https://d2j6dbq0eux0bg.cloudfront.net/images/28784045/3124113446.jpg",
