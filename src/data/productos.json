@@ -4329,7 +4329,7 @@
       "EM400"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -4338,7 +4338,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/had4007.webp",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-had4007a.webp",
     "descripcion": "Especificaciones técnicas pendientes de confirmación.",
     "caracteristicas": [
       "Código de parte: HAD4007",
@@ -4367,7 +4367,7 @@
       "EM400"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": true,
     "fuente_imagen": "https://www.procomit.cl/producto/motorola-had4007/"
   },
@@ -4377,7 +4377,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/had4008.webp",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-had4008a.webp",
     "descripcion": "Especificaciones técnicas pendientes de confirmación.",
     "caracteristicas": [
       "Código de parte: HAD4008",
@@ -4406,7 +4406,7 @@
       "EM400"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": true,
     "fuente_imagen": "https://www.procomit.cl/producto/motorola-had4008/"
   },
@@ -4416,7 +4416,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/had4009.webp",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-had4009a.webp",
     "descripcion": "162-174 MHz 1/4 onda montaje de techo",
     "caracteristicas": [
       "Código de parte: HAD4009",
@@ -4445,7 +4445,7 @@
       "EM400"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false,
     "fuente_imagen": "https://www.procomit.cl/producto/motorola-had4009/"
   },
@@ -4480,7 +4480,7 @@
       "DEM400"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": true
   },
   {
@@ -4559,7 +4559,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.urci.com/include/shared-images/motorola/accessories/products-small/motorola-hae4013a.webp",
+    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-hae4013a.webp",
     "descripcion": "494-512 MHz, 3,5 dB de ganancia montaje de techo",
     "caracteristicas": [
       "Código de parte: HAE4013",
@@ -4583,7 +4583,7 @@
       "DGM5000/5000e 5500/5500e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
