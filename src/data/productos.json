@@ -4516,7 +4516,7 @@
       "DGM5000/5000e 5500/5500e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false,
     "fuente_imagen": "https://www.procomit.cl/producto/motorola-hae4002/"
   },
