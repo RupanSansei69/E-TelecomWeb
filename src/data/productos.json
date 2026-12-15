@@ -4618,7 +4618,7 @@
       "DGM8000/8000e 8500/8500e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false,
     "fuente_imagen": "https://www.procomit.cl/producto/motorola-hae6020/"
   },
@@ -4655,7 +4655,7 @@
       "DGM5000/5000e 5500/5500e"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": true,
     "fuente_imagen": "https://www.procomit.cl/producto/motorola-hae6022/"
   },
@@ -6075,7 +6075,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/haf4017a.webp",
     "descripcion": "Antena 3DB colinear 762-870MHZ",
     "caracteristicas": [
       "Código de parte: HAF4017A",
@@ -6095,7 +6095,7 @@
     "subcategoria": "Antenas portátiles",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false,
     "fuente_imagen": "https://www.radioclub.cl/haf4017a-antena-3db-colinear-762-870mhz",
     "imagen_anterior": "https://www.batterybrokers.com/images/detailed/25/HAF4017.jpg",
@@ -6241,7 +6241,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmad4012.webp",
+    "imagen": "https://www.procomit.cl/wp-content/uploads/2026/11/motorola-accesorios/pmad4012.webp",
     "descripcion": "Antena corta VHF 136-155 MHz",
     "caracteristicas": [
       "Código de parte: PMAD4012",
@@ -6265,7 +6265,7 @@
       "EP350MX"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
