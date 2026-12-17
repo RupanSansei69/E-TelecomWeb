@@ -3966,7 +3966,7 @@
     "categoria": "accesorios",
     "tipo": "Antena base",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://theantennafarm.com/images/virtuemart/product/ANT450D6-9.jpg",
+    "imagen": "/images/accesorios/ant450d6-9-catalogo.webp",
     "descripcion": "Antena base 5 DIP. CERRADOS, material ALUMINIO, rango 406-512 UHF MHz, ganancia indicada 6 / 9, montaje EXRDE4950A",
     "caracteristicas": [
       "Código de parte: ANT450D6-9",
@@ -3988,7 +3988,7 @@
     "solo_cotizacion": true,
     "imagen_pendiente": false,
     "revision_tecnica": false,
-    "fuente_imagen": "https://theantennafarm.com/products/4278-telewave-ant450d6-9"
+    "fuente_imagen": "Fotografía proporcionada por el usuario"
   },
   {
     "id": "accesorio-andrew-db224e",
@@ -4147,7 +4147,7 @@
     "categoria": "accesorios",
     "tipo": "Antena móvil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.buytwowayradios.com/media/catalog/product/cache/207e23213cf636ccdef205098cf3c8a3/2/7/27ec8f81-441b-4290-8b49-250c1926947d_1.jpg",
+    "imagen": "/images/accesorios/tram-browning-1153-s-catalogo.webp",
     "descripcion": "ANTENA 5/8 ONDA CON RESORTE 3 DB DE GANANCIA, 136-174 MHz SIN MONTAJE",
     "caracteristicas": [
       "Código de parte: 1153-S",
@@ -4169,7 +4169,7 @@
     "solo_cotizacion": true,
     "imagen_pendiente": false,
     "revision_tecnica": false,
-    "fuente_imagen": "https://www.buytwowayradios.com/tram-1153-s.html"
+    "fuente_imagen": "Fotografía proporcionada por el usuario"
   },
   {
     "id": "accesorio-tram-browning-1177-e",
