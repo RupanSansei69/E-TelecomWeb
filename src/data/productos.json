@@ -13817,7 +13817,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.magnumelectronics.com/web/image/product.template/153211/image_1920?unique=ca6b058",
+    "imagen": "/images/accesorios/motorola-pmnn4805-catalogo.webp",
     "descripcion": "Batería IMPRES de iones de litio de 4400 mAh IP68 TIA4950",
     "caracteristicas": [
       "Código de parte: PMNN4805",
@@ -13841,7 +13841,8 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": false,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "fuente_imagen": "Fotografía proporcionada por el usuario"
   },
   {
     "id": "accesorio-motorola-pmnn4847",
