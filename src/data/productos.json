@@ -19752,7 +19752,7 @@
     "categoria": "accesorios",
     "tipo": "Instrumento de medición",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://novusred.mx/99457-large_default/wattmetro-an%C3%A1logodigital-rf-banda-ancha-de-88-mhz1-ghz-para-5500-watt-n-hembras--208108.jpg",
+    "imagen": "/images/accesorios/telewave-44dl-catalogo.webp",
     "descripcion": "WATTMETRO DIGITAL & ANALÓGICO",
     "caracteristicas": [
       "Código de parte: 44DL",
@@ -19773,7 +19773,8 @@
     "compatibilidad": [],
     "solo_cotizacion": true,
     "imagen_pendiente": false,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "fuente_imagen": "Fotografía proporcionada por el usuario"
   },
   {
     "id": "accesorio-motorola-3075336b07",
