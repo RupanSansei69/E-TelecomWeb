@@ -5777,7 +5777,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://grupopv-public.s3.amazonaws.com/assets/img/catalog/thumbnails/motorola/accesorios/antenas/cz083an005.png",
+    "imagen": "/images/accesorios/vertex-cz083an005-catalogo.webp",
     "descripcion": "VZ Series UHF Antenna 400-470MHz",
     "caracteristicas": [
       "Código de parte: CZ083AN005",
@@ -5800,9 +5800,9 @@
       "VZ-30"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false,
-    "fuente_imagen": "https://www.ircomsa.grupopv.mx/motorola/accesorios/antenas/cz083an005/"
+    "fuente_imagen": "Fotografía proporcionada por el usuario"
   },
   {
     "id": "accesorio-vertex-cz083an006",
