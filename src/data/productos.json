@@ -22565,7 +22565,7 @@
     "categoria": "accesorios",
     "tipo": "Accesorio de montaje",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.radio-solutions.co.uk/media/catalog/product/cache/cf1a1b0cf7c9dce7919cd1e111d681e9/h/i/highprofitl-1.png",
+    "imagen": "/images/accesorios/motorola-gln7317-catalogo.webp",
     "descripcion": "Soporte de montaje de alto perfil (VHF, UHF, 200 MHz & 700 MHz)",
     "caracteristicas": [
       "Código de parte: GLN7317",
@@ -22590,7 +22590,8 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": false,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "fuente_imagen": "Fotografía proporcionada por el usuario"
   },
   {
     "id": "accesorio-motorola-gln7318",
