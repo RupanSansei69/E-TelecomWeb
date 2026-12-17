@@ -20233,7 +20233,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de audio",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.magnumelectronics.com/web/image/product.template/152391/image_1024?unique=c87080f",
+    "imagen": "/images/accesorios/motorola-pmkn4234-catalogo.webp",
     "descripcion": "Kit de remplazo cable espiral para micrófono-parlante remoto para PMMN4025, PMMN4046 y PMMN4050",
     "caracteristicas": [
       "Código de parte: PMKN4234",
@@ -20261,7 +20261,8 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": false,
-    "revision_tecnica": false
+    "revision_tecnica": false,
+    "fuente_imagen": "Fotografía proporcionada por el usuario"
   },
   {
     "id": "accesorio-motorola-pmln7131",
