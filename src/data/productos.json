@@ -8338,7 +8338,7 @@
     "categoria": "accesorios",
     "tipo": "Auricular",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
+    "imagen": "https://radios360.com/1978-large_default/cz072cl61-vertex-clip-para-cintur%C3%B3n-vx-80-para-fnb-z165li.jpg",
     "descripcion": "MHz-202B Audífono G-Hook",
     "caracteristicas": [
       "Código de parte: CZ084AUA03",
@@ -8361,10 +8361,10 @@
       "VX-80"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false,
     "imagen_anterior": "https://productos.kunturyperu.com/1978-medium_default/cz072cl61-vertex-clip-para-cintur%C3%B3n-vx-80-para-fnb-z165li.jpg",
-    "imagen_motivo_revision": "La URL identifica un clip CZ072CL61, no el auricular"
+    "fuente_imagen": "https://radios360.com/accesorios/633-cz072cl61-vertex-clip-para-cintur%C3%B3n-vx-80-para-fnb-z165li.html"
   },
   {
     "id": "accesorio-motorola-hkln4424",
@@ -19981,7 +19981,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono parlante remoto",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
+    "imagen": "https://radios360.com/1974-large_default/cz072cl61-vertex-clip-para-cintur%C3%B3n-vx-80-para-fnb-z165li.jpg",
     "descripcion": "MHz-101B Micrófono parlante remoto",
     "caracteristicas": [
       "Código de parte: CZ084AUA01",
@@ -20004,10 +20004,10 @@
       "VX-80"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false,
     "imagen_anterior": "https://productos.kunturyperu.com/1974-medium_default/cz072cl61-vertex-clip-para-cintur%C3%B3n-vx-80-para-fnb-z165li.jpg",
-    "imagen_motivo_revision": "La URL identifica un clip CZ072CL61, no el micrófono"
+    "fuente_imagen": "https://radios360.com/accesorios/631-cz072cl61-vertex-clip-para-cintur%C3%B3n-vx-80-para-fnb-z165li.html"
   },
   {
     "id": "accesorio-motorola-hmn4098",
