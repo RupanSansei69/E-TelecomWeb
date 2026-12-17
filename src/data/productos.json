@@ -3720,7 +3720,7 @@
     "categoria": "accesorios",
     "tipo": "Antena base",
     "tecnologia": "ACCESORIOS",
-    "imagen": "/images/accesorios/fotografia-no-disponible.svg",
+    "imagen": "https://c1.neweggimages.com/productimage/nb640/A4M5_1_20181207377219047.jpg",
     "descripcion": "ANTENA BASE ALUMINIO, 136-174 MHz, 10' TALL, 6DBD GAIN, 5 MHz BANDWIDTH",
     "caracteristicas": [
       "Código de parte: 1400",
@@ -3740,12 +3740,10 @@
     "subcategoria": "Antenas base",
     "compatibilidad": [],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false,
-    "fuente_imagen": "https://www.bridgecomsystems.com/products/tram-browning-vhf2m-aluminum-base-antenna-model-1400",
-    "imagen_anterior": "https://image.vendsmartllc.com/wm/t/Tram-1400-Aluminum-6dBd-Gain-VHF-135MHz-174MHz-Base-Station-Antenna_8405a248-ef53-451f-b1a5-244fad206b02_1.ec22686b6f3ba77fc234df8fd7c9c8ee.jpeg",
-    "imagen_motivo_revision": "Fotografía de ficha del modelo inspeccionada visualmente y accesible; fondo blanco, sin logo añadido de distribuidor visible. Uso comercial por confirmar; solo desarrollo.",
-    "imagen_prueba": "https://www.bridgecomsystems.com/cdn/shop/products/download_80_9d4fe806-a9ae-4808-8052-d6e8a7c8be0b.png?v=1527309102"
+    "fuente_imagen": "https://www.newegg.com/p/050-00A9-00041",
+    "imagen_anterior": "https://image.vendsmartllc.com/wm/t/Tram-1400-Aluminum-6dBd-Gain-VHF-135MHz-174MHz-Base-Station-Antenna_8405a248-ef53-451f-b1a5-244fad206b02_1.ec22686b6f3ba77fc234df8fd7c9c8ee.jpeg"
   },
   {
     "id": "accesorio-tram-browning-1450",
