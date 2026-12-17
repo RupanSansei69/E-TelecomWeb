@@ -16691,7 +16691,7 @@
     "categoria": "accesorios",
     "tipo": "Duplexor",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://theantennafarm.com/images/virtuemart/product/smTPRD-TPCDsm.jpg",
+    "imagen": "/images/accesorios/telewave-tprd1454-catalogo.webp",
     "descripcion": "Duplexor 4 cavidades, ajuste en fabrica, separación mínima 0.6 MHz, frecuencia 118-148 MHz, conector N-H. BpBr",
     "caracteristicas": [
       "Código de parte: TPRD1454",
@@ -16713,7 +16713,7 @@
     "solo_cotizacion": true,
     "imagen_pendiente": false,
     "revision_tecnica": false,
-    "fuente_imagen": "https://theantennafarm.com/products/4672-telewave-tprd-1454"
+    "fuente_imagen": "Fotografía proporcionada por el usuario"
   },
   {
     "id": "accesorio-telewave-tprd4544",
@@ -16721,7 +16721,7 @@
     "categoria": "accesorios",
     "tipo": "Duplexor",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.talleycom.com/images/TELTPRD-4544_full.jpg",
+    "imagen": "/images/accesorios/telewave-tprd4544-catalogo.webp",
     "descripcion": "Duplexor 4 cavidades, ajuste en fabrica, separación mínima 5 MHz, frecuencia 450-470 MHz, conector N-H. BpBr",
     "caracteristicas": [
       "Código de parte: TPRD4544",
@@ -16743,7 +16743,7 @@
     "solo_cotizacion": true,
     "imagen_pendiente": false,
     "revision_tecnica": false,
-    "fuente_imagen": "https://www.talleycom.com/viewProduct?rlProdNum=TELTPRD-4544"
+    "fuente_imagen": "Fotografía proporcionada por el usuario"
   },
   {
     "id": "accesorio-astron-bb30m",
