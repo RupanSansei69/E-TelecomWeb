@@ -85,7 +85,7 @@ const categorias = [
 
           <div class="eyebrow">
 
-            <span class="eyebrow-line"></span>
+            <span class="eyebrow-dot" aria-hidden="true"></span>
 
             CATÁLOGO E-TELECOM
 
@@ -2287,8 +2287,6 @@ const categorias = [
 
   }
 
-  .eyebrow,
-
   .section-kicker {
 
     font-size: 10px;
@@ -2301,24 +2299,22 @@ const categorias = [
 
   }
 
+  /* Misma etiqueta visual que el Hero de inicio. */
   .eyebrow {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 12px;
-
+    display: inline-flex; align-items: center; gap: 12px; padding: 10px 17px;
+    border: 1px solid rgba(21,158,255,.45); border-radius: 100px;
+    background: rgba(2,20,35,.64); color: #6acaff;
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    font-size: 12px; font-weight: 800; letter-spacing: 1.8px;
   }
 
-  .eyebrow-line {
+  .eyebrow-dot {
+    display: inline-block; width: 7px; height: 7px; flex: 0 0 7px;
+    border-radius: 50%; background: #ff6900; box-shadow: 0 0 8px rgba(255,105,0,.65);
+  }
 
-    width: 26px;
-
-    height: 1px;
-
-    background: #ff7100;
-
+  @media (max-width: 680px) {
+    .eyebrow { font-size: 10px; letter-spacing: .9px; padding: 9px 12px; }
   }
 
   h1 {
