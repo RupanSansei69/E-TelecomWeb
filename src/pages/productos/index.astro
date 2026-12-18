@@ -584,6 +584,7 @@ const categorias = [
             </div>
             <nav id="catalog-pagination" class="catalog-pagination" aria-label="Páginas del catálogo" hidden>
               <button type="button" id="catalog-prev" aria-label="Página anterior">← Anterior</button>
+              <div id="catalog-page-numbers" class="catalog-page-numbers" aria-label="Seleccionar página"></div>
               <span id="catalog-page" aria-live="polite"></span>
               <button type="button" id="catalog-next" aria-label="Página siguiente">Siguiente →</button>
             </nav>
@@ -1310,6 +1311,35 @@ const categorias = [
         if (nav) nav.hidden = pages <= 1;
         const label = document.getElementById("catalog-page");
         if (label) label.textContent = `Página ${catalogPage} de ${pages}`;
+        const numbers = document.getElementById("catalog-page-numbers");
+        if (numbers) {
+          numbers.replaceChildren();
+          const pagesToShow = new Set([1, pages]);
+          for (let n = Math.max(1, catalogPage - 2); n <= Math.min(pages, catalogPage + 2); n++) pagesToShow.add(n);
+          let last = 0;
+          for (const n of [...pagesToShow].sort((a,b)=>a-b)) {
+            if (n - last > 1) {
+              const dots = document.createElement("span");
+              dots.className = "catalog-page-ellipsis";
+              dots.textContent = "…";
+              dots.setAttribute("aria-hidden","true");
+              numbers.appendChild(dots);
+            }
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "catalog-page-number";
+            button.textContent = String(n);
+            button.setAttribute("aria-label", `Ir a la página ${n}`);
+            if (n === catalogPage) {
+              button.classList.add("is-active");
+              button.setAttribute("aria-current","page");
+            } else {
+              button.addEventListener("click",()=>renderCatalogPage(n,true));
+            }
+            numbers.appendChild(button);
+            last = n;
+          }
+        }
         const prev = document.getElementById("catalog-prev") as HTMLButtonElement | null;
         const following = document.getElementById("catalog-next") as HTMLButtonElement | null;
         if (prev) prev.disabled = catalogPage === 1;
@@ -4414,4 +4444,9 @@ const categorias = [
 .catalog-pagination button{min-height:42px;padding:8px 13px;background:#0a2134;color:#b9d9ed;border:1px solid #355773;border-radius:10px;cursor:pointer;font:inherit}
 .catalog-pagination button:hover:not(:disabled){border-color:#159eff;color:#fff;background:#10354e}
 .catalog-pagination button:disabled{opacity:.45;cursor:not-allowed}
+.catalog-page-numbers{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.catalog-pagination .catalog-page-number{min-width:38px;min-height:40px;padding:7px 10px;font-variant-numeric:tabular-nums}
+.catalog-pagination .catalog-page-number.is-active{background:#159eff;color:#031d35;border-color:#159eff;font-weight:800;cursor:default}
+.catalog-page-ellipsis{padding:0 3px;color:#a9c5d9}
+@media(max-width:640px){.catalog-pagination{gap:8px}.catalog-page-numbers{order:3;width:100%}.catalog-pagination .catalog-page-number{min-width:34px;min-height:36px}.catalog-pagination #catalog-page{order:4;width:100%;text-align:center}}
 </style>
