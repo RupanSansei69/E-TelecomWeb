@@ -7,7 +7,7 @@ import productos from "../data/productos.json";
     <div class="pm-layout">
       <div class="pm-visual">
         <span class="pm-visual-label">EQUIPAMIENTO PROFESIONAL</span>
-        <div class="pm-image-frame"><img id="pm-image" alt="" style="display:none" /><span id="pm-image-placeholder" class="pm-image-placeholder">IMAGEN NO DISPONIBLE</span></div><div id="pm-extra-images" class="pm-extra-images" hidden></div>
+        <div class="pm-image-gallery"><div class="pm-image-frame"><img id="pm-image" alt="" style="display:none" /><span id="pm-image-placeholder" class="pm-image-placeholder">IMAGEN NO DISPONIBLE</span></div><div id="pm-extra-images" class="pm-extra-images" hidden></div></div>
         <span class="pm-image-caption" id="pm-brand">E-TELECOM</span>
       </div>
       <div class="pm-content">
@@ -50,6 +50,7 @@ import productos from "../data/productos.json";
 
   .pm-visual-label,.pm-image-caption{font-size:10px;letter-spacing:2px;color:#31566e}
 
+  .pm-image-gallery{width:100%;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px}
   .pm-image-frame{width:100%;min-height:0;flex:0 0 auto;display:flex;justify-content:center;align-items:center;overflow:hidden}
 
   .pm-image-frame img{display:block;width:100%;max-width:330px;max-height:290px;object-fit:contain;filter:none}
