@@ -1,3 +1,8 @@
+<style>
+  .pm-extra-images { display:flex; flex-direction:column; align-items:center; gap:12px; padding:12px; }
+  .pm-extra-images[hidden] { display:none; }
+  .pm-extra-images img { display:block; width:100%; max-width:420px; height:auto; object-fit:contain; background:#fff; border-radius:12px; }
+</style>
 ---
 import productos from "../data/productos.json";
 ---
@@ -7,7 +12,7 @@ import productos from "../data/productos.json";
     <div class="pm-layout">
       <div class="pm-visual">
         <span class="pm-visual-label">EQUIPAMIENTO PROFESIONAL</span>
-        <div class="pm-image-frame"><img id="pm-image" alt="" style="display:none" /><span id="pm-image-placeholder" class="pm-image-placeholder">IMAGEN NO DISPONIBLE</span></div>
+        <div class="pm-image-frame"><img id="pm-image" alt="" style="display:none" /><span id="pm-image-placeholder" class="pm-image-placeholder">IMAGEN NO DISPONIBLE</span></div><div id="pm-extra-images" class="pm-extra-images" hidden></div>
         <span class="pm-image-caption" id="pm-brand">E-TELECOM</span>
       </div>
       <div class="pm-content">
@@ -112,7 +117,7 @@ import productos from "../data/productos.json";
 
 </style>
 <script>
-  type Producto = {banda:string;gama:string;id:string;nombre:string;categoria:string;tipo:string;tecnologia:string;imagen:string;descripcion:string;caracteristicas:string[];frecuencia:string;fabricante:string;modelo:string;version:string;faenas:string[];grupo_compatibilidad?:string;sku?:string;subcategoria?:string;compatibilidad?:string[];solo_cotizacion?:boolean;imagen_pendiente?:boolean;imagen_oficial?:string;imagen_prueba?:string;revision_tecnica?:boolean};
+  type Producto = {banda:string;gama:string;id:string;nombre:string;categoria:string;tipo:string;tecnologia:string;imagen:string;imagenes?:string[];descripcion:string;caracteristicas:string[];frecuencia:string;fabricante:string;modelo:string;version:string;faenas:string[];grupo_compatibilidad?:string;sku?:string;subcategoria?:string;compatibilidad?:string[];solo_cotizacion?:boolean;imagen_pendiente?:boolean;imagen_oficial?:string;imagen_prueba?:string;revision_tecnica?:boolean};
   const modal = document.getElementById('producto-modal');
   const dialog = modal?.querySelector<HTMLElement>('.pm-dialog');
   const catalog = JSON.parse(document.getElementById('pm-product-data')?.textContent || '[]') as Producto[];
@@ -157,6 +162,20 @@ import productos from "../data/productos.json";
       img.onerror=()=>{if(placeholder)placeholder.style.display='block';loadNext();};
       loadNext();
     }
+    const extraImages=byId('pm-extra-images');
+    if(extraImages){
+      extraImages.replaceChildren();
+      const otherImages=(product.imagenes||[]).filter(src=>src&&src!==product.imagen);
+      for(const src of otherImages){
+        const secondary=document.createElement('img');
+        secondary.src=src;
+        secondary.alt=product.nombre+' — vista posterior';
+        secondary.loading='lazy';
+        secondary.onerror=()=>{secondary.remove();if(!extraImages.childElementCount)extraImages.hidden=true;};
+        extraImages.append(secondary);
+      }
+      extraImages.hidden=otherImages.length===0;
+    }
     setText('pm-brand',product.fabricante||(product.solo_cotizacion?'MARCA POR CONFIRMAR':'E-TELECOM'));
     setText('pm-type',product.tipo.toUpperCase());
     setText('pm-title',product.nombre);
@@ -167,7 +186,7 @@ import productos from "../data/productos.json";
     if(section)section.hidden=!(product.caracteristicas||[]).length;
     const specs=byId('pm-specs');specs?.replaceChildren();
     const info:[string,string][] = product.solo_cotizacion
-      ? [['Fabricante',product.fabricante||'Por confirmar'],['SKU / código de parte',product.sku||product.modelo],['Familia',product.subcategoria||'Accesorios'],['Rango de frecuencia',product.frecuencia],['Modalidad comercial','Solo cotización'],['Especificaciones',product.revision_tecnica?'Revisión técnica pendiente':'Según lista técnica; confirmar variante'],['Fotografía',product.categoria==='licencias'?'Ilustración digital':product.imagen_pendiente?(import.meta.env.DEV&&(product.imagen_oficial||product.imagen_prueba)?'Fotografía en revisión (prueba)':'Pendiente'):'Verificada']]
+      ? [['Fabricante',product.fabricante||'Por confirmar'],['SKU / código de parte',product.sku||product.modelo],['Familia',product.subcategoria||(product.categoria==='licencias'?'Software y licencias':product.categoria==='portatiles'?'Radios portátiles':product.categoria==='moviles'?'Radios móviles':product.categoria==='accesorios'?'Accesorios':'Productos')],['Rango de frecuencia',product.frecuencia],['Modalidad comercial','Solo cotización'],['Especificaciones',product.revision_tecnica?'Revisión técnica pendiente':'Según lista técnica; confirmar variante'],['Fotografía',product.categoria==='licencias'?'Ilustración digital':product.imagen_pendiente?(import.meta.env.DEV&&(product.imagen_oficial||product.imagen_prueba)?'Fotografía en revisión (prueba)':'Pendiente'):'Verificada']]
       : [['Fabricante',product.fabricante],['Modelo',product.modelo||product.nombre],['Banda de frecuencia',product.banda],['Rango de frecuencia',product.frecuencia],['Tipo de equipo',product.tipo],['Sistema',product.tecnologia],['Gama',product.gama]];
     info.filter(([,v])=>Boolean(v)).forEach(([k,v])=>specs?.append(row(k,v)));
     const groupLabels:Record<string,string>={VHF_ANALOGO:'Faenas que operan con VHF análogo',MOTOTRBO_VHF:'Faenas que operan con MOTOTRBO VHF',TETRA_400:'Faenas que operan con TETRA 400 MHz',TETRA_800:'Faenas que operan con TETRA 800 MHz',P25_UHF:'Faenas que operan con P25 UHF',P25_VHF:'Faenas que operan con P25 VHF'};
