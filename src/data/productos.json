@@ -27228,7 +27228,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono remoto",
     "tecnologia": "TETRA",
-    "imagen": "",
+    "imagen": "/images/productos/sepura/300-00389.png",
     "descripcion": "Micrófono con PTT, botón de emergencia y conexión para auricular de 3,5 mm.",
     "caracteristicas": [
       "Código de parte: 300-00389",
@@ -27250,7 +27250,7 @@
       "SC2 Series"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -27259,7 +27259,7 @@
     "categoria": "accesorios",
     "tipo": "Antena",
     "tecnologia": "TETRA",
-    "imagen": "",
+    "imagen": "/images/productos/sepura/300-00661.png",
     "descripcion": "Antena helicoidal extendida para 380–400 MHz.",
     "caracteristicas": [
       "Código de parte: 300-00661",
@@ -27281,7 +27281,7 @@
       "SC2 Series"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -27290,7 +27290,7 @@
     "categoria": "accesorios",
     "tipo": "Batería",
     "tecnologia": "TETRA",
-    "imagen": "",
+    "imagen": "/images/productos/sepura/300-01853.png",
     "descripcion": "Batería de alta capacidad 1880 mAh / 14 Wh; dimensiones 83 × 53 × 17,3 mm.",
     "caracteristicas": [
       "Código de parte: 300-01853",
@@ -27312,7 +27312,7 @@
       "SC2 Series"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -27321,7 +27321,7 @@
     "categoria": "accesorios",
     "tipo": "Clip",
     "tecnologia": "TETRA",
-    "imagen": "",
+    "imagen": "/images/productos/sepura/300-01589.png",
     "descripcion": "Clip de cinturón compatible con baterías estándar y de alta capacidad.",
     "caracteristicas": [
       "Código de parte: 300-01589",
@@ -27343,7 +27343,7 @@
       "SC2 Series"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -27352,7 +27352,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador",
     "tecnologia": "TETRA",
-    "imagen": "",
+    "imagen": "/images/productos/sepura/300-01930.png",
     "descripcion": "Cargador para radio y batería de repuesto; incluye enchufe VDE europeo según lista de proveedor.",
     "caracteristicas": [
       "Código de parte: 300-01930",
@@ -27374,7 +27374,7 @@
       "SC2 Series"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -27383,7 +27383,7 @@
     "categoria": "accesorios",
     "tipo": "Adaptador de alimentación",
     "tecnologia": "TETRA",
-    "imagen": "",
+    "imagen": "/images/productos/sepura/300-00961.png",
     "descripcion": "Enchufe europeo VDE para cargador Sepura 300-01930.",
     "caracteristicas": [
       "Código de parte: 300-00961",
@@ -27405,7 +27405,7 @@
       "300-01930"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -27414,7 +27414,7 @@
     "categoria": "accesorios",
     "tipo": "Cargador",
     "tecnologia": "TETRA",
-    "imagen": "",
+    "imagen": "/images/productos/sepura/300-00846.png",
     "descripcion": "Estación de carga múltiple y programación en bloque para radios portátiles Sepura.",
     "caracteristicas": [
       "Código de parte: 300-00846",
@@ -27436,7 +27436,7 @@
       "SC2 Series"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -27445,7 +27445,7 @@
     "categoria": "accesorios",
     "tipo": "Micrófono",
     "tecnologia": "TETRA",
-    "imagen": "",
+    "imagen": "/images/productos/sepura/300-00062.png",
     "descripcion": "Micrófono con conector Hirose de 10 vías y botón superior programable.",
     "caracteristicas": [
       "Código de parte: 300-00062",
@@ -27467,7 +27467,7 @@
       "SCG Series"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -27476,7 +27476,7 @@
     "categoria": "accesorios",
     "tipo": "Parlante",
     "tecnologia": "TETRA",
-    "imagen": "",
+    "imagen": "/images/productos/sepura/300-00719.png",
     "descripcion": "Parlante vehicular con cable de 1 metro, 4 Ω y potencia nominal de 8 W RMS.",
     "caracteristicas": [
       "Código de parte: 300-00719",
@@ -27498,7 +27498,7 @@
       "SCG Series"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -27507,7 +27507,7 @@
     "categoria": "accesorios",
     "tipo": "Kit de audio",
     "tecnologia": "TETRA",
-    "imagen": "",
+    "imagen": "/images/productos/sepura/300-00079.png",
     "descripcion": "Kit con micrófono remoto y PTT remoto para consolas SCC3, HBC3 y AIU; verificar restricciones de conexión.",
     "caracteristicas": [
       "Código de parte: 300-00079",
@@ -27529,7 +27529,7 @@
       "SCG Series"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -27538,7 +27538,7 @@
     "categoria": "accesorios",
     "tipo": "Antena",
     "tecnologia": "TETRA",
-    "imagen": "",
+    "imagen": "/images/productos/sepura/360-00001.png",
     "descripcion": "Antena vehicular con GPS, cable de 5 m y ganancia de 2 dBi.",
     "caracteristicas": [
       "Código de parte: 360-00001",
@@ -27560,7 +27560,7 @@
       "SCG Series"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -27569,7 +27569,7 @@
     "categoria": "accesorios",
     "tipo": "Soporte de montaje",
     "tecnologia": "TETRA",
-    "imagen": "",
+    "imagen": "/images/productos/sepura/300-01117.png",
     "descripcion": "Soporte pivotante de tablero para consola SCC3, con elementos de fijación.",
     "caracteristicas": [
       "Código de parte: 300-01117",
@@ -27591,7 +27591,7 @@
       "SCG Series"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -27600,7 +27600,7 @@
     "categoria": "accesorios",
     "tipo": "Cable",
     "tecnologia": "TETRA",
-    "imagen": "",
+    "imagen": "/images/productos/sepura/300-00069.png",
     "descripcion": "Cable de 5 metros para conectar consola, AIU o HBC al transceptor.",
     "caracteristicas": [
       "Código de parte: 300-00069",
@@ -27622,7 +27622,7 @@
       "SCG Series"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -27631,7 +27631,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de programación",
     "tecnologia": "TETRA",
-    "imagen": "",
+    "imagen": "/images/productos/sepura/300-02009.png",
     "descripcion": "Cable USB de datos y programación para SCG22, con conexión al puerto posterior de 9 pines.",
     "caracteristicas": [
       "Código de parte: 300-02009",
@@ -27653,7 +27653,7 @@
       "SCG22"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -27662,7 +27662,7 @@
     "categoria": "accesorios",
     "tipo": "Cable de datos",
     "tecnologia": "TETRA",
-    "imagen": "",
+    "imagen": "/images/productos/sepura/300-01384.png",
     "descripcion": "Cable USB para conexión de radio Sepura a equipos host y programación con Radio Manager 2.",
     "caracteristicas": [
       "Código de parte: 300-01384",
@@ -27684,7 +27684,7 @@
       "SC2 Series"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
@@ -27816,7 +27816,7 @@
     "categoria": "moviles",
     "tipo": "Radio móvil",
     "tecnologia": "TETRA",
-    "imagen": "",
+    "imagen": "/images/productos/sepura/SCG22-frontal.png",
     "descripcion": "Radio móvil Sepura SCG22 con tecnología TETRA, banda 380-470 MHz.",
     "caracteristicas": [
       "Tecnología digital TETRA.",
@@ -27836,8 +27836,12 @@
     "fuente": "IPS Telecom · LP Sepura 06/2026",
     "sku": "SCG2229-8900-21",
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "imagenes": [
+      "/images/productos/sepura/SCG22-frontal.png",
+      "/images/productos/sepura/SCG22-posterior.png"
+    ]
   },
   {
     "id": "radio-sepura-scg2228-85000-21",
@@ -27845,7 +27849,7 @@
     "categoria": "moviles",
     "tipo": "Radio móvil",
     "tecnologia": "TETRA",
-    "imagen": "",
+    "imagen": "/images/productos/sepura/SCG22-frontal.png",
     "descripcion": "Radio móvil Sepura SCG22 con tecnología TETRA, banda 806-870 MHz.",
     "caracteristicas": [
       "Tecnología digital TETRA.",
@@ -27866,8 +27870,12 @@
     "fuente": "IPS Telecom · LP Sepura 06/2026",
     "sku": "SCG2228-85000-21",
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
-    "revision_tecnica": false
+    "imagen_pendiente": false,
+    "revision_tecnica": false,
+    "imagenes": [
+      "/images/productos/sepura/SCG22-frontal.png",
+      "/images/productos/sepura/SCG22-posterior.png"
+    ]
   },
   {
     "id": "software-sepura-400-00074",
@@ -27875,7 +27883,7 @@
     "categoria": "licencias",
     "tipo": "Software de programación",
     "tecnologia": "TETRA",
-    "imagen": "",
+    "imagen": "/images/productos/sepura/400-00074.png",
     "descripcion": "Software Sepura Radio Manager 2, edición Entry Level para un cliente; configuración y programación de radios TETRA.",
     "caracteristicas": [
       "Código de parte: 400-00074",
