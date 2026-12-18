@@ -6500,7 +6500,7 @@
     "categoria": "accesorios",
     "tipo": "Antena portátil",
     "tecnologia": "ACCESORIOS",
-    "imagen": "https://www.lrcwireless.com/include/shared-images/motorola/accessories/products-small/motorola-pmad4069.webp",
+    "imagen": "https://www.locuradigital.com/var/cache/images/600-378/images_upload/c7bae10f146bf82f08368ad22.webp",
     "descripcion": "Antena combinacion gps/VHF (160-174 MHz)",
     "caracteristicas": [
       "Código de parte: PMAD4069",
@@ -6524,7 +6524,7 @@
       "DGP 6100"
     ],
     "solo_cotizacion": true,
-    "imagen_pendiente": true,
+    "imagen_pendiente": false,
     "revision_tecnica": false
   },
   {
