@@ -28611,5 +28611,159 @@
     "solo_cotizacion": true,
     "imagen_pendiente": true,
     "revision_tecnica": true
+  },
+  {
+    "id": "accesorio-motorola-hln9844a",
+    "nombre": "CLIP DE CINTURÓN MOTOROLA HLN9844A",
+    "categoria": "accesorios",
+    "tipo": "Clip",
+    "tecnologia": "TRUNKING P25",
+    "imagen": "",
+    "descripcion": "Clip de cinturón con resorte Motorola HLN9844A de 1,5 pulgadas. Compatible con XTS2500 y otras radios que utilizan el adaptador de fijación correspondiente; verificar el accesorio FTN6302A.",
+    "caracteristicas": [
+      "Código de parte: HLN9844A",
+      "Compatibilidad sujeta a confirmación por modelo."
+    ],
+    "frecuencia": "",
+    "fabricante": "MOTOROLA",
+    "modelo": "HLN9844A",
+    "version": "",
+    "faenas": [],
+    "banda": "",
+    "gama": "",
+    "sistema_original": "SISTEMA TRUNKING P25",
+    "fuente": "Ficha técnica Motorola Solutions / catálogo de accesorios APX; validación diciembre 2026",
+    "sku": "HLN9844A",
+    "subcategoria": "Clips y sujeción",
+    "compatibilidad": [
+      "XTS2500"
+    ],
+    "solo_cotizacion": true,
+    "imagen_pendiente": true,
+    "revision_tecnica": false
+  },
+  {
+    "id": "accesorio-motorola-naf5085a",
+    "nombre": "ANTENA MOTOROLA APX 700/800 MHZ CON GPS NAF5085A",
+    "categoria": "accesorios",
+    "tipo": "Antena",
+    "tecnologia": "TRUNKING P25",
+    "imagen": "",
+    "descripcion": "Antena flexible Motorola NAF5085A para radios APX compatibles, banda 700/800 MHz (aproximadamente 764–870 MHz), con recepción GPS integrada. Confirmar compatibilidad con el modelo de radio antes de cotizar.",
+    "caracteristicas": [
+      "Código de parte: NAF5085A",
+      "Compatibilidad sujeta a confirmación por modelo."
+    ],
+    "frecuencia": "",
+    "fabricante": "MOTOROLA",
+    "modelo": "NAF5085A",
+    "version": "",
+    "faenas": [],
+    "banda": "",
+    "gama": "",
+    "sistema_original": "SISTEMA TRUNKING P25",
+    "fuente": "Ficha técnica Motorola Solutions / catálogo de accesorios APX; validación diciembre 2026",
+    "sku": "NAF5085A",
+    "subcategoria": "Antenas",
+    "compatibilidad": [
+      "APX"
+    ],
+    "solo_cotizacion": true,
+    "imagen_pendiente": true,
+    "revision_tecnica": false
+  },
+  {
+    "id": "accesorio-motorola-pmmn4025al",
+    "nombre": "MICRÓFONO PARLANTE REMOTO MOTOROLA PMMN4025AL",
+    "categoria": "accesorios",
+    "tipo": "Micrófono parlante remoto",
+    "tecnologia": "TRUNKING P25",
+    "imagen": "",
+    "descripcion": "Micrófono parlante remoto Motorola PMMN4025AL, formato compacto, protección IP54 y conexión de 3,5 mm para audio de transmisión y recepción. Accesorio aprobado para determinados modelos APX 1000/2000/4000; verificar modelo exacto.",
+    "caracteristicas": [
+      "Código de parte: PMMN4025AL",
+      "Compatibilidad sujeta a confirmación por modelo."
+    ],
+    "frecuencia": "",
+    "fabricante": "MOTOROLA",
+    "modelo": "PMMN4025AL",
+    "version": "",
+    "faenas": [],
+    "banda": "",
+    "gama": "",
+    "sistema_original": "SISTEMA TRUNKING P25",
+    "fuente": "Ficha técnica Motorola Solutions / catálogo de accesorios APX; validación diciembre 2026",
+    "sku": "PMMN4025AL",
+    "subcategoria": "Audio",
+    "compatibilidad": [
+      "APX1000",
+      "APX2000",
+      "APX4000"
+    ],
+    "solo_cotizacion": true,
+    "imagen_pendiente": true,
+    "revision_tecnica": false
+  },
+  {
+    "id": "accesorio-motorola-pmmn4040al",
+    "nombre": "MICRÓFONO PARLANTE REMOTO SUMERGIBLE MOTOROLA PMMN4040AL",
+    "categoria": "accesorios",
+    "tipo": "Micrófono parlante remoto",
+    "tecnologia": "TRUNKING P25",
+    "imagen": "",
+    "descripcion": "Micrófono parlante remoto Motorola PMMN4040AL, diseño sumergible con protección IP57. Incluido en documentación de accesorios aprobados para determinadas radios APX; confirmar compatibilidad por modelo.",
+    "caracteristicas": [
+      "Código de parte: PMMN4040AL",
+      "Compatibilidad sujeta a confirmación por modelo."
+    ],
+    "frecuencia": "",
+    "fabricante": "MOTOROLA",
+    "modelo": "PMMN4040AL",
+    "version": "",
+    "faenas": [],
+    "banda": "",
+    "gama": "",
+    "sistema_original": "SISTEMA TRUNKING P25",
+    "fuente": "Ficha técnica Motorola Solutions / catálogo de accesorios APX; validación diciembre 2026",
+    "sku": "PMMN4040AL",
+    "subcategoria": "Audio",
+    "compatibilidad": [
+      "APX1000",
+      "APX2000",
+      "APX4000"
+    ],
+    "solo_cotizacion": true,
+    "imagen_pendiente": true,
+    "revision_tecnica": false
+  },
+  {
+    "id": "accesorio-motorola-nntn8525a",
+    "nombre": "CARGADOR VEHICULAR DE VIAJE MOTOROLA APX NNTN8525A",
+    "categoria": "accesorios",
+    "tipo": "Cargador vehicular",
+    "tecnologia": "TRUNKING P25",
+    "imagen": "",
+    "descripcion": "Cargador vehicular de viaje Motorola NNTN8525A para radios APX compatibles. Incluye adaptador de alimentación para encendedor del vehículo, base de carga, soporte de montaje y cable en espiral. Compatible con modelos APX1000, APX2000, APX4000 y APX900, entre otros.",
+    "caracteristicas": [
+      "Código de parte: NNTN8525A",
+      "Compatibilidad sujeta a confirmación por modelo."
+    ],
+    "frecuencia": "",
+    "fabricante": "MOTOROLA",
+    "modelo": "NNTN8525A",
+    "version": "",
+    "faenas": [],
+    "banda": "",
+    "gama": "",
+    "sistema_original": "SISTEMA TRUNKING P25",
+    "fuente": "Ficha técnica Motorola Solutions / catálogo de accesorios APX; validación diciembre 2026",
+    "sku": "NNTN8525A",
+    "subcategoria": "Cargadores",
+    "compatibilidad": [
+      "APX"
+    ],
+    "solo_cotizacion": true,
+    "imagen_pendiente": true,
+    "revision_tecnica": false
   }
 ]
