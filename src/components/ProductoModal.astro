@@ -1,11 +1,12 @@
+---
+import productos from "../data/productos.json";
+---
 <style>
   .pm-extra-images { display:flex; flex-direction:column; align-items:center; gap:12px; padding:12px; }
   .pm-extra-images[hidden] { display:none; }
   .pm-extra-images img { display:block; width:100%; max-width:420px; height:auto; object-fit:contain; background:#fff; border-radius:12px; }
 </style>
----
-import productos from "../data/productos.json";
----
+
 <div id="producto-modal" class="pm-overlay" aria-hidden="true">
   <div class="pm-dialog" role="dialog" aria-modal="true" aria-labelledby="pm-title" tabindex="-1">
     <button type="button" class="pm-close" id="pm-close" aria-label="Cerrar detalles del producto">×</button>
