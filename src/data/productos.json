@@ -21415,12 +21415,12 @@
   },
   {
     "id": "accesorio-motorola-rln5926",
-    "nombre": "ACCESORIO PTT MOTOROLA RLN5926",
+    "nombre": "INTERRUPTOR PTT EXTERNO MOTOROLA RLN5926",
     "categoria": "accesorios",
     "tipo": "Accesorio PTT",
     "tecnologia": "ACCESORIOS",
     "imagen": "https://www.daywireless.com/include/shared-images/motorola/accessories/products-small/motorola-rln5926a.webp",
-    "descripcion": "PTT Pushbotton",
+    "descripcion": "Interruptor externo de transmisión PTT Motorola RLN5926 para sistemas de radio móvil APX compatibles, apto para montaje de control remoto. La variante RLN5926A corresponde a esta familia de accesorio.",
     "caracteristicas": [
       "Código de parte: RLN5926",
       "PTT Pushbotton",
@@ -21446,7 +21446,7 @@
     ],
     "solo_cotizacion": true,
     "imagen_pendiente": true,
-    "revision_tecnica": false
+    "revision_tecnica": true
   },
   {
     "id": "accesorio-motorola-rln6074",
@@ -28090,12 +28090,12 @@
   },
   {
     "id": "accesorio-motorola-hmn4079g",
-    "nombre": "MICRÓFONO MOTOROLA HMN4079G",
+    "nombre": "MICRÓFONO CON TECLADO MOTOROLA HMN4079G",
     "categoria": "accesorios",
     "tipo": "Micrófono",
     "tecnologia": "ACCESORIOS",
     "imagen": "",
-    "descripcion": "Referencia Motorola HMN4079G registrada en inventario E-TELECOM. Descripción técnica y compatibilidad pendientes de validación.",
+    "descripcion": "Micrófono de mano con teclado para radios móviles Motorola compatibles con sistemas APX. Verificar compatibilidad con el cabezal de control y la instalación específica.",
     "caracteristicas": [
       "Código de parte: HMN4079G",
       "Compatibilidad y variante sujetas a verificación técnica antes de cotizar.",
@@ -28148,12 +28148,12 @@
   },
   {
     "id": "accesorio-motorola-hmn1090c",
-    "nombre": "MICRÓFONO MOTOROLA HMN1090C",
+    "nombre": "MICRÓFONO DE MANO MOTOROLA HMN1090C",
     "categoria": "accesorios",
     "tipo": "Micrófono",
     "tecnologia": "ACCESORIOS",
     "imagen": "",
-    "descripcion": "Referencia Motorola HMN1090C registrada en inventario E-TELECOM. Descripción técnica y compatibilidad pendientes de validación.",
+    "descripcion": "Micrófono de mano Motorola para sistemas de radio móvil y adaptador vehicular APX compatibles. Confirmar conector y configuración del equipo.",
     "caracteristicas": [
       "Código de parte: HMN1090C",
       "Compatibilidad y variante sujetas a verificación técnica antes de cotizar.",
