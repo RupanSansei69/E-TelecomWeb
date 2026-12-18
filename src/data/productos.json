@@ -27723,7 +27723,7 @@
     "categoria": "moviles",
     "tipo": "Radio móvil",
     "tecnologia": "TETRA",
-    "imagen": "/images/productos/sepura/SCG22-frontal.png",
+    "imagen": "/images/productos/sepura/SCG22-posterior.png",
     "descripcion": "Radio móvil Sepura SCG22 con tecnología TETRA, banda 380-470 MHz.",
     "caracteristicas": [
       "Tecnología digital TETRA.",
@@ -27746,8 +27746,8 @@
     "imagen_pendiente": false,
     "revision_tecnica": false,
     "imagenes": [
-      "/images/productos/sepura/SCG22-frontal.png",
-      "/images/productos/sepura/SCG22-posterior.png"
+      "/images/productos/sepura/SCG22-posterior.png",
+      "/images/productos/sepura/SCG22-frontal.png"
     ]
   },
   {
@@ -27756,7 +27756,7 @@
     "categoria": "moviles",
     "tipo": "Radio móvil",
     "tecnologia": "TETRA",
-    "imagen": "/images/productos/sepura/SCG22-frontal.png",
+    "imagen": "/images/productos/sepura/SCG22-posterior.png",
     "descripcion": "Radio móvil Sepura SCG22 con tecnología TETRA, banda 806-870 MHz.",
     "caracteristicas": [
       "Tecnología digital TETRA.",
@@ -27780,8 +27780,8 @@
     "imagen_pendiente": false,
     "revision_tecnica": false,
     "imagenes": [
-      "/images/productos/sepura/SCG22-frontal.png",
-      "/images/productos/sepura/SCG22-posterior.png"
+      "/images/productos/sepura/SCG22-posterior.png",
+      "/images/productos/sepura/SCG22-frontal.png"
     ]
   },
   {
